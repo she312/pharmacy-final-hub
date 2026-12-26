@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>药理学大三下期末复习 · Section 1–6 双语自测卡</title>
+<style>
+  :root {
+    --bg: #f4f6f1;
+    --bg-elevated: #ffffff;
+    --bg-soft: #eef2ea;
+    --bg-answer: #fafbf8;
+    --border: #dce3d7;
+    --border-strong: #c2cebc;
+    --text: #1f2b24;
+    --text-secondary: #4e5e54;
+    --text-muted: #708276;
+    --primary: #276855;
+    --primary-soft: #e3f0eb;
+    --primary-border: #a7cfc2;
+    --term-bg: #e7f2ed;
+    --term-ink: #174c3d;
+    --danger: #c63f32;
+    --danger-soft: #fdf0ee;
+    --danger-border: #ebb6af;
+    --tone-moa-bg: #eaf3f7;
+    --tone-moa-ink: #1d5975;
+    --tone-actions-bg: #ebf4ec;
+    --tone-actions-ink: #225e38;
+    --tone-clinical-bg: #f4effa;
+    --tone-clinical-ink: #5a3880;
+    --tone-adverse-bg: #fcede9;
+    --tone-adverse-ink: #a63428;
+    --tone-def-bg: #e6f2ee;
+    --tone-def-ink: #1d5e4c;
+    --tone-compare-bg: #fcf4e3;
+    --tone-compare-ink: #8a560f;
+    --tone-note-bg: #eff2ee;
+    --tone-note-ink: #44574b;
+    --shadow-sm: 0 1px 2px rgba(24, 39, 31, 0.05);
+    --shadow-md: 0 6px 18px rgba(24, 39, 31, 0.07);
+    --radius: 14px;
+    --radius-sm: 9px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #151b18;
+    --bg-elevated: #1d2521;
+    --bg-soft: #242e29;
+    --bg-answer: #19201d;
+    --border: #2c3832;
+    --border-strong: #3b4b43;
+    --text: #e6ede8;
+    --text-secondary: #b3c2b8;
+    --text-muted: #829489;
+    --primary: #5ec2a4;
+    --primary-soft: #1d362e;
+    --primary-border: #2f6151;
+    --term-bg: #203b32;
+    --term-ink: #8ce0c5;
+    --danger: #f07668;
+    --danger-soft: #36201e;
+    --danger-border: #7a3932;
+    --tone-moa-bg: #1b2f3a;
+    --tone-moa-ink: #7ec4e6;
+    --tone-actions-bg: #1c3325;
+    --tone-actions-ink: #7fd49c;
+    --tone-clinical-bg: #2c223b;
+    --tone-clinical-ink: #c6a5f0;
+    --tone-adverse-bg: #38211f;
+    --tone-adverse-ink: #f39589;
+    --tone-def-bg: #1c352d;
+    --tone-def-ink: #7cd8bc;
+    --tone-compare-bg: #362c19;
+    --tone-compare-ink: #ecc272;
+    --tone-note-bg: #232c27;
+    --tone-note-ink: #b2c2b7;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* Sticky Top Shell */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg-elevated);
+    background: color-mix(in srgb, var(--bg-elevated) 94%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .topbar-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 12px 16px 10px;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .brand-title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .brand-subtitle {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .top-meta-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg-soft);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+
+  .stat-pill.has-flagged {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger-border);
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .icon-btn:hover {
+    border-color: var(--primary-border);
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  /* Section Tabs */
+  .tabs-scroll {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .tabs-scroll::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--primary-border);
+    color: var(--primary);
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(39, 104, 85, 0.25);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--primary) 30%, transparent);
+  }
+
+  [data-theme="dark"] .tab-btn.active {
+    color: #0e1e18;
+  }
+
+  .tab-count {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--bg-soft);
+    color: var(--text-muted);
+  }
+
+  .tab-btn.active .tab-count {
+    background: rgba(255, 255, 255, 0.22);
+    color: inherit;
+  }
+
+  .tab-flag-dot {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: var(--danger);
+    color: #ffffff;
+  }
+
+  /* Controls Toolbar */
+  .toolbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .toolbar-left, .toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .ctrl-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  /* Wrong-only Toggle Switch */
+  .toggle-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+    transition: all 0.15s ease;
+  }
+
+  .toggle-switch.active {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  .toggle-track {
+    position: relative;
+    width: 32px;
+    height: 18px;
+    border-radius: 999px;
+    background: var(--border-strong);
+    transition: background-color 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .toggle-switch.active .toggle-track {
+    background: var(--danger);
+  }
+
+  .toggle-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+  }
+
+  .toggle-switch.active .toggle-thumb {
+    transform: translateX(14px);
+  }
+
+  .search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-input {
+    width: 210px;
+    padding: 6px 28px 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text);
+    font-size: 0.82rem;
+    outline: none;
+    transition: border-color 0.15s ease, width 0.2s ease;
+  }
+
+  .search-input:focus {
+    border-color: var(--primary);
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 2px 4px;
+    display: none;
+  }
+  .search-clear.visible { display: inline-block; }
+
+  /* Main Container */
+  .main {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 18px 16px 64px;
+  }
+
+  .section-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .section-banner h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--primary);
+  }
+
+  .section-banner p {
+    margin: 2px 0 0;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+  }
+
+  .subfilter-group {
+    display: inline-flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .subfilter-btn {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .subfilter-btn.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .self-test-tip {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: 0 0 12px 2px;
+  }
+
+  /* Cards List */
+  .cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-border);
+  }
+
+  .card.is-open {
+    border-left-color: var(--primary);
+  }
+
+  .card.is-flagged {
+    border-color: var(--danger-border);
+    border-left: 4px solid var(--danger);
+    background: var(--danger-soft);
+    background: color-mix(in srgb, var(--danger-soft) 45%, var(--bg-elevated));
+  }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 18px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .card-header:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+  }
+
+  .card-head-left {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .card-tags {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .badge-kind {
+    background: var(--bg-soft);
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  .badge-flagged {
+    display: none;
+    background: var(--danger);
+    color: #ffffff;
+  }
+
+  .card.is-flagged .badge-flagged {
+    display: inline-block;
+  }
+
+  .card-prompt {
+    margin: 0;
+    font-size: 1.03rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.45;
+    word-break: break-word;
+  }
+
+  .card-head-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .flag-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .flag-btn:hover {
+    border-color: var(--danger);
+    color: var(--danger);
+    background: var(--danger-soft);
+  }
+
+  .card.is-flagged .flag-btn {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #ffffff;
+  }
+
+  .chevron {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--bg-soft);
+    color: var(--text-secondary);
+    transition: transform 0.2s ease, background-color 0.15s ease;
+    flex-shrink: 0;
+  }
+
+  .card.is-open .chevron {
+    transform: rotate(180deg);
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  /* Answer Body */
+  .card-body {
+    display: none;
+    padding: 0 18px 18px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-answer);
+  }
+
+  .card.is-open .card-body {
+    display: block;
+    animation: fadeSlide 0.18s ease-out;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .prompt-zh-bar {
+    padding: 10px 0 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary);
+    border-bottom: 1px dashed var(--border);
+    margin-bottom: 12px;
+  }
+
+  .answer-block {
+    margin-bottom: 14px;
+  }
+
+  .answer-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .block-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 7px;
+    margin-bottom: 8px;
+    letter-spacing: 0.01em;
+  }
+
+  .tone-moa { background: var(--tone-moa-bg); color: var(--tone-moa-ink); }
+  .tone-actions { background: var(--tone-actions-bg); color: var(--tone-actions-ink); }
+  .tone-clinical { background: var(--tone-clinical-bg); color: var(--tone-clinical-ink); }
+  .tone-adverse { background: var(--tone-adverse-bg); color: var(--tone-adverse-ink); }
+  .tone-def { background: var(--tone-def-bg); color: var(--tone-def-ink); }
+  .tone-compare { background: var(--tone-compare-bg); color: var(--tone-compare-ink); }
+  .tone-note { background: var(--tone-note-bg); color: var(--tone-note-ink); }
+
+  .bilingual-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .bilingual-item {
+    padding: 10px 13px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+  }
+
+  .line-en {
+    font-size: 0.93rem;
+    color: var(--text);
+    line-height: 1.62;
+  }
+
+  .line-en strong {
+    color: var(--term-ink);
+    background: var(--term-bg);
+    padding: 0 4px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+
+  .line-zh {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dotted var(--border);
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.62;
+  }
+
+  .line-zh strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  /* Embedded Comparison Table */
+  .table-wrap {
+    margin-top: 10px;
+    overflow-x: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+  }
+
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    min-width: 520px;
+  }
+
+  .cmp-table th, .cmp-table td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .cmp-table th {
+    background: var(--bg-soft);
+    color: var(--text);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .cmp-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Empty State */
+  .empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    border: 1px dashed var(--border-strong);
+    color: var(--text-secondary);
+  }
+
+  .empty-state h3 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    color: var(--text);
+  }
+
+  .empty-state p {
+    margin: 0 0 14px;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  /* Floating Back to Top */
+  .back-top {
+    position: fixed;
+    right: 18px;
+    bottom: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--primary);
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 30;
+  }
+  .back-top.visible { display: inline-flex; }
+
+  /* Mobile Adaptation */
+  @media (max-width: 640px) {
+    .topbar-inner { padding: 10px 12px 8px; }
+    .brand-title { font-size: 1.02rem; }
+    .main { padding: 12px 10px 64px; }
+    .card-header { padding: 12px 13px; flex-direction: column; gap: 10px; }
+    .card-head-right { width: 100%; justify-content: space-between; padding-top: 0; }
+    .card-body { padding: 0 12px 14px; }
+    .card-prompt { font-size: 0.96rem; }
+    .search-input { width: 100%; }
+    .search-wrap { flex: 1 1 160px; }
+    .toolbar-row { gap: 6px; }
+    .toolbar-left, .toolbar-right { width: 100%; }
+    .section-banner { padding: 12px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <div class="brand-title-wrap">
+        <h1 class="brand-title">药理学大三下期末复习</h1>
+        <span class="brand-subtitle">Section 1–6 全考点 · 闭卷自测双语卡</span>
+      </div>
+      <div class="top-meta-actions">
+        <span id="flaggedStat" class="stat-pill">错题/未掌握：0 / 70</span>
+        <button id="themeToggle" class="icon-btn" type="button" title="切换护眼日间/夜间模式">夜间护眼</button>
+      </div>
+    </div>
+
+    <nav id="tabsNav" class="tabs-scroll" role="tablist" aria-label="章节切换"></nav>
+
+    <div class="toolbar-row">
+      <div class="toolbar-left">
+        <button id="expandAllBtn" class="ctrl-btn" type="button">全部展开</button>
+        <button id="collapseAllBtn" class="ctrl-btn" type="button">全部折叠</button>
+        <label id="wrongOnlyToggle" class="toggle-switch" role="switch" aria-checked="false" tabindex="0">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span>只看错题</span>
+        </label>
+      </div>
+      <div class="toolbar-right">
+        <div class="search-wrap">
+          <input id="searchInput" class="search-input" type="search" placeholder="搜索英文术语 / 药名 / 中文..." autocomplete="off">
+          <button id="searchClear" class="search-clear" type="button" aria-label="清空搜索">×</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <section id="sectionBanner" class="section-banner"></section>
+  <p id="selfTestTip" class="self-test-tip">闭卷提示：默认仅显示英文题干，点击卡片展开中英双语答案；未掌握考点可点击右侧“标红/未掌握”，进度自动保存在本机浏览器。</p>
+  <div id="cardsContainer" class="cards-list"></div>
+</main>
+
+<button id="backTopBtn" class="back-top" type="button" aria-label="回到顶部" title="回到顶部">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<script id="study-data" type="application/json">{"sections":[{"id":1,"code":"Section 1","en":"General Principles","zh":"总论（名词解释 + 简答）"},{"id":2,"code":"Section 2","en":"Autonomic Drugs","zh":"自主神经系统药物"},{"id":3,"code":"Section 3","en":"Cardiovascular-Renal Drugs","zh":"心血管与肾脏药物"},{"id":4,"code":"Section 4","en":"Drugs Acting in the CNS","zh":"中枢神经系统药物"},{"id":5,"code":"Section 5","en":"Other Major Organ Systems","zh":"内分泌与抗炎药物"},{"id":6,"code":"Section 6","en":"Chemotherapeutic Drugs","zh":"抗菌/化学治疗药物"}],"cards":[{"id":"s1-t01","section":1,"kind":"term","badge":"术语 01","prompt":"Pharmacology","promptZh":"药理学","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"<strong>Pharmacology<\/strong> is the science of studying the <strong>effects (actions, mechanisms, and principles)<\/strong> of drugs on living organisms—i.e., the scientific study of the <strong>interactions between drugs and the body<\/strong>.","zh":"药理学是研究药物与机体（含病原体）相互作用及其规律的科学，包括药物的作用、作用机制及基本规律（涵盖药效学与药代动力学）。"}]},{"label":"Key Points","labelZh":"学科任务补充","tone":"note","items":[{"en":"Core duties: clarify <strong>drug actions and mechanisms<\/strong> to guide <strong>rational clinical use<\/strong>, develop <strong>new drugs<\/strong> / discover new uses, and provide methods for life sciences.","zh":"主要任务：阐明药物作用及机制以指导临床合理用药；研发新药及发现老药新用；为生命科学研究提供基础与方法。"}]}]},{"id":"s1-t02","section":1,"kind":"term","badge":"术语 02","prompt":"Desensitization","promptZh":"脱敏 / 受体脱敏","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"A <strong>short-term<\/strong> decrease in the <strong>responsiveness of a receptor<\/strong> following continuous or repeated exposure to an agonist, serving to prevent potential cellular damage from overstimulation.","zh":"受体在持续或反复接触激动剂后，在短期内发生的反应性降低现象，旨在防止过度刺激对细胞造成损伤。"}]},{"label":"Key Points","labelZh":"考点对比","tone":"note","items":[{"en":"Distinguished from <strong>downregulation<\/strong> (long-term reduction in receptor number via altered expression, internalization, or degradation).","zh":"与下调（downregulation）区分：脱敏属于短期反应性改变；下调属于长期受体数量减少（如表达降低、内吞或降解）。"}]}]},{"id":"s1-t03","section":1,"kind":"term","badge":"术语 03","prompt":"Tolerance","promptZh":"耐受性","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"A <strong>gradual decrease in responsiveness<\/strong> to a drug when administered continuously or repeatedly, developing over <strong>hours, days, or weeks<\/strong> (requiring higher doses to achieve the same effect).","zh":"连续或反复给药后，机体对药物的反应性逐渐减弱的现象，通常经数小时、数天或数周形成（需增加剂量才能达到原有疗效）。"}]},{"label":"Key Points","labelZh":"机制与对比","tone":"note","items":[{"en":"Contrast with <strong>tachyphylaxis<\/strong> (rapid tolerance developing within minutes). Mechanisms include <strong>receptor changes/translocation<\/strong>, <strong>exhaustion of mediators<\/strong>, <strong>physiological adaptation<\/strong>, and <strong>increased metabolic degradation<\/strong>.","zh":"对比快速耐受性（tachyphylaxis，数分钟内发生）。主要机制：受体改变或内移、递质耗竭、生理适应及药物代谢加速。"}]}]},{"id":"s1-t04","section":1,"kind":"term","badge":"术语 04","prompt":"Drug resistance","promptZh":"耐药性","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"The <strong>loss of effectiveness<\/strong> of <strong>antimicrobial<\/strong> (antibacterial, antiviral, etc.) or <strong>antitumor drugs<\/strong> against pathogens or tumor cells.","zh":"病原微生物（细菌、病毒等）或肿瘤细胞对抗菌药或抗肿瘤药物的敏感性降低甚至消失，导致药物疗效丧失的现象。"}]},{"label":"Key Points","labelZh":"常见机制","tone":"note","items":[{"en":"Typical mechanisms include <strong>inactivating enzymes<\/strong>, <strong>alteration of target binding sites<\/strong>, <strong>reduced drug accumulation (efflux pumps/decreased permeability)<\/strong>, and <strong>altered metabolic pathways<\/strong>.","zh":"常见机制包括：产生灭活酶、改变药物作用靶点、减少药物蓄积（外排增加/通透性降低）及改变代谢途径。"}]}]},{"id":"s1-t05","section":1,"kind":"term","badge":"术语 05","prompt":"Dependence","promptZh":"药物依赖性","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"A psychic and sometimes physical state resulting from the interaction between a living organism and a drug after long-term/repeated use, characterized by <strong>compulsive continuous or periodic drug-taking behavior<\/strong> to experience its psychic effects or to avoid the discomfort of abstinence.","zh":"长期反复应用某种药物后，药物与机体相互作用所形成的精神状态（有时伴躯体状态），表现为强迫性连续或定期用药，以体验心理效应或避免停药不适。"}]},{"label":"Key Points","labelZh":"两大组成","tone":"compare","items":[{"en":"<strong>Physical dependence<\/strong>: physiological adaptation evidenced by <strong>tolerance<\/strong> and a characteristic <strong>withdrawal syndrome<\/strong> upon abrupt cessation (typically lasts days).","zh":"生理（躯体）依赖：机体产生生理适应，表现为具有耐受性证据，且停药后出现特征性戒断症状（常持续数天）。"},{"en":"<strong>Psychological dependence<\/strong>: intense <strong>craving<\/strong> for the drug to relieve emotional distress/tension without necessarily causing physical withdrawal symptoms (can last months or years).","zh":"精神（心理）依赖：对药物产生强烈渴求，需用药缓解精神紧张和情绪障碍，无必然躯体戒断症状（可持续数月甚至数年）。"}]}]},{"id":"s1-t06","section":1,"kind":"term","badge":"术语 06","prompt":"Receptor","promptZh":"受体","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"Specialized <strong>functional protein molecules<\/strong> (or complexes with polysaccharides, located on the cell surface or intracellularly) whose function is to <strong>recognize and respond to endogenous chemical signals<\/strong> and mediate <strong>cellular signal transduction<\/strong>.","zh":"一类位于细胞膜表面或细胞内、能特异性识别并响应内源性化学信号、介导细胞信号转导的功能蛋白质（或其与多糖等形成的复合物）。"}]},{"label":"Key Points","labelZh":"五大特性与四大类型","tone":"note","items":[{"en":"5 characteristics: <strong>Specificity<\/strong>, <strong>High affinity<\/strong>, <strong>Saturation<\/strong>, <strong>Reversibility<\/strong>, and <strong>Regional distribution<\/strong>.","zh":"五大特征：特异性、高亲和力、饱和性、可逆性、区域分布性。"},{"en":"4 major families: <strong>Ligand-gated ion channels<\/strong>, <strong>G protein-coupled receptors (GPCRs)<\/strong>, <strong>Kinase-linked receptors<\/strong>, and <strong>Intracellular (nuclear) receptors<\/strong>.","zh":"四大受体家族：配体门控离子通道、G蛋白偶联受体（GPCR）、激酶偶联受体、细胞内（核）受体。"}]}]},{"id":"s1-t07","section":1,"kind":"term","badge":"术语 07","prompt":"Affinity","promptZh":"亲和力","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"The <strong>tendency (ability) of a drug to bind to its specific receptor<\/strong> to form a drug-receptor complex.","zh":"药物与特异性受体结合形成药物-受体复合物的能力（倾向）。"}]},{"label":"Key Points","labelZh":"考点提示","tone":"note","items":[{"en":"Both <strong>agonists<\/strong> and <strong>antagonists<\/strong> possess affinity; affinity is a major determinant of <strong>potency (EC50)<\/strong>.","zh":"激动剂与拮抗剂均具有亲和力；亲和力是决定药物效价强度（EC50）的重要因素。"}]}]},{"id":"s1-t08","section":1,"kind":"term","badge":"术语 08","prompt":"Efficacy","promptZh":"效能（内在活性）","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"Also called <strong>intrinsic activity<\/strong>: the <strong>tendency/ability of a drug, once bound, to activate the receptor<\/strong> and elicit a physiological response; reflected by the <strong>maximal response (Emax)<\/strong>.","zh":"又称内在活性：药物与受体结合后激活受体并产生生理/药理效应的能力，以最大效应（Emax）衡量。"}]},{"label":"Key Points","labelZh":"临床意义","tone":"note","items":[{"en":"Clinically, a drug with <strong>greater efficacy<\/strong> is generally more therapeutically beneficial than one that is merely more <strong>potent<\/strong>.","zh":"在临床治疗中，效能（Emax）高的药物通常比单纯效价（potency）高的药物更具治疗价值。"}]}]},{"id":"s1-t09","section":1,"kind":"term","badge":"术语 09","prompt":"Agonist","promptZh":"激动剂","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"A drug that <strong>binds to a receptor<\/strong> and produces a <strong>biological response mimicking the endogenous ligand<\/strong>; it possesses both <strong>strong affinity<\/strong> and <strong>good efficacy<\/strong>.","zh":"能与受体结合并产生模拟内源性配体生物学效应的药物，同时具有较强的亲和力（affinity）和内在活性/效能（efficacy）。"}]}]},{"id":"s1-t10","section":1,"kind":"term","badge":"术语 10","prompt":"Dose-response relationship","promptZh":"量效关系","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"Within a certain range, as the <strong>dose or concentration of a drug increases<\/strong>, the <strong>magnitude of its pharmacological effect<\/strong> increases continuously and gradually (positively correlated).","zh":"在一定剂量范围内，随着药物剂量或血药浓度的增加，药理效应的强度呈连续、渐进性增强（正相关）的关系。"}]},{"label":"Key Points","labelZh":"两类量效曲线","tone":"compare","items":[{"en":"<strong>Graded response<\/strong> (量反应): continuous increase/decrease measured by numeric values (e.g., BP, HR, expressed as mean ± SD).","zh":"量反应：效应呈连续增减，用具体测量数值及均数±标准差（x̄ ± s）表示（如血压、心率）。"},{"en":"<strong>Quantal response<\/strong> (质反应): all-or-none response (e.g., effective/ineffective, alive/dead) expressed as population frequency or percentage (%).","zh":"质反应：“全或无”反应（有效/无效、存活/死亡），以群体频数或百分率（%）表示。"}]}]},{"id":"s1-t11","section":1,"kind":"term","badge":"术语 11","prompt":"Potency","promptZh":"效价强度","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"A measure of the <strong>amount (dose/concentration) of a drug necessary to produce an effect of a given magnitude<\/strong>; commonly determined by <strong>EC50<\/strong> (the concentration producing 50% of maximal effect).","zh":"产生一定强度药理效应所需的药物剂量或浓度，用于比较药物相对有效性；常用半数有效浓度（EC50，产生50%最大效应的浓度）衡量。"}]},{"label":"Key Points","labelZh":"判读规律","tone":"note","items":[{"en":"The <strong>lower the EC50<\/strong>, the <strong>higher the potency<\/strong> (curve shifts to the left); largely determined by <strong>affinity<\/strong>.","zh":"EC50 越小（量效曲线越偏左），效价强度越大；主要由药物对受体的亲和力决定。"}]}]},{"id":"s1-t12","section":1,"kind":"term","badge":"术语 12","prompt":"Antagonist & Reversible competitive antagonist","promptZh":"拮抗剂与可逆性竞争性拮抗剂","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"<strong>Antagonist<\/strong>: a drug that <strong>decreases or blocks the actions<\/strong> of an agonist or endogenous ligand; it has <strong>strong affinity<\/strong> for the receptor but <strong>zero efficacy<\/strong> (intrinsic activity = 0).","zh":"拮抗剂：与受体具有较强亲和力但无内在活性（效能为0），本身不引起效应但能阻断或减弱激动剂/内源性配体作用的药物。"},{"en":"<strong>Reversible competitive antagonist<\/strong>: binds <strong>reversibly to the same binding site<\/strong> on the receptor as the agonist, preventing agonist binding; blockade can be overcome by increasing agonist concentration (parallel rightward shift of dose-response curve, <strong>Emax unchanged<\/strong>).","zh":"可逆性竞争性拮抗剂：与激动剂可逆性地竞争受体上的同一结合位点；增加激动剂浓度可克服拮抗（量效曲线平行右移，Emax 不变）。"}]}]},{"id":"s1-t13","section":1,"kind":"term","badge":"术语 13","prompt":"Partial agonist","promptZh":"部分激动剂","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"A drug whose <strong>efficacy is greater than zero but less than that of a full agonist<\/strong>; even when <strong>all receptors are occupied<\/strong>, its <strong>Emax is smaller<\/strong> than a full agonist's.","zh":"具有一定亲和力但内在活性（效能）介于0与完全激动剂之间的药物；即使占据全部受体，其最大效应（Emax）仍小于完全激动剂。"}]},{"label":"Key Points","labelZh":"双重调节作用","tone":"note","items":[{"en":"Can act <strong>agonistically<\/strong> when endogenous agonist is absent/low, or <strong>antagonistically<\/strong> in the presence of a full agonist (e.g., <strong>aripiprazole<\/strong> at dopamine receptors).","zh":"具有双向调节特征：单独存在时表现为弱激动，与完全激动剂共存时竞争受体而表现为拮抗（如阿立哌唑调节多巴胺通路）。"}]}]},{"id":"s1-t14","section":1,"kind":"term","badge":"术语 14","prompt":"Therapeutic index (TI), TD50, and ED50","promptZh":"治疗指数（TI）、半数中毒量（TD50）与半数有效量（ED50）","blocks":[{"label":"Definition","labelZh":"定义与公式","tone":"def","items":[{"en":"<strong>Therapeutic index (TI)<\/strong>: a measure of a <strong>drug's safety<\/strong>, defined as <strong>TI = TD50 / ED50<\/strong> (or <strong>LD50 / ED50<\/strong> in animal studies). A <strong>larger TI<\/strong> indicates a wider margin of safety between effective and toxic doses.","zh":"治疗指数（TI）：衡量药物安全性的指标，定义为 TI = TD50 / ED50（动物实验常以 LD50 / ED50 表示）。TI 值越大，安全范围越宽，药物越安全。"},{"en":"<strong>TD50<\/strong> (median toxic dose): the drug dose that produces a <strong>toxic effect in 50%<\/strong> of the population.","zh":"半数中毒量（TD50）：使半数（50%）群体出现毒性反应的药物剂量。"},{"en":"<strong>ED50<\/strong> (median effective dose): the drug dose that produces a <strong>therapeutic/desired response in 50%<\/strong> of the population.","zh":"半数有效量（ED50）：使半数（50%）群体产生预期治疗效应的药物剂量。"}]},{"label":"Key Points","labelZh":"举例与延伸","tone":"note","items":[{"en":"Classic examples: <strong>Penicillin<\/strong> has a large TI (high safety), whereas <strong>Warfarin<\/strong> and <strong>Digoxin<\/strong> have a narrow TI. Also note <strong>Safety Index (SI) = LD5 / ED95<\/strong>.","zh":"经典例子：青霉素 TI 大（安全性高），华法林和地高辛 TI 小（易中毒）。安全指数 SI = LD5 / ED95。"}]}]},{"id":"s1-t15","section":1,"kind":"term","badge":"术语 15","prompt":"Simple diffusion","promptZh":"简单扩散","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"A type of <strong>passive diffusion<\/strong> (lipid diffusion or aqueous diffusion through pores) driven solely by the <strong>concentration gradient<\/strong> (high → low concentration); it <strong>does not require a carrier<\/strong>, consumes <strong>no energy<\/strong>, and is <strong>not saturable<\/strong>.","zh":"被动转运的主要形式（脂溶扩散或经膜孔水溶扩散），由膜两侧浓度差驱动（高浓度→低浓度），不需要载体、不消耗能量、无饱和现象和竞争性抑制。"}]},{"label":"Key Points","labelZh":"影响因素","tone":"note","items":[{"en":"Most drugs cross membranes this way; rate depends on <strong>lipid solubility (partition coefficient)<\/strong>, <strong>molecular weight<\/strong>, <strong>ionization degree<\/strong>, and concentration gradient.","zh":"绝大多数药物以此方式跨膜；转运速率取决于药物脂溶性、分子量、解离度及膜两侧浓度差。"}]}]},{"id":"s1-t16","section":1,"kind":"term","badge":"术语 16","prompt":"Facilitated diffusion","promptZh":"易化扩散","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"A <strong>carrier-mediated passive transport<\/strong> moving drugs <strong>down a concentration gradient<\/strong> without consuming ATP; unlike simple diffusion, it exhibits <strong>saturation kinetics<\/strong> and <strong>competitive inhibition<\/strong>, and proceeds faster.","zh":"载体介导的被动转运：顺浓度梯度进行、不消耗能量，但需要特定载体或通道蛋白参与，因此具有饱和现象和竞争性抑制，转运速度比简单扩散快。"}]}]},{"id":"s1-t17","section":1,"kind":"term","badge":"术语 17","prompt":"Ion trapping","promptZh":"离子障 / 离子捕获","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"Because only the <strong>un-ionized (uncharged, lipophilic)<\/strong> form of a weak acid or base diffuses freely across membranes while the <strong>ionized (charged)<\/strong> form cannot, a <strong>weak acidic drug becomes concentrated in a higher-pH (alkaline) compartment<\/strong>, and a <strong>weak basic drug accumulates in a lower-pH (acidic) compartment<\/strong>.","zh":"由于弱酸或弱碱性药物的非解离型（脂溶性）易跨膜扩散而解离型（极性）不易跨膜，导致药物在解离度较大的一侧蓄积：弱酸性药物易滞留于高 pH（偏碱）侧，弱碱性药物易滞留于低 pH（偏酸）侧。"}]},{"label":"Key Points","labelZh":"临床应用","tone":"note","items":[{"en":"Clinical significance: <strong>alkalinizing urine<\/strong> promotes renal excretion of <strong>weak acids<\/strong> (e.g., aspirin/phenobarbital poisoning), while <strong>acidifying urine<\/strong> promotes excretion of <strong>weak bases<\/strong>.","zh":"临床意义：碱化尿液可使弱酸性药物（如阿司匹林、苯巴比妥）在尿中解离增多、重吸收减少而加速排泄；酸化尿液则促进弱碱性药物排泄。"}]}]},{"id":"s1-t18","section":1,"kind":"term","badge":"术语 18","prompt":"Active transport","promptZh":"主动转运","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"Transmembrane transport mediated by <strong>specific carrier proteins<\/strong> that is <strong>energy-dependent (ATP hydrolysis)<\/strong>, capable of moving drugs <strong>against a concentration gradient<\/strong> (low → high), and shows <strong>saturation kinetics<\/strong> and competitive inhibition.","zh":"细胞在特异性载体蛋白介导下消耗能量（ATP），将药物逆浓度梯度（低浓度→高浓度）跨膜转运的过程，具有饱和性及竞争性抑制特点（分原发与继发主动转运）。"}]}]},{"id":"s1-t19","section":1,"kind":"term","badge":"术语 19","prompt":"Endocytosis & Exocytosis","promptZh":"胞吞与胞吐","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"<strong>Endocytosis<\/strong>: transport of exceptionally large molecules/particles into the cell via <strong>engulfment by the cell membrane<\/strong> and pinching off of a <strong>drug-filled vesicle<\/strong> (includes pinocytosis and phagocytosis).","zh":"胞吞作用：细胞摄取大分子或颗粒性物质时，细胞膜向内凹陷包裹物质形成囊泡并将其输入细胞内的过程（包括胞饮与吞噬）。"},{"en":"<strong>Exocytosis<\/strong>: the reverse process by which cells <strong>secrete large molecules<\/strong> (e.g., neurotransmitters) via intracellular vesicles that migrate to and <strong>fuse with the plasma membrane<\/strong> to release contents outside.","zh":"胞吐作用：胞吞的逆过程，细胞内囊泡移至细胞表面并与质膜融合，将大分子物质（如神经递质）排出细胞外的过程。"}]}]},{"id":"s1-t20","section":1,"kind":"term","badge":"术语 20","prompt":"Absorption","promptZh":"吸收","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"The <strong>passage of a drug from its site of administration into the systemic blood circulation (plasma)<\/strong>.","zh":"药物从给药部位转运进入血液循环（血浆）的过程。"}]},{"label":"Key Points","labelZh":"吸收速度排序","tone":"note","items":[{"en":"Absorption rate: <strong>Inhalation > Sublingual > Intramuscular (IM) > Subcutaneous (SC) > Oral > Rectal > Cutaneous<\/strong> (IV bypasses absorption directly into blood).","zh":"吸收速率排序：吸入 > 舌下 > 肌内注射 > 皮下注射 > 口服 > 直肠 > 经皮给药（静脉注射无吸收过程）。"}]}]},{"id":"s1-t21","section":1,"kind":"term","badge":"术语 21","prompt":"Bioavailability & First-pass elimination","promptZh":"生物利用度与首过消除（首过效应）","blocks":[{"label":"Definition","labelZh":"定义与公式","tone":"def","items":[{"en":"<strong>Bioavailability (F)<\/strong>: the <strong>fraction of an orally (or extravascularly) administered dose that reaches the systemic circulation as intact, unchanged drug<\/strong>. Formula: <strong>F = (AUCpo × Div) / (AUCiv × Dpo)<\/strong>.","zh":"生物利用度（F）：口服（或血管外给药）后，以原形药物进入体循环的剂量分数。公式：F = (AUCpo × Div) / (AUCiv × Dpo)。"},{"en":"<strong>First-pass elimination (first-pass effect)<\/strong>: after oral absorption, a drug enters the <strong>portal circulation<\/strong> and is partially metabolized by enzymes in the <strong>gut wall and liver<\/strong> before reaching the systemic circulation, thereby reducing its bioavailability.","zh":"首过效应（首过消除）：某些药物口服吸收后，首次通过肠壁和门静脉进入肝脏时被酶代谢灭活，导致进入体循环的有效原形药量减少的现象（舌下/静脉给药可避开）。"}]}]},{"id":"s1-t22","section":1,"kind":"term","badge":"术语 22","prompt":"Area under the curve (AUC)","promptZh":"药-时曲线下面积","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"The <strong>total integrated area under the plasma drug concentration–time curve<\/strong> (Cp vs. time), reflecting the <strong>total relative amount of drug<\/strong> that enters the systemic circulation (used to calculate <strong>bioavailability F<\/strong> and <strong>total clearance CLtot = Q / AUC<\/strong>).","zh":"血药浓度-时间曲线下所围成的面积，反映进入体循环的药物相对总量，可用于计算生物利用度（F）及总清除率（CLtot = Q / AUC）。"}]}]},{"id":"s1-t23","section":1,"kind":"term","badge":"术语 23","prompt":"Distribution","promptZh":"分布","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"The process by which a drug <strong>reversibly leaves the bloodstream<\/strong> and enters the <strong>interstitium (extracellular fluid)<\/strong> and/or the <strong>cells of tissues and organs<\/strong>.","zh":"药物吸收进入血液循环后，可逆性地离开血管进入组织间液（细胞外液）及各组织器官细胞内的过程。"}]},{"label":"Key Points","labelZh":"主要影响因素","tone":"note","items":[{"en":"Depends primarily on <strong>blood flow<\/strong>, <strong>capillary permeability<\/strong>, <strong>plasma protein binding<\/strong> (only unbound drug is active and diffusible), and <strong>drug hydrophobicity (lipid solubility)<\/strong>.","zh":"主要取决于器官血流量、毛细血管通透性、血浆蛋白结合率（仅游离型具活性和扩散能力）以及药物疏水性/脂溶性。"}]}]},{"id":"s1-t24","section":1,"kind":"term","badge":"术语 24","prompt":"Blood-brain barrier (BBB)","promptZh":"血脑屏障","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"The specialized physiological barrier formed by <strong>tight-junction brain capillary endothelial cells and neuroglial cells<\/strong> (between plasma and brain extracellular fluid) and the <strong>choroid plexus<\/strong> (between plasma and CSF), restricting entry of polar/water-soluble drugs into the CNS.","zh":"由脑毛细血管壁（紧密连接内皮细胞）与神经胶质细胞构成的血浆-脑细胞外液屏障，以及由脉络丛构成的血浆-脑脊液屏障，限制极性/水溶性药物进入中枢神经系统。"}]},{"label":"Key Points","labelZh":"穿透方式","tone":"note","items":[{"en":"Drugs enter the brain mainly by being <strong>highly lipid-soluble<\/strong> (passive diffusion) or via <strong>specific active transport carriers<\/strong> (e.g., levodopa).","zh":"药物进入脑内主要依靠高脂溶性被动扩散，或借由特异性载体主动转运（如左旋多巴）。"}]}]},{"id":"s1-t25","section":1,"kind":"term","badge":"术语 25","prompt":"Apparent volume of distribution (Vd)","promptZh":"表观分布容积","blocks":[{"label":"Definition","labelZh":"定义与公式","tone":"def","items":[{"en":"A theoretical (abstract) volume defined as the <strong>volume that would contain the total body content of the drug (Q) at a concentration equal to plasma concentration (Cp)<\/strong> at dynamic equilibrium: <strong>Vd = Q / Cp<\/strong>. It does not represent a real physiological volume.","zh":"药物在体内达动态平衡后，体内总药量（Q）与血浆药物浓度（Cp）的比值：Vd = Q / Cp。这是一个理论概念，不代表真实生理容积，但可反映药物在体内的分布广泛程度。"}]},{"label":"Key Points","labelZh":"大小意义","tone":"note","items":[{"en":"<strong>Small Vd<\/strong>: confined to plasma (large MW or high plasma protein binding); <strong>Large Vd<\/strong> (may exceed total body water): extensively distributed into tissues/fat outside plasma.","zh":"Vd 小表示药物主要滞留于血浆（分子量过大或血浆蛋白结合率高）；Vd 大（甚至超过体液总量）表示药物广泛分布或蓄积于血管外组织/脂肪中。"}]}]},{"id":"s1-t26","section":1,"kind":"term","badge":"术语 26","prompt":"Drug metabolism (Phase I & Phase II reactions)","promptZh":"药物代谢（一相代谢与二相代谢）","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"<strong>Drug metabolism (biotransformation)<\/strong>: enzymatic chemical alteration of drugs in the body (primarily in the <strong>liver<\/strong>) to convert lipophilic compounds into more <strong>polar, water-soluble metabolites<\/strong> for renal/biliary elimination.","zh":"药物代谢（生物转化）：药物在体内（主要在肝脏，其次小肠、肾、脑等）经酶催化发生化学结构改变的过程，通常使脂溶性药物变为极性更高、水溶性更强的代谢物以便排泄。"},{"en":"<strong>Phase I metabolism<\/strong> (functionalization): <strong>oxidation, reduction, or hydrolysis<\/strong> (mostly via <strong>cytochrome P450<\/strong>) introducing/unmasking polar groups (-OH, -SH, -NH2, -COOH); activity may increase, decrease, or remain unchanged.","zh":"一相代谢（官能团引入/暴露反应）：氧化、还原、水解（主要由细胞色素 P450 催化），引入或暴露极性基团；代谢物活性可能减弱、增强或不变。"},{"en":"<strong>Phase II metabolism<\/strong> (conjugation): coupling of drug or Phase I metabolite with endogenous polar groups (<strong>glucuronidation<\/strong>—most common, sulfation, methylation, acetylation), producing <strong>water-soluble, usually inactive<\/strong> conjugates easily excreted.","zh":"二相代谢（结合反应）：原形药或一相代谢物与内源性物质（葡萄糖醛酸——最常见最重要、硫酸、甲基、乙酰基等）结合，生成水溶性高、通常无活性的结合物利于排出。"}]}]},{"id":"s1-t27","section":1,"kind":"term","badge":"术语 27","prompt":"Hepatic enzyme inducer & Hepatic enzyme inhibitor","promptZh":"肝药酶诱导剂与肝药酶抑制剂","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"<strong>Hepatic enzyme inducer<\/strong>: a drug that <strong>enhances CYP450 activity or accelerates enzyme synthesis<\/strong> (e.g., barbiturates/phenobarbital), speeding up metabolism of itself or co-administered drugs → <strong>loss of effectiveness<\/strong> (or ↑ toxicity if mediated by an active/toxic metabolite).","zh":"肝药酶诱导剂：能增强肝药酶（CYP450）活性或加速其合成的药物（如巴比妥类），加快自身或其他合用药物的代谢，使其疗效减弱/作用缩短（若经活性/毒性代谢物起效，则反而增加毒性）。"},{"en":"<strong>Hepatic enzyme inhibitor<\/strong>: a drug that <strong>inhibits CYP450 activity or reduces enzyme synthesis<\/strong>, slowing down metabolism of co-administered drugs → <strong>enhances and prolongs<\/strong> their actions/toxicity (or reduces activity of prodrugs requiring activation).","zh":"肝药酶抑制剂：抑制肝药酶活性或减少其合成的药物，减慢其他合用药物的代谢，使其作用明显增强或延长、毒性增加（对需代谢活化的前药则使其失效）。"}]}]},{"id":"s1-t28","section":1,"kind":"term","badge":"术语 28","prompt":"Enterohepatic circulation","promptZh":"肝肠循环","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"A cycle in which <strong>drug conjugates (e.g., glucuronides)<\/strong> formed in the liver are <strong>excreted via bile into the intestine<\/strong>, where they are <strong>hydrolyzed back to free drug<\/strong> and <strong>reabsorbed<\/strong> through the intestinal epithelium back to the liver and systemic circulation.","zh":"肝脏形成的药物结合物（如葡萄糖醛酸结合物）经胆汁排入肠道后，在肠道内被水解重新释放出游离药物，再经小肠上皮吸收返回肝脏和体循环的循环过程。"}]},{"label":"Key Points","labelZh":"药代意义","tone":"note","items":[{"en":"Clinical consequence: <strong>prolongs the duration of drug action and half-life<\/strong>.","zh":"药代学意义：延长药物在体内的停留时间、半衰期及作用持续时间。"}]}]},{"id":"s1-t29","section":1,"kind":"term","badge":"术语 29","prompt":"Elimination","promptZh":"消除","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"The irreversible <strong>removal of active drug from the body<\/strong>, encompassing both <strong>drug metabolism (biotransformation)<\/strong> and <strong>drug excretion<\/strong>; in first-order kinetics, elimination rate = <strong>Cp × CLtot<\/strong>.","zh":"活性药物从体内不可逆清除的总过程，包括药物代谢（生物转化）与药物排泄两部分；一级动力学下消除速率与瞬时血药浓度成正比（Rate = Cp × CLtot）。"}]}]},{"id":"s1-t30","section":1,"kind":"term","badge":"术语 30","prompt":"Drug excretion","promptZh":"药物排泄","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"The final process by which <strong>unchanged drugs and their metabolites are removed from the body<\/strong> via excretory organs—chiefly the <strong>kidneys<\/strong> (urine), as well as bile/feces, lungs, saliva, sweat, and breast milk.","zh":"原形药物及其代谢产物通过排泄器官被彻底排出体外的过程，主要途径为肾脏排泄，其次为胆汁/肠道、肺、乳汁等。"}]},{"label":"Key Points","labelZh":"肾排泄三过程","tone":"note","items":[{"en":"Renal excretion involves 3 fundamental processes: <strong>Glomerular filtration<\/strong>, <strong>Active tubular secretion<\/strong> (most effective mechanism), and <strong>Passive tubular reabsorption<\/strong> (pH-dependent).","zh":"肾排泄三大过程：肾小球滤过、肾小管主动分泌（最有效的肾清除机制）、肾小管被动重吸收（受尿液 pH 影响）。"}]}]},{"id":"s1-t31","section":1,"kind":"term","badge":"术语 31","prompt":"Elimination half-life (t1/2)","promptZh":"消除半衰期","blocks":[{"label":"Definition","labelZh":"定义与公式","tone":"def","items":[{"en":"The <strong>time taken for the plasma drug concentration (Cp) or total body drug amount to decrease by half (50%)<\/strong>.","zh":"血浆药物浓度或体内总药量下降一半（50%）所需的时间。"},{"en":"Formula (first-order kinetics): <strong>t1/2 = ln 2 / kel = 0.693 × Vd / CLtot<\/strong> (determined jointly by <strong>Vd<\/strong> and <strong>CLtot<\/strong>).","zh":"一级动力学公式：t1/2 = 0.693 / kel = 0.693 × Vd / CLtot（由表观分布容积 Vd 和总清除率 CLtot 共同决定）。"}]}]},{"id":"s1-t32","section":1,"kind":"term","badge":"术语 32","prompt":"Pharmacokinetics (PK) & Pharmacodynamics (PD)","promptZh":"药代动力学与药效学","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"<strong>Pharmacokinetics (PK)<\/strong> (<em>“what the body does to the drug”<\/em>): the measurement and formal interpretation of changes with time of drug concentrations in the body in relation to dosing—covering <strong>ADME (Absorption, Distribution, Metabolism, Excretion)<\/strong>.","zh":"药代动力学（机体对药物的作用）：研究药物在体内的吸收、分布、代谢、排泄（ADME）过程及血药浓度随时间动态变化规律的学科。"},{"en":"<strong>Pharmacodynamics (PD)<\/strong> (<em>“what the drug does to the body”<\/em>): the study of the <strong>biochemical, physiological, and molecular effects of drugs on the body<\/strong> and their mechanisms of action (e.g., drug-receptor interactions).","zh":"药效学（药物对机体的作用）：研究药物对机体的生物化学、生理学和分子作用及其作用机制（如药物-受体相互作用、量效关系）的学科。"}]}]},{"id":"s1-t33","section":1,"kind":"term","badge":"术语 33","prompt":"Clearance (CL)","promptZh":"清除率","blocks":[{"label":"Definition","labelZh":"定义与公式","tone":"def","items":[{"en":"The <strong>volume of plasma<\/strong> that contains the total amount of drug <strong>removed from the body per unit time<\/strong> (units: <strong>mL/min<\/strong> or <strong>L/h<\/strong>).","zh":"机体消除器官在单位时间内清除药物的血浆容积（即单位时间内有多少毫升血浆中所含药物被完全清除），单位为 mL/min 或 L/h。"},{"en":"Key equations: <strong>CLren = (Cu × Vu) / Cp<\/strong>; <strong>CLtot = Q / AUC<\/strong>; at steady-state infusion, <strong>Infusion rate X = Css × CLtot<\/strong>.","zh":"核心公式：CLren = (Cu × Vu) / Cp；单次静注 CLtot = Q / AUC；恒速滴注达稳态时 X = Css × CLtot。"}]}]},{"id":"s1-t34","section":1,"kind":"term","badge":"术语 34","prompt":"Steady-state concentration (Css) & Loading dose","promptZh":"稳态血药浓度与负荷剂量","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"<strong>Steady-state concentration (Css)<\/strong>: the plateau plasma drug concentration reached when the rate of drug administration equals the rate of elimination during repeated fixed-dose/fixed-interval dosing; reached in approximately <strong>5 half-lives (5 t1/2)<\/strong>.","zh":"稳态血药浓度（Css）：按等量等间隔连续多次给药，给药速率与消除速率相等时血药浓度所达到的稳定水平；一般经约 5 个半衰期达到稳态。"},{"en":"<strong>Loading dose<\/strong>: a <strong>single large initial dose<\/strong> used to raise plasma concentration to a therapeutic level <strong>more rapidly<\/strong> than repeated smaller maintenance doses.","zh":"负荷剂量（首剂加倍）：用于比重复小剂量更快将血药浓度提高至有效治疗水平（治疗窗内）的单次较大初始剂量，随后以小剂量维持。"}]}]},{"id":"s1-t35","section":1,"kind":"term","badge":"术语 35","prompt":"Bactericidal drugs & Bacteriostatic drugs","promptZh":"杀菌药与抑菌药","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"<strong>Bactericidal drugs<\/strong>: antibacterial agents that <strong>directly kill bacteria<\/strong> (e.g., <strong>β-lactams/penicillins, aminoglycosides, quinolones<\/strong>).","zh":"杀菌药：不仅能抑制而且能直接杀灭细菌的抗菌药物（如 β-内酰胺类/青霉素、氨基糖苷类、喹诺酮类）。"},{"en":"<strong>Bacteriostatic drugs<\/strong>: antibacterial agents that <strong>inhibit bacterial growth and reproduction<\/strong>, relying on the host immune system to clear the pathogen (e.g., <strong>sulfonamides, trimethoprim, tetracyclines<\/strong>).","zh":"抑菌药：仅抑制细菌生长繁殖而不直接杀灭细菌的药物，需借助宿主免疫系统清除病原体（如磺胺类、甲氧苄啶、四环素类）。"}]}]},{"id":"s1-t36","section":1,"kind":"term","badge":"术语 36","prompt":"Chemotherapy","promptZh":"化学治疗（化疗）","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"The use of <strong>chemical agents<\/strong> with <strong>selective toxicity<\/strong> to inhibit the proliferation of or kill <strong>pathogenic microorganisms<\/strong> (bacteria, viruses, fungi, parasites) or <strong>malignant tumor cells<\/strong> while minimizing harm to host cells.","zh":"利用具有选择性毒性的化学药物抑制或杀灭病原微生物（细菌、真菌、病毒、寄生虫）或恶性肿瘤细胞（抑制其增殖、浸润与播散），同时尽量减少对宿主正常细胞损害的治疗方法。"}]}]},{"id":"s1-t37","section":1,"kind":"term","badge":"术语 37","prompt":"Antibiotics","promptZh":"抗生素","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"<strong>Secondary metabolites<\/strong> produced by <strong>microorganisms<\/strong> (bacteria, fungi, actinomycetes) or higher organisms (and their semi-synthetic derivatives) that can <strong>inhibit the growth of or kill other pathogens/microbes<\/strong> by interfering with essential cellular functions.","zh":"由微生物（细菌、真菌、放线菌等）或高等动植物在生活过程中产生的具有抗病原体或其他活性的次级代谢产物（及半合成衍生物），能在低浓度下干扰其他生活细胞发育功能、抑制或杀灭病原微生物。"}]}]},{"id":"s1-t38","section":1,"kind":"term","badge":"术语 38","prompt":"Re-entry","promptZh":"折返激动","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"A cardiac arrhythmia mechanism in which a <strong>single electrical impulse re-enters and repeatedly excites previously excited myocardial areas<\/strong> along an anatomical or functional circuit, resulting from partial conduction block.","zh":"一次心脏冲动下传后，因传导通路存在解剖或功能性环路及单向传导阻滞，冲动沿另一途径折回原处并再次兴奋已脱离不应期的心肌，导致反复循环激动的现象。"}]},{"label":"Key Points","labelZh":"形成的三大条件","tone":"note","items":[{"en":"3 prerequisites for re-entry: ① an anatomical/functional <strong>circuit<\/strong>; ② a <strong>unidirectional conduction block<\/strong>; ③ slow conduction so that the <strong>retrograde impulse does not encounter refractory tissue<\/strong>.","zh":"折返形成的三个条件：① 存在传导环路；② 存在单向传导阻滞；③ 逆传冲动返回时原部位已脱离有效不应期。"}]}]},{"id":"s1-t39","section":1,"kind":"term","badge":"术语 39","prompt":"Withdrawal syndrome","promptZh":"戒断综合征","blocks":[{"label":"Definition","labelZh":"定义","tone":"def","items":[{"en":"A characteristic constellation of <strong>physical and psychological symptoms<\/strong> occurring upon <strong>abrupt discontinuation or dose reduction<\/strong> after prolonged/repeated use of a psychoactive or dependence-producing drug; symptoms are typically <strong>opposite to the drug's pharmacological effects<\/strong> and serve as a hallmark of <strong>physical dependence<\/strong>.","zh":"长期或大剂量反复使用某种精神活性物质/成瘾药物后，在突然停药或减量时出现的一组特征性躯体与心理症候群，通常表现为与原药物药理作用相反的症状，是躯体依赖形成的重要标志。"}]}]},{"id":"s1-q02","section":1,"kind":"essay","badge":"Q2","prompt":"2. Difference between Phase I and Phase II drug metabolism","promptZh":"一相代谢与二相代谢的区别","blocks":[{"label":"Comparison","labelZh":"核心对比总览","tone":"compare","items":[{"en":"<strong>Phase I (Functionalization)<\/strong>: includes <strong>oxidation, reduction, and hydrolysis<\/strong> (e.g., demethylation), mostly catalyzed by hepatic <strong>cytochrome P450 (CYP)<\/strong> enzymes; introduces or unmasks polar functional groups (<strong>-OH, -SH, -NH2, -COOH<\/strong>).","zh":"一相代谢（官能团反应）：包括氧化、还原、水解（如去甲基化），主要由肝脏细胞色素 P450（CYP）催化，通过引入或暴露极性基团（-OH、-SH、-NH2、-COOH）提高极性。"},{"en":"<strong>Phase II (Conjugation)<\/strong>: couples the parent drug or Phase I metabolite with <strong>endogenous polar molecules<\/strong>—<strong>glucuronidation<\/strong> (most common & important), sulfation, methylation, or acetylation—taking place mainly in the liver.","zh":"二相代谢（结合反应）：主要在肝脏进行，将原形药物或一相代谢物与内源性极性基团结合（葡萄糖醛酸结合最常见最重要，其次为硫酸、甲基、乙酰基结合）。"},{"en":"<strong>Activity & Polarity outcome<\/strong>: Phase I metabolites become more polar, but their pharmacological activity may be <strong>decreased, unchanged, or even increased<\/strong> (e.g., prodrug activation); Phase II conjugates are <strong>highly polar, water-soluble, and generally therapeutically inactive<\/strong>, readily excreted in urine or bile.","zh":"活性与极性变化：一相代谢产物极性升高，但药理活性可能降低、不变甚至增强（如前药活化）；二相代谢产物水溶性显著增加，通常失去活性且毒性降低，易于经肾或胆汁排出。"},{"en":"<strong>Sequence<\/strong>: Phase I <strong>usually precedes<\/strong> Phase II (providing functional handles for conjugation), though some drugs with pre-existing polar groups undergo Phase II directly.","zh":"先后顺序：通常先经一相代谢再行二相代谢，但并非绝对（本身含极性基团的药物可直接进入二相结合）。"}],"table":{"headers":["对比维度","Phase I 一相代谢","Phase II 二相代谢"],"rows":[["反应类型","Oxidation, reduction, hydrolysis（氧化/还原/水解）","Conjugation（结合：葡萄糖醛酸/硫酸/甲基/乙酰化）"],["主要酶系","Cytochrome P450 (CYP450) 肝药酶","Transferases（转移酶，如 UGT）"],["极性与水溶性","Moderately increased（极性增加）","Markedly increased（水溶性显著增强，易排泄）"],["代谢物活性","Decreased, unchanged, or increased（可减/不变/活化）","Usually inactive & less toxic（通常失活、解毒）"]]}}]},{"id":"s1-q03","section":1,"kind":"essay","badge":"Q3","prompt":"3. First-order kinetics vs. Zero-order (saturation) kinetics","promptZh":"一级动力学消除与零级（饱和）动力学消除","blocks":[{"label":"Comparison","labelZh":"核心机制与特征对比","tone":"compare","items":[{"en":"<strong>First-order kinetics<\/strong>: the <strong>amount of drug eliminated per unit time is directly proportional to plasma concentration (Cp)<\/strong>—i.e., a <strong>constant fraction<\/strong> of drug is eliminated per unit time (<strong>Ct = C0 · e^(-kel·t)<\/strong>; <strong>Rate = Cp × CLtot<\/strong>).","zh":"一级动力学消除（恒比消除）：单位时间内消除的药量与瞬时血药浓度成正比（即恒定比例消除），指数衰减 Ct = C0·e^(-kt)，绝大多数药物在治疗剂量下符合一级动力学。"},{"en":"<strong>First-order half-life & steady state<\/strong>: <strong>t1/2 = 0.693 / kel = 0.693 × Vd / CLtot<\/strong> is <strong>constant<\/strong> (independent of dose); <strong>steady state (Css)<\/strong> is reached in <strong>5 half-lives<\/strong> and scales linearly with dose rate.","zh":"一级动力学半衰期恒定（与剂量无关），连续给药约经 5 个半衰期达到稳态浓度（Css），且 Css 与给药剂量呈线性关系，安全易控。"},{"en":"<strong>Zero-order (saturation) kinetics<\/strong>: occurs when <strong>eliminating enzymes or transport carriers become saturated<\/strong>; the drug is removed at a <strong>constant rate (constant amount per unit time) independent of plasma concentration<\/strong>.","zh":"零级/饱和动力学消除（恒量消除）：当药物代谢酶或转运载体达到饱和时发生，单位时间内消除恒定药量，消除速率不再随血药浓度升高而增加。"},{"en":"<strong>Clinical consequences of zero-order kinetics<\/strong>: ① <strong>t1/2 is NOT constant<\/strong> (duration of action increases steeply with dose); ② the relationship between dose and <strong>steady-state Cp is steep and unpredictable<\/strong>, easily leading to drug accumulation and toxicity (e.g., ethanol, high-dose aspirin, phenytoin).","zh":"零级动力学临床后果：① 半衰期不恒定，药效持续时间强烈依赖剂量；② 剂量微增即可引起稳态血药浓度陡升且难以预测，极易蓄积中毒（如乙醇、大剂量阿司匹林、苯妥英钠）。"}],"table":{"headers":["对比项","First-order 一级动力学","Zero-order (Saturation) 零级/饱和动力学"],"rows":[["消除方式","Constant fraction / 恒比消除 (Rate ∝ Cp)","Constant amount / 恒量消除 (Rate = 常数)"],["发生原因","Enzymes/carriers unsaturated（酶/载体未饱和）","Enzymes/carriers saturated（酶/载体饱和）"],["半衰期 t1/2","Constant（恒定，与剂量无关）","Not constant（随剂量增大而延长）"],["剂量与 Css 关系","Linear & predictable（线性、可预测）","Steep & unpredictable（陡峭、易蓄积中毒）"]]}}]},{"id":"s1-q04","section":1,"kind":"essay","badge":"Q4","prompt":"4. Competitive vs. Non-competitive antagonist","promptZh":"竞争性拮抗剂与非竞争性拮抗剂的比较","blocks":[{"label":"Comparison","labelZh":"作用机制与量效曲线对比","tone":"compare","items":[{"en":"<strong>Competitive (reversible) antagonist<\/strong>: has <strong>affinity<\/strong> for the receptor (<strong>zero efficacy<\/strong>) and binds <strong>reversibly to the SAME binding site<\/strong> as the agonist, preventing agonist binding.","zh":"竞争性拮抗剂：对受体有亲和力但无内在活性（效能为0），与激动剂可逆地结合于受体的同一结合位点，阻止激动剂结合。"},{"en":"<strong>Effect of competitive antagonist on dose-response curve<\/strong>: blockade is <strong>surmountable<\/strong> by increasing agonist dose → <strong>parallel rightward shift<\/strong> of the agonist curve (<strong>↑ EC50 / ↓ apparent potency<\/strong>), while <strong>Emax remains unchanged<\/strong> (e.g., atropine vs. ACh; propranolol vs. isoprenaline).","zh":"竞争性拮抗剂对量效曲线的影响：加大激动剂剂量可克服拮抗，使量效曲线平行右移（EC50 增大/表观效价降低），但最大效应 Emax 不变（如阿托品、普萘洛尔）。"},{"en":"<strong>Non-competitive (or irreversible) antagonist<\/strong>: binds to an <strong>allosteric site distinct from the agonist binding site<\/strong> (or binds <strong>covalently/irreversibly<\/strong> to the active site, e.g., phenoxybenzamine), preventing receptor activation.","zh":"非竞争性（或不可逆）拮抗剂：结合于受体上与激动剂结合位点不同的部位（变构位点），或以共价键不可逆结合活性位点（如酚苄明），阻止受体激活。"},{"en":"<strong>Effect of non-competitive antagonist on dose-response curve<\/strong>: blockade is <strong>insurmountable<\/strong> even at high agonist concentrations → <strong>decreases Emax<\/strong> (downward shift of curve); restoration of responsiveness requires synthesis of new receptors.","zh":"非竞争性拮抗剂对量效曲线的影响：即使大幅增加激动剂浓度也无法完全克服，导致最大效应 Emax 显著降低（曲线压低）；不可逆结合需等待新受体合成才能恢复。"}],"table":{"headers":["对比项","Competitive 竞争性拮抗剂","Non-competitive 非竞争性拮抗剂"],"rows":[["结合位点","Same site as agonist（同一结合位点）","Different site / or covalent irreversible（不同位点或共价不可逆）"],["能否被高浓度激动剂克服","Yes, surmountable（可克服）","No, insurmountable（不可克服）"],["Emax（最大效应）","Unchanged（不变）","Decreased（降低）"],["量效曲线变化","Parallel rightward shift（平行右移，EC50↑）","Downward shift（曲线压低，Emax↓）"]]}}]},{"id":"s2-q01","section":2,"kind":"essay","badge":"Q1","prompt":"1. Actions of Acetylcholine (ACh)","promptZh":"乙酰胆碱（ACh）的药理作用","blocks":[{"label":"MOA","labelZh":"作用特点与受体","tone":"moa","items":[{"en":"Direct-acting cholinergic agonist activating both <strong>muscarinic (M, GPCR)<\/strong> and <strong>nicotinic (N, ligand-gated Na+ channel)<\/strong> receptors; rapidly hydrolyzed by <strong>acetylcholinesterase (AChE)<\/strong>, hence <strong>no clinical use<\/strong> (experimental tool only).","zh":"直接作用于 M 受体（G蛋白偶联受体）与 N 受体（配体门控 Na+ 通道）的胆碱受体激动剂；极易被乙酰胆碱酯酶（AChE）迅速水解，临床无实用价值，仅作实验工具药。"}]},{"label":"Actions","labelZh":"主要药理作用（五系统）","tone":"actions","items":[{"en":"<strong>Cardiovascular — Heart (M2)<\/strong>: <strong>decreases heart rate<\/strong> (SA node) and <strong>cardiac output<\/strong>, slows AV conduction (mimics vagal stimulation).","zh":"心血管——心脏（M2）：减慢心率、减弱心肌收缩力、降低心排出量、减慢房室传导（模拟迷走神经兴奋）。"},{"en":"<strong>Cardiovascular — Blood pressure & vessels (M3)<\/strong>: <strong>decreases blood pressure<\/strong> via activation of <strong>M3 receptors on vascular endothelial cells → nitric oxide (NO) production → activation of protein kinase G → vascular smooth muscle relaxation → vasodilation<\/strong>.","zh":"心血管——血管与血压（M3）：激动血管内皮细胞 M3 受体 → 释放一氧化氮（NO）→ 激活蛋白激酶 G → 血管平滑肌舒张 → 血压下降。"},{"en":"<strong>Visceral smooth muscle (M3)<\/strong>: contracts smooth muscle — ① <strong>GI tract<\/strong>: ↑ peristaltic activity & tone; ② <strong>Urinary bladder<\/strong>: detrusor contraction → expulsion of urine; ③ <strong>Bronchi<\/strong>: bronchoconstriction.","zh":"内脏平滑肌（M3）：收缩平滑肌——① 胃肠道蠕动增加；② 膀胱逼尿肌收缩、促进排尿；③ 支气管平滑肌收缩。"},{"en":"<strong>Exocrine glands (M3)<\/strong>: stimulates secretion → <strong>↑ sweating, lacrimation, salivation, and bronchial secretions<\/strong>.","zh":"外分泌腺（M3）：腺体分泌全面增多（出汗、流泪、流涎、支气管分泌物增多）。"},{"en":"<strong>Eye (M3)<\/strong>: stimulates <strong>pupillary sphincter contraction → miosis<\/strong> (pupil constriction) and <strong>ciliary muscle contraction<\/strong> (accommodation for near vision).","zh":"眼（M3）：激动瞳孔括约肌收缩致缩瞳（miosis），激动睫状肌收缩以适应视近物。"}]}]},{"id":"s2-q02","section":2,"kind":"essay","badge":"Q2","prompt":"2. Pharmacological actions, therapeutic uses, and adverse effects of Atropine","promptZh":"阿托品的药理作用、临床应用与不良反应","blocks":[{"label":"MOA","labelZh":"作用机制","tone":"moa","items":[{"en":"<strong>Reversible competitive antagonist at muscarinic (M) receptors<\/strong> with high affinity; prevents ACh from binding and acts both <strong>centrally and peripherally<\/strong>.","zh":"高亲和力、可逆性竞争性 M 胆碱受体拮抗剂，阻断 ACh 与 M 受体结合，兼具外周与中枢作用。"}]},{"label":"Actions","labelZh":"药理作用","tone":"actions","items":[{"en":"<strong>Eye<\/strong>: persistent <strong>mydriasis<\/strong> (pupil dilation, unresponsive to light), <strong>cycloplegia<\/strong> (inability to focus for near vision), and <strong>↑ intraocular pressure<\/strong> (dangerous in narrow-angle glaucoma).","zh":"眼：持久扩瞳（对光反射消失）、调节麻痹（无法看清近物），并升高眼内压（闭角型青光眼危险）。"},{"en":"<strong>Secretions<\/strong>: blocks <strong>salivary, sweat, bronchial, and lacrimal glands<\/strong> even at <strong>very low doses<\/strong> (dry mouth, dry skin, ↑ body temperature).","zh":"腺体分泌：极低剂量即可明显抑制唾液腺、汗腺、支气管腺和泪腺分泌（口干、皮肤干燥、体温升高）。"},{"en":"<strong>Smooth muscle<\/strong>: relaxes <strong>GI tract<\/strong> (requires larger dose; antispasmodic, ↓ motility), <strong>bronchial, biliary, and urinary tract<\/strong> smooth muscle.","zh":"平滑肌：较大剂量解除胃肠道痉挛、抑制蠕动；松弛支气管、胆道及泌尿道平滑肌。"},{"en":"<strong>Cardiovascular<\/strong>: ① <strong>Very low dose<\/strong>: paradoxically <strong>↓ heart rate<\/strong> by blocking inhibitory presynaptic <strong>M1<\/strong> receptors (↑ ACh release); ② <strong>Higher dose<\/strong>: blocks SA node <strong>M2<\/strong> receptors → modestly <strong>↑ heart rate<\/strong> (up to 80–90 bpm, no sympathetic stimulation).","zh":"心血管：① 极低剂量阻断突触前抑制性 M1 受体使 ACh 释放增加，反而轻度减慢心率；② 较高剂量阻断窦房结 M2 受体，适度加快心率（达 80–90 次/分，不影响交感神经）。"},{"en":"<strong>CNS<\/strong>: dose-dependent <strong>excitation progressing to depression<\/strong> at toxic doses.","zh":"中枢神经系统：先兴奋（烦躁、谵妄），中毒剂量转为中枢抑制。"}]},{"label":"Clinical Uses","labelZh":"临床应用","tone":"clinical","items":[{"en":"<strong>Ophthalmic<\/strong>: measure <strong>refractive errors<\/strong> (verifying refraction without accommodative interference) and treat iritis/uveitis. <em>(Note: NOT for glaucoma!)<\/em>","zh":"眼科：验光配镜（消除睫状肌调节干扰以准确测定屈光不正）、虹膜睫状体炎。（注意：严禁用于青光眼！）"},{"en":"<strong>Antispasmodic<\/strong>: relax <strong>GI tract and bladder<\/strong> smooth muscle spasms.","zh":"解痉：缓解胃肠道绞痛及膀胱痉挛。"},{"en":"<strong>Antidote for cholinergic agonists<\/strong>: overdose of <strong>organophosphate/cholinesterase inhibitor insecticides<\/strong> and certain <strong>mushroom poisonings<\/strong> (reverses muscarinic & some CNS effects).","zh":"胆碱能激动剂解毒剂：抢救有机磷等抗胆碱酯酶杀虫剂中毒及某些毒蕈中毒（逆转 M 样及部分中枢症状）。"},{"en":"<strong>Antisecretory (pre-anesthetic)<\/strong>: block upper and lower <strong>respiratory tract secretions<\/strong> prior to surgery.","zh":"麻醉前给药（抗分泌）：术前减少上下呼吸道分泌物，防止吸入性肺炎或窒息。"}]},{"label":"Adverse Effects","labelZh":"不良反应","tone":"adverse","items":[{"en":"Dose-dependent: <strong>dry mouth, blurred vision, tachycardia, constipation<\/strong>, and <strong>urinary retention<\/strong> (especially in elderly); <strong>exacerbates narrow-angle glaucoma<\/strong>.","zh":"剂量相关不良反应：口干、视物模糊、心动过速、便秘、老年人尿潴留；诱发或加重闭角型青光眼。"},{"en":"<strong>CNS toxicity<\/strong>: restlessness, confusion, hallucinations, delirium → progressing to CNS depression, circulatory/respiratory collapse, and death.","zh":"中枢毒性：烦躁不安、意识模糊、幻觉、谵妄，严重者转为抑制、循环与呼吸衰竭甚至死亡。"}]}]},{"id":"s2-q03","section":2,"kind":"essay","badge":"Q3","prompt":"3. Mechanism of action (MOA), actions, clinical uses, and side effects of Pilocarpine and Neostigmine","promptZh":"毛果芸香碱与新斯的明的作用机制、临床应用及不良反应","blocks":[{"label":"MOA","labelZh":"毛果芸香碱 Pilocarpine（直接 M 激动剂）","tone":"moa","items":[{"en":"<strong>Pilocarpine — MOA<\/strong>: <strong>direct-acting muscarinic (M) receptor agonist<\/strong> acting directly on postganglionic parasympathetic effector organs, most prominently on the <strong>eye and exocrine glands<\/strong>.","zh":"毛果芸香碱机制：直接激动 M 胆碱受体（尤其对眼和外分泌腺作用最显著）。"},{"en":"<strong>Pilocarpine — Actions<\/strong>: ① <strong>Miosis<\/strong> (contracts pupillary sphincter) → pulls iris centrally & thins iris root → widens anterior chamber angle → enhances aqueous humor drainage through trabecular meshwork/canal of Schlemm → <strong>↓ intraocular pressure<\/strong>; ② <strong>Spasm of accommodation<\/strong> (contracts ciliary muscle → lens thickens, fixed for near vision); ③ <strong>↑ secretions<\/strong> (sweat, tears, saliva).","zh":"毛果芸香碱作用：① 缩瞳并拉紧虹膜、扩大前房角间隙，促进房水经滤帘回流至巩膜静脉窦，从而降低眼内压；② 调节痉挛（睫状肌收缩致晶状体变凸，只适视近物）；③ 促进汗液、泪液、唾液分泌。"},{"en":"<strong>Pilocarpine — Clinical Uses & Side Effects<\/strong>: <strong>Drug of choice<\/strong> for emergency lowering of intraocular pressure in both <strong>narrow-angle and wide-angle glaucoma<\/strong>; also used for <strong>iritis<\/strong>. Side effects: uncharged (lipid-soluble) → can enter CNS and cause <strong>CNS disturbances<\/strong>, plus blurred vision/sweating.","zh":"毛果芸香碱应用与副作用：急慢性闭角型与开角型青光眼降眼压首选药，亦用于虹膜炎。副作用：不带电荷脂溶性高，可穿透血脑屏障引起中枢神经紊乱。"}]},{"label":"Clinical Uses","labelZh":"新斯的明 Neostigmine（间接拟胆碱药 / 可逆性 AChE 抑制剂）","tone":"clinical","items":[{"en":"<strong>Neostigmine — MOA<\/strong>: <strong>indirect-acting cholinergic agonist<\/strong> that <strong>reversibly inhibits acetylcholinesterase (AChE)<\/strong> (quaternary ammonium binds anionic site + carbamyl group binds esteratic serine-OH) → prolongs lifetime of endogenous ACh → enhances both <strong>M and N receptor<\/strong> activity.","zh":"新斯的明机制：可逆性抑制乙酰胆碱酯酶（AChE），延长内源性 ACh 作用时间，间接产生 M 样和 N 样胆碱能作用（对骨骼肌 N2 受体和胃肠/膀胱平滑肌作用尤为突出）。"},{"en":"<strong>Neostigmine — Clinical Uses<\/strong>: ① Symptomatic treatment of <strong>myasthenia gravis<\/strong> (autoimmune disease with antibodies degrading NMJ N2 receptors); ② Stimulate <strong>bladder and GI tract<\/strong> (postoperative abdominal distension / urinary retention); ③ <strong>Antidote for tubocurarine<\/strong> and other competitive (nondepolarizing) neuromuscular blockers.","zh":"新斯的明临床应用：① 重症肌无力的对症治疗（增强神经肌肉接头 ACh 浓度）；② 兴奋胃肠道和膀胱平滑肌（术后腹气胀、尿潴留）；③ 竞争性/非去极化肌松药（如筒箭毒碱）过量的解毒剂。"},{"en":"<strong>Neostigmine — Adverse Effects<\/strong>: <strong>generalized cholinergic stimulation<\/strong> — salivation, flushing, decreased BP, nausea, abdominal pain, diarrhea, and <strong>bronchospasm<\/strong>.","zh":"新斯的明不良反应：全身胆碱能过度兴奋症状——流涎、面部潮红、血压下降、恶心、腹痛、腹泻及支气管痉挛。"}]}]},{"id":"s2-q04","section":2,"kind":"essay","badge":"Q4","prompt":"4. Classification of adrenoceptors and main effects of receptor activation (α1, α2, β1, β2)","promptZh":"肾上腺素受体的分类及各亚型（α1、α2、β1、β2）激动的主要效应","blocks":[{"label":"MOA","labelZh":"受体分类依据","tone":"moa","items":[{"en":"All adrenoceptors belong to the <strong>G protein-coupled receptor (GPCR)<\/strong> superfamily, classified into <strong>α (α1, α2)<\/strong> and <strong>β (β1, β2, β3)<\/strong> based on agonist potency order and selective antagonists:","zh":"所有肾上腺素受体均属 G 蛋白偶联受体（GPCR）超家族，最初依据激动剂效价顺序、后依据选择性拮抗剂分为 α（α1、α2）与 β（β1、β2、β3）两大类："},{"en":"<strong>α receptors<\/strong>: <strong>Noradrenaline > Adrenaline > Isoprenaline<\/strong>; <strong>β receptors<\/strong>: <strong>Isoprenaline > Adrenaline > Noradrenaline<\/strong>.","zh":"α 受体效价：去甲肾上腺素 > 肾上腺素 > 异丙肾上腺素；β 受体效价：异丙肾上腺素 > 肾上腺素 > 去甲肾上腺素。"}]},{"label":"Actions","labelZh":"四大受体亚型主要激动效应","tone":"actions","items":[{"en":"<strong>α1 receptor<\/strong> (postsynaptic effector organs): <strong>vasoconstriction<\/strong> (skin, mucosa, viscera) → <strong>↑ peripheral resistance & ↑ BP<\/strong>; <strong>mydriasis<\/strong> (pupil dilation); ↑ closure of internal <strong>bladder sphincter<\/strong> (inhibits urination).","zh":"α1 受体：血管收缩 → 外周阻力↑、血压↑；瞳孔散大（散瞳）；膀胱内括约肌收缩闭合度增加（不利排尿）。"},{"en":"<strong>α2 receptor<\/strong> (mainly presynaptic nerve terminals & pancreatic β cells): <strong>negative feedback inhibition<\/strong> → <strong>↓ release of noradrenaline (NA)<\/strong>, <strong>↓ ACh release<\/strong>, and <strong>↓ insulin release<\/strong> (inhibits adenylyl cyclase & Ca2+ channel opening).","zh":"α2 受体：突触前负反馈抑制 → 抑制去甲肾上腺素（NA）、乙酰胆碱（ACh）及胰岛素释放。"},{"en":"<strong>β1 receptor<\/strong> (heart & kidney JG cells): <strong>↑ heart rate<\/strong> (positive chronotropic), <strong>↑ myocardial contractility<\/strong> (positive inotropic), ↑ AV conduction & automaticity, <strong>↑ renin release<\/strong> from kidneys, and ↑ lipolysis.","zh":"β1 受体：主要在心脏与肾脏——心率加快、心肌收缩力增强、传导与自律性↑、肾素释放↑、促进脂肪分解。"},{"en":"<strong>β2 receptor<\/strong> (bronchi, skeletal muscle/liver vessels, uterus, liver): <strong>vasodilation<\/strong> (↓ peripheral resistance), <strong>bronchodilation<\/strong>, <strong>↑ hepatic & skeletal muscle glycogenolysis<\/strong>, <strong>↑ glucagon secretion<\/strong>, and <strong>uterine smooth muscle relaxation<\/strong>.","zh":"β2 受体：骨骼肌/肝脏血管扩张（外周阻力↓）、支气管舒张、肝糖原与肌糖原分解↑、胰高血糖素分泌↑、舒张子宫平滑肌。"}],"table":{"headers":["亚型","主要分布部位","激动后核心生理效应"],"rows":[["α1","血管平滑肌、瞳孔开大肌、膀胱括约肌","血管收缩、外周阻力↑、BP↑、散瞳、膀胱括约肌收缩"],["α2","突触前膜、胰岛 β 细胞","负反馈抑制 NA、ACh 及胰岛素释放"],["β1","心脏、肾脏球旁细胞","心率↑、心肌收缩力↑、心输出量↑、肾素释放↑、脂解↑"],["β2","支气管、骨骼肌血管、肝脏、子宫","支气管舒张、血管扩张（外周阻力↓）、糖原分解↑、胰高血糖素↑、子宫松弛"]]}}]},{"id":"s2-q05","section":2,"kind":"essay","badge":"Q5","prompt":"5. Actions, therapeutic uses, and adverse effects of Adrenaline (Epinephrine)","promptZh":"肾上腺素的药理作用、临床应用与不良反应","blocks":[{"label":"MOA","labelZh":"受体与药代特点","tone":"moa","items":[{"en":"Endogenous catecholamine directly activating <strong>both α (α1, α2) and β (β1, β2, β3) adrenoceptors<\/strong>; rapid onset and brief duration (rapidly inactivated by MAO and COMT); given IV (emergency), SC, by inhalation, or topically to the eye.","zh":"直接激动 α（α1、α2）与 β（β1、β2、β3）受体的内源性儿茶酚胺；起效快、作用短暂，紧急时静脉给药，亦可皮下、吸入或局部滴眼。"}]},{"label":"Actions","labelZh":"药理作用","tone":"actions","items":[{"en":"<strong>Heart (β1)<\/strong>: <strong>positive inotropic<\/strong> (↑ contractility) and <strong>positive chronotropic<\/strong> (↑ heart rate) → <strong>↑ cardiac output<\/strong>.","zh":"心脏（β1）：正性肌力、正性频率 → 显著增加心排出量。"},{"en":"<strong>Blood vessels (dose-dependent)<\/strong>: <strong>low dose (β2 predominates)<\/strong> dilates vessels in skeletal muscle and liver; <strong>high dose (α1 predominates)<\/strong> constricts arterioles in skin, mucous membranes, and viscera.","zh":"血管（剂量依赖）：低剂量以 β2 舒张骨骼肌和肝脏血管为主；高剂量以 α1 收缩皮肤、黏膜及内脏小动脉为主。"},{"en":"<strong>Blood pressure<\/strong>: typical therapeutic dose causes <strong>↑ systolic BP<\/strong> (↑ cardiac output) coupled with a <strong>slight ↓ in diastolic BP<\/strong> (β2-mediated skeletal muscle vasodilation) → widened pulse pressure.","zh":"血压：治疗剂量使收缩压升高（心排出量↑），舒张压不变或略降（β2 扩血管），脉压差增大；大剂量时收缩压与舒张压均升高。"},{"en":"<strong>Respiratory (β2)<\/strong>: powerful <strong>bronchodilation<\/strong>; relieves allergic- or histamine-induced bronchoconstriction.","zh":"呼吸（β2）：强效舒张支气管平滑肌，迅速缓解过敏或组胺引起的支气管痉挛。"},{"en":"<strong>Metabolism<\/strong>: causes <strong>hyperglycemia<\/strong> (↑ hepatic glycogenolysis via β2, ↑ glucagon via β2, ↓ insulin via α2) and <strong>↑ lipolysis<\/strong> (via β3).","zh":"代谢：升高血糖（β2 促进肝糖原分解与胰高血糖素释放，α2 抑制胰岛素分泌）并加速脂肪分解（β3）。"}]},{"label":"Clinical Uses","labelZh":"临床应用（五大适应证）","tone":"clinical","items":[{"en":"<strong>Anaphylactic shock<\/strong>: <strong>drug of choice<\/strong> (reverses hypotension & bronchospasm immediately).","zh":"过敏性休克：首选抢救药物（迅速升压、舒张支气管、减轻黏膜水肿）。"},{"en":"<strong>Bronchospasm (acute asthma)<\/strong>: emergency treatment of acute severe bronchoconstriction.","zh":"急性支气管哮喘/痉挛：紧急缓解严重支气管收缩。"},{"en":"<strong>Cardiac arrest<\/strong>: restores cardiac rhythm regardless of cause.","zh":"心脏骤停：恢复心脏自主节律（心肺复苏）。"},{"en":"<strong>Adjunct to local anesthetics (1:100,000)<\/strong>: local α1 vasoconstriction delays anesthetic absorption → <strong>prolongs duration<\/strong> and reduces systemic toxicity.","zh":"配伍局麻药（1:100,000）：局部收缩血管延缓局麻药吸收，延长局麻时间并减少吸收中毒。"},{"en":"<strong>Glaucoma (2% topical)<\/strong>: lowers intraocular pressure.","zh":"青光眼（2% 滴眼）：降低眼内压。"}]},{"label":"Adverse Effects","labelZh":"不良反应","tone":"adverse","items":[{"en":"<strong>CNS disturbances<\/strong> (anxiety, fear, tension, headache, tremor); <strong>cerebral hemorrhage<\/strong> (marked BP elevation); <strong>cardiac arrhythmias<\/strong> (especially in patients taking digitalis).","zh":"中枢紊乱（焦虑、恐惧、紧张、头痛、震颤）；血压骤升所致脑出血；心律失常（合用洋地黄者风险更高）。"}]}]},{"id":"s2-q06","section":2,"kind":"essay","badge":"Q6","prompt":"6. Actions of Noradrenaline (focus on the differences compared to Adrenaline)","promptZh":"去甲肾上腺素的作用（重点对比与肾上腺素的差异）","blocks":[{"label":"MOA","labelZh":"受体选择性","tone":"moa","items":[{"en":"Predominantly activates <strong>α receptors (α1, α2)<\/strong> with <strong>weak β1<\/strong> activity and virtually <strong>NO β2 activity<\/strong>.","zh":"主要强效激动 α 受体，对 β1 受体作用较弱，对 β2 受体几乎无作用。"}]},{"label":"Actions","labelZh":"心血管作用特点","tone":"actions","items":[{"en":"<strong>Vasoconstriction & BP<\/strong>: intense α1 vasoconstriction raises total peripheral resistance → <strong>both systolic and diastolic BP rise markedly<\/strong>.","zh":"强烈收缩血管，外周阻力显著增加，收缩压与舒张压均明显上升。"},{"en":"<strong>Baroreceptor reflex<\/strong>: the sharp rise in BP triggers a strong <strong>vagal baroreceptor reflex<\/strong> that overcomes NA's weak direct β1 stimulation → <strong>heart rate decreases<\/strong> (pretreatment with <strong>atropine<\/strong> blocks the vagal reflex and unmasks tachycardia).","zh":"压力感受器反射：血压骤升触发强迷走神经反射，掩盖其弱 β1 兴奋作用，导致心率反常减慢（预先给予阿托品阻断迷走反射后则显现心动过速）。"}]},{"label":"Comparison","labelZh":"与肾上腺素的三大核心区别（高频考点！）","tone":"compare","items":[{"en":"<strong>① Blood pressure & vasoconstriction<\/strong>: NA causes <strong>greater vasoconstriction<\/strong> and raises <strong>both systolic and diastolic BP<\/strong> because NA lacks compensatory <strong>β2-mediated vasodilation<\/strong> (whereas Adrenaline ↑ systolic BP and slightly ↓ diastolic BP).","zh":"① 血管与血压：去甲肾上腺素无代偿性 β2 扩血管作用，故缩血管更强，收缩压与舒张压均升高（而肾上腺素使收缩压升、舒张压略降）。"},{"en":"<strong>② Respiratory / Bronchi<\/strong>: NA does <strong>NOT cause bronchodilation<\/strong> (no β2 effect) → <strong>never used for asthma<\/strong> (nor combined with local anesthetics due to risk of ischemic necrosis).","zh":"② 支气管：去甲肾上腺素对 β2 无作用，不能舒张支气管，故绝不用于哮喘（也绝不与局麻药合用以免组织缺血坏死）。"},{"en":"<strong>③ Metabolism<\/strong>: NA has minimal/negligible effect on <strong>hyperglycemia and lipolysis<\/strong> compared to Adrenaline (lacks strong β2/β3 stimulation).","zh":"③ 代谢：去甲肾上腺素一般不引起显著的高血糖和脂肪分解效应。"}]},{"label":"Clinical Uses","labelZh":"临床应用与不良反应","tone":"adverse","items":[{"en":"<strong>Clinical use<\/strong>: occasionally used in shock to raise BP, but <strong>not favored<\/strong> (inferior to dopamine) because it reduces renal blood flow.","zh":"临床应用：可用于休克升压，但并非首选（因减少肾血流量，不如多巴胺安全）。"},{"en":"<strong>Adverse effects<\/strong>: <strong>acute renal failure<\/strong> (marked ↓ renal blood flow) and <strong>local tissue ischemic necrosis<\/strong> (if extravasated).","zh":"不良反应：肾血流剧减致急性肾衰竭；药液外渗致局部组织缺血坏死。"}]}]},{"id":"s2-q07","section":2,"kind":"essay","badge":"Q7","prompt":"7. MOA, actions, clinical uses, and adverse effects of Prazosin","promptZh":"哌唑嗪的作用机制、药理作用、临床应用与不良反应","blocks":[{"label":"MOA","labelZh":"作用机制","tone":"moa","items":[{"en":"<strong>Selective, competitive antagonist of postsynaptic α1-adrenoceptors<\/strong> (spares presynaptic α2 receptors → avoids excessive reflex tachycardia seen with nonselective α blockers).","zh":"选择性、竞争性阻断突触后膜 α1 肾上腺素受体（不阻断突触前 α2 负反馈受体，故反射性心率加快较非选择性 α 阻滞剂轻）。"}]},{"label":"Actions","labelZh":"药理作用","tone":"actions","items":[{"en":"Relaxes <strong>both arterial (arteriolar) and venous smooth muscle<\/strong> → <strong>↓ total peripheral vascular resistance<\/strong> and lowers arterial BP.","zh":"同时舒张小动脉和小静脉平滑肌 → 降低外周血管阻力及动脉血压。"},{"en":"Causes <strong>minimal change in cardiac output, renal blood flow, and glomerular filtration rate (GFR)<\/strong>.","zh":"对心排出量、肾血流量及肾小球滤过率（GFR）影响极小。"}]},{"label":"Clinical Uses","labelZh":"临床应用","tone":"clinical","items":[{"en":"Treatment of <strong>hypertension<\/strong> (often combined with a <strong>diuretic<\/strong> to counter fluid retention; used as an alternative when β-blockers/diuretics are insufficient).","zh":"用于治疗高血压，常与利尿药合用（抵消体液潴留）；常作为 β 阻滞剂和利尿药疗效欠佳时的替代/联合用药。"}]},{"label":"Adverse Effects","labelZh":"不良反应","tone":"adverse","items":[{"en":"<strong>Postural (orthostatic) hypotension<\/strong> (especially first-dose phenomenon), <strong>dizziness<\/strong>, lack of energy/weakness, <strong>nasal congestion<\/strong>, headache, drowsiness, dry mouth, and fluid retention.","zh":"体位性低血压（尤见“首剂现象”）、头晕、乏力、鼻塞、头痛、嗜睡、口干及体液潴留。"}]}]},{"id":"s2-q08","section":2,"kind":"essay","badge":"Q8","prompt":"8. MOA, actions, clinical uses, and side effects of Propranolol","promptZh":"普萘洛尔的作用机制、药理作用、临床应用与不良反应","blocks":[{"label":"MOA","labelZh":"作用机制","tone":"moa","items":[{"en":"Prototype <strong>nonselective, competitive β-adrenoceptor antagonist<\/strong> blocking both <strong>β1<\/strong> (heart & kidney) and <strong>β2<\/strong> (bronchi, vessels, liver) receptors.","zh":"非选择性竞争性 β 受体拮抗剂代表药，同时阻断 β1 与 β2 受体。"}]},{"label":"Actions","labelZh":"药理作用","tone":"actions","items":[{"en":"<strong>Cardiovascular (β1)<\/strong>: <strong>negative inotropic<\/strong> (↓ contractility) & <strong>negative chronotropic<\/strong> (↓ heart rate) → <strong>↓ cardiac output<\/strong> & <strong>↓ myocardial O2 consumption<\/strong>; depresses SA & AV nodal activity (↓ AV conduction, ↑ ERP).","zh":"心脏（β1）：负性肌力与负性频率 → 心排出量↓、心肌耗氧量↓；抑制窦房结和房室结传导（可能致心动过缓）。"},{"en":"<strong>Renin & Blood Pressure (β1)<\/strong>: blocks β1 receptors on renal <strong>juxtaglomerular apparatus → ↓ renin release<\/strong> → ↓ Ang II & aldosterone → gradual reduction of systolic and diastolic BP; <strong>NO postural hypotension<\/strong> because α1 receptors remain functional.","zh":"降压与肾素（β1）：抑制肾球旁细胞肾素释放 → 降低血压（收缩压与舒张压均渐降）；因 α1 受体未受阻断，不引起体位性低血压。"},{"en":"<strong>Vessels & Bronchi (β2)<\/strong>: blocks β2-mediated vasodilation (initial peripheral vasoconstriction) and causes <strong>bronchoconstriction<\/strong>.","zh":"血管与支气管（β2）：阻断 β2 舒张效应，引起外周血管轻度收缩及支气管收缩。"},{"en":"<strong>Glucose metabolism (β2)<\/strong>: inhibits <strong>glycogenolysis<\/strong> and <strong>glucagon secretion<\/strong> (impairs recovery from hypoglycemia). Blocks cardiovascular effects of isoprenaline.","zh":"糖代谢（β2）：抑制糖原分解和胰高血糖素分泌，易诱发/加重低血糖并掩盖低血糖心悸症状。"}]},{"label":"Clinical Uses","labelZh":"临床应用（六大适应证）","tone":"clinical","items":[{"en":"① <strong>Hypertension<\/strong>; ② <strong>Ischemic heart disease / Angina<\/strong> (↓ O2 demand); ③ <strong>Cardiac arrhythmias<\/strong> (supraventricular & ventricular); ④ <strong>Hyperthyroidism<\/strong> (blunts widespread sympathetic overstimulation); ⑤ <strong>Glaucoma<\/strong> (chronic use ↓ IOP); ⑥ <strong>Prophylaxis of migraine<\/strong> headaches.","zh":"① 高血压；② 缺血性心脏病/心绞痛（降耗氧）；③ 心律失常；④ 甲状腺功能亢进（控制交感过度兴奋）；⑤ 青光眼（慢性降眼压）；⑥ 预防偏头痛发作。"}]},{"label":"Adverse Effects","labelZh":"不良反应与禁忌","tone":"adverse","items":[{"en":"<strong>Bronchoconstriction (β2)<\/strong>: strictly <strong>contraindicated in asthma and COPD<\/strong> patients.","zh":"支气管痉挛（β2）：支气管哮喘与慢性阻塞性肺病（COPD）患者禁用。"},{"en":"<strong>Rebound arrhythmias / withdrawal<\/strong>: <strong>must NOT be stopped abruptly<\/strong> (risk of precipitating severe cardiac arrhythmias or angina due to β-receptor upregulation); also causes <strong>bradycardia<\/strong>, fatigue, heart failure.","zh":"停药反跳/心律失常：切忌突然停药（可能诱发严重心律失常或心绞痛反跳）；亦致心动过缓、乏力、心衰恶化。"},{"en":"<strong>Metabolic disturbances<\/strong>: in <strong>Type 1 diabetic patients<\/strong>, blood glucose must be closely monitored (prolongs/masks insulin-induced hypoglycemia).","zh":"糖代谢紊乱：1 型糖尿病患者慎用并严密监测血糖（抑制升糖代偿且掩盖低血糖预警症状）。"}]}]},{"id":"s3-q01","section":3,"kind":"essay","badge":"Q1","prompt":"1. Classification of anti-arrhythmic drugs (Vaughan Williams classification)","promptZh":"抗心律失常药物的分类（Vaughan Williams 分类法）","blocks":[{"label":"MOA","labelZh":"四大分类及核心电生理机制","tone":"moa","items":[{"en":"<strong>Class I — Voltage-sensitive Na+ channel blockers<\/strong>: slow Phase 0 depolarization and decrease automaticity; divided into three subclasses by kinetics and effect on action potential duration (APD) / ERP:","zh":"Ⅰ类——钠通道阻滞药：阻滞电压门控 Na+ 通道，减慢 0 相去极化并降低自律性，按解离动力学及对复极/ERP 的影响分为三亚类："},{"en":"• <strong>Class Ia<\/strong> (moderate Na+ block + K+ block, <strong>↑ APD & ↑ ERP<\/strong>): e.g., <strong>Quinidine (奎尼丁)<\/strong>.<br>• <strong>Class Ib<\/strong> (mild/rapid Na+ block + ↑ K+ efflux, <strong>↓ APD, relatively ↑ ERP<\/strong>): e.g., <strong>Lidocaine (利多卡因)<\/strong>.<br>• <strong>Class Ic<\/strong> (potent/slow-unblocking Na+ & K+ block, marked conduction slowing): e.g., <strong>Flecainide (氟卡尼)<\/strong>.","zh":"• Ⅰa 类（中度阻 Na+、阻 K+，延长 APD 与 ERP）：奎尼丁。<br>• Ⅰb 类（轻度/快解离阻 Na+、促 K+ 外流，缩短 APD、相对延长 ERP）：利多卡因。<br>• Ⅰc 类（强效/慢解离阻 Na+ 与 K+，显著减慢全心传导）：氟卡尼。"},{"en":"<strong>Class II — β-adrenoceptor antagonists<\/strong>: block cardiac β1 receptors → ↓ sympathetic activity, ↓ SA/AV automaticity & conduction, ↑ ERP (e.g., <strong>Propranolol 普萘洛尔<\/strong>).","zh":"Ⅱ类——β 肾上腺素受体拮抗剂：阻断心脏 β1 受体，减慢心率与房室传导，降低自律性、延长 ERP（如普萘洛尔）。"},{"en":"<strong>Class III — K+ channel blockers (prolong cardiac action potential)<\/strong>: block outward K+ currents during Phase 3 repolarization → markedly <strong>↑ APD and ↑ ERP<\/strong> (e.g., <strong>Amiodarone 胺碘酮<\/strong>).","zh":"Ⅲ类——延长动作电位时程药（钾通道阻滞药）：阻断 3 相复极 K+ 外流，显著延长 APD 和 ERP（如胺碘酮）。"},{"en":"<strong>Class IV — Ca2+ channel antagonists (L-type)<\/strong>: block inward Ca2+ current in SA/AV nodes → ↓ Phase 4 spontaneous depolarization & slow AV conduction, ↑ ERP (e.g., <strong>Verapamil 维拉帕米<\/strong>).","zh":"Ⅳ类——钙通道阻滞药：阻断窦房结/房室结 L 型 Ca2+ 内流，延缓 4 相自发去极化、减慢慢反应组织传导、延长 ERP（如维拉帕米）。"}],"table":{"headers":["类别","靶通道/受体","核心电生理变化","代表药物"],"rows":[["Class Ia","Na+ (中度) + K+","↓0相、↓传导、↑APD、↑ERP","Quinidine 奎尼丁"],["Class Ib","Na+ (轻/快)","↓0相、↓APD（相对↑ERP）","Lidocaine 利多卡因"],["Class Ic","Na+ (强/慢)","显著↓0相及全心传导、↑阈电位","Flecainide 氟卡尼"],["Class II","β 受体","↓4相自律性、↓AV传导、↑ERP","Propranolol 普萘洛尔"],["Class III","K+ 通道","↓3相K+外流、显著↑APD与↑ERP","Amiodarone 胺碘酮"],["Class IV","L型 Ca2+ 通道","↓慢反应组织4相与AV传导、↑ERP","Verapamil 维拉帕米"]]}}]},{"id":"s3-q02","section":3,"kind":"essay","badge":"Q2","prompt":"2. MOA, therapeutic actions, clinical uses, and side effects of Quinidine, Propranolol, Amiodarone, and Verapamil","promptZh":"奎尼丁、普萘洛尔、胺碘酮、维拉帕米的作用机制与临床特点","blocks":[{"label":"MOA","labelZh":"① Quinidine 奎尼丁（Class Ia）","tone":"moa","items":[{"en":"<strong>MOA<\/strong>: ① Moderately blocks <strong>Na+ channels<\/strong> → slows <strong>Phase 0 upstroke<\/strong> & conduction velocity, and decreases slope of <strong>Phase 4 spontaneous depolarization<\/strong> (↓ automaticity); ② Inhibits <strong>K+ channels<\/strong> → ↓ Phase 3 K+ efflux → <strong>↑ ERP<\/strong>.","zh":"机制：① 中度阻滞 Na+ 通道，减慢 0 相除极和传导，降低 4 相自发去极化斜率（降低自律性）；② 抑制 3 相 K+ 外流，延长有效不应期（ERP）。"},{"en":"<strong>Actions & Uses<\/strong>: ↓ excitability, slows conduction, prolongs ERP → broad-spectrum for <strong>both atrial and ventricular dysrhythmias<\/strong>. <strong>Side effects<\/strong>: antimuscarinic effects (tachycardia, dry mouth, urinary retention, blurred vision).","zh":"作用、应用与副作用：降低兴奋性、减慢传导、延长 ERP，广谱用于房性及室性心律失常。不良反应：抗胆碱样反应（心动过速、口干、尿潴留、视物模糊）。"}]},{"label":"Actions","labelZh":"② Propranolol 普萘洛尔（Class II）","tone":"actions","items":[{"en":"<strong>MOA & Actions<\/strong>: blocks <strong>cardiac β receptors<\/strong> → <strong>slows heart rate<\/strong> and <strong>AV conduction<\/strong>, <strong>prolongs ERP<\/strong>, and <strong>↓ automaticity<\/strong> (Phase 4 slope).","zh":"机制与作用：阻断心脏 β 受体，减慢心率与房室传导，延长 ERP，降低自律性。"},{"en":"<strong>Uses & Side effects<\/strong>: used for <strong>both supraventricular and ventricular dysrhythmias<\/strong> (especially sympathetic/exercise-induced). <strong>Side effects<\/strong>: worsening <strong>bronchospasm in asthma<\/strong>, negative inotropic effect (heart failure), <strong>bradycardia<\/strong>, fatigue.","zh":"应用与副作用：用于室上性及室性心律失常。副作用：诱发或加重哮喘支气管痉挛、负性肌力作用、心动过缓、疲乏。"}]},{"label":"Clinical Uses","labelZh":"③ Amiodarone 胺碘酮（Class III）","tone":"clinical","items":[{"en":"<strong>MOA & Actions<\/strong>: blocks <strong>outward K+ channels<\/strong> during Phase 3 repolarization → markedly <strong>prolongs ERP and action potential duration (APD)<\/strong>.","zh":"机制与作用：阻断 3 相复极 K+ 外流通道，显著延长有效不应期（ERP）和动作电位时程（APD）。"},{"en":"<strong>Uses & Side effects<\/strong>: <strong>highly effective<\/strong>, but reserved mainly for <strong>life-threatening dysrhythmias<\/strong> due to its <strong>long elimination half-life<\/strong> and <strong>high organ toxicity<\/strong> (especially <strong>pulmonary fibrosis/lung toxicity and ocular/corneal deposits<\/strong>).","zh":"应用与副作用：疗效极强，但因消除半衰期极长且毒性高（肺毒性、眼角膜沉着等），主要保留用于危及生命的严重心律失常。"}]},{"label":"Adverse Effects","labelZh":"④ Verapamil 维拉帕米（Class IV）","tone":"adverse","items":[{"en":"<strong>MOA & Actions<\/strong>: cardioselective blocker of <strong>voltage-sensitive L-type Ca2+ channels<\/strong> (greater action on heart than vascular smooth muscle) → slows inward Ca2+ current → <strong>↓ Phase 4 spontaneous depolarization<\/strong>, <strong>↓ conduction in slow-response tissues (SA & AV nodes)<\/strong>, <strong>↑ ERP<\/strong>.","zh":"机制与作用：心脏选择性 L 型 Ca2+ 通道阻滞剂，减慢慢反应组织（窦房结、房室结）4 相自发去极化与传导速度，延长 ERP。"},{"en":"<strong>Uses & Side effects<\/strong>: <strong>more effective against atrial/supraventricular dysrhythmias<\/strong> than ventricular ones. <strong>Side effects<\/strong>: <strong>heart failure, constipation, bradycardia, nausea<\/strong> (and AV block).","zh":"应用与副作用：对房性/室上性心律失常疗效优于室性。副作用：心力衰竭、便秘、心动过缓、恶心及房室传导阻滞。"}]}]},{"id":"s3-q03","section":3,"kind":"essay","badge":"Q3","prompt":"3. MOA, effects, toxicity, antidote, and clinical uses of Cardiac Glycosides (Digitalis / Digoxin)","promptZh":"强心苷（洋地黄 / 地高辛）的作用机制、药理作用、毒性、解毒及临床应用","blocks":[{"label":"MOA","labelZh":"作用机制（正性肌力核心链条）","tone":"moa","items":[{"en":"Inhibits sarcolemmal <strong>Na+/K+-ATPase (sodium pump)<\/strong> in cardiac myocytes → <strong>↑ intracellular [Na+]<\/strong> → slows <strong>Na+/Ca2+ exchanger (NCX)<\/strong> (less Ca2+ extruded) → <strong>↑ intracellular [Ca2+]<\/strong> → <strong>↑ force of myocardial contraction (positive inotropic effect)<\/strong>.","zh":"抑制心肌细胞膜 Na+/K+-ATP 酶（钠泵）→ 胞内 [Na+] 升高 → Na+/Ca2+ 交换减少（Ca2+ 外排减少）→ 胞内 [Ca2+] 升高 → 心肌收缩力增强（正性肌力作用）。"}]},{"label":"Actions","labelZh":"药理作用（心脏 / 尿液 / 肾素 / CHF 整体改善）","tone":"actions","items":[{"en":"<strong>Cardiac<\/strong>: ① <strong>↑ myocardial contractility & ↑ cardiac output<\/strong> (arterial BP unchanged or slightly ↑); ② <strong>↑ vagal (parasympathetic) activity<\/strong> → <strong>slows heart rate<\/strong> and <strong>reduces AV nodal conduction velocity<\/strong>; ③ alters electrical activity of noncontractile tissue (SA/AV nodes, Purkinje fibers) and ventricles.","zh":"心脏：① 增强心肌收缩力、增加心排出量（血压不变或略升）；② 增强迷走神经张力 → 减慢心率、减慢房室结传导；③ 改变自律传导组织电生理活动。"},{"en":"<strong>Urine & Renin<\/strong>: ↑ cardiac output → <strong>↑ renal blood flow → ↑ urine production<\/strong> (relieves cardiac distension, pulmonary congestion, peripheral edema); also <strong>↓ renin activity<\/strong> → ↓ Ang II & aldosterone → ↓ Na+/H2O retention → ↓ blood volume.","zh":"尿液与肾素：心排出量增加 → 肾血流量增加 → 利尿消肿（减轻肺淤血与外周水肿）；同时抑制肾素活性 → 血管紧张素Ⅱ和醛固酮减少 → 水钠潴留减轻、血容量下降。"},{"en":"<strong>Overall CHF benefits<\/strong>: ↑ cardiac output, ↓ heart rate, ↓ heart size, reversed fluid retention/edema, ↑ exercise tolerance, ↓ fatigue.","zh":"对心衰综合效应：心输出量改善、心率下降、心脏缩小、水肿消退、运动耐力提高、乏力减轻。"}]},{"label":"Clinical Uses","labelZh":"临床应用","tone":"clinical","items":[{"en":"① <strong>Congestive heart failure (CHF)<\/strong>; ② <strong>Slow ventricular rate in atrial fibrillation (AF)<\/strong> (by depressing AV conduction).","zh":"① 充血性心力衰竭（CHF）；② 心房颤动（通过减慢房室传导以控制心室率）。"}]},{"label":"Adverse Effects","labelZh":"毒性反应与解毒（低治疗指数！）","tone":"adverse","items":[{"en":"<strong>Narrow therapeutic index (low TI)<\/strong>: toxicities include <strong>GI symptoms<\/strong> (nausea, vomiting), <strong>CNS/visual disturbances<\/strong> (headache, blurred vision, <strong>alteration of color perception / yellow-green vision 黄视症<\/strong>, confusion), and lethal <strong>cardiac dysrhythmias<\/strong> (<strong>AV conduction block<\/strong> & <strong>increased ectopic pacemaker activity<\/strong>).","zh":"治疗指数窄（易中毒）：胃肠道反应（恶心、呕吐）；神经及视觉异常（头痛、视物模糊、黄视/绿视症、意识混乱）；心脏节律紊乱（房室传导阻滞、异位起搏点自律性增高致室性心律失常）。"},{"en":"<strong>Antidote & Drug interaction<\/strong>: <strong>hypokalemia (↓ plasma [K+])<\/strong> enhances glycoside binding to Na+/K+-ATPase and markedly increases toxicity (e.g., co-administered <strong>K+-losing diuretics<\/strong> raise arrhythmia risk). Therefore, <strong>potassium (K+)<\/strong> is a classic physiological <strong>“antidote”<\/strong> for cardiac glycoside toxicity (except in severe hyperkalemia/complete AV block).","zh":"解毒与相互作用：低血钾（如合用排钾利尿药）会显著加剧强心苷中毒和心律失常；补钾（K+）与强心苷竞争钠泵结合位点，是洋地黄中毒的重要解毒措施。"}]}]},{"id":"s3-q04","section":3,"kind":"essay","badge":"Q4","prompt":"4. MOA, effects, and characteristics of Organic Nitrates, β-blockers, and Ca2+ Channel Antagonists in Angina Treatment","promptZh":"硝酸酯类、β阻滞剂与钙通道阻滞剂治疗心绞痛的机制、作用与特点（附心绞痛病因）","blocks":[{"label":"Key Points","labelZh":"学姐考题补充：心绞痛病因与三型分类","tone":"note","items":[{"en":"<strong>Pathogenesis of angina<\/strong>: chest pain caused by <strong>myocardial ischemia<\/strong> — imbalance between <strong>insufficient myocardial O2 supply<\/strong> (coronary atherosclerosis/obstruction, spasm, embolism) and <strong>increased O2 demand<\/strong> (↑ ventricular wall tension, heart rate, contractility, ejection time).","zh":"心绞痛病因：心肌缺血引起的胸痛，本质是心肌供氧不足（冠脉硬化狭窄、痉挛、栓塞）与心肌耗氧增加（室壁张力、心率、收缩力、射血时间增加）失衡。"},{"en":"<strong>Three types<\/strong>: <strong>Stable angina<\/strong> (triggered by exertion/↑ demand); <strong>Unstable angina<\/strong> (at rest, plaque rupture/thrombosis, similar to MI); <strong>Variant (Prinzmetal) angina<\/strong> (at rest, caused by <strong>coronary artery spasm<\/strong>).","zh":"三型分类：稳定型（劳力诱发耗氧↑）、不稳定型（静息发作，斑块破裂类似心梗）、变异型（静息发作，冠状动脉痉挛所致）。"}]},{"label":"MOA","labelZh":"① Organic Nitrates 有机硝酸酯类（如 Nitroglycerin 硝酸甘油）","tone":"moa","items":[{"en":"<strong>MOA<\/strong>: metabolized to release <strong>nitric oxide (NO)<\/strong> → activates guanylyl cyclase → <strong>↑ intracellular cGMP<\/strong> → <strong>↓ cytosolic Ca2+<\/strong> → <strong>dephosphorylation of myosin light chain<\/strong> → <strong>vascular smooth muscle relaxation (vasodilation)<\/strong>.","zh":"机制：释放 NO → 胞内 cGMP↑ → 胞浆 Ca2+↓ → 肌球蛋白轻链去磷酸化 → 血管平滑肌舒张。"},{"en":"<strong>Effects<\/strong>: ① <strong>↓ myocardial O2 demand<\/strong> by dilating veins & arteries (↓ <strong>preload<\/strong> and <strong>afterload<\/strong>); ② <strong>↑ myocardial O2 supply<\/strong> by dilating coronary & <strong>collateral vessels<\/strong> (redistributing blood from non-ischemic to ischemic zones) and <strong>relieving coronary spasm<\/strong>.","zh":"作用：① 扩张静脉与动脉降低心脏前、后负荷，减少心肌耗氧量；② 扩张冠状动脉及侧支血管，促使血流从非缺血区向缺血区重分布并解除冠脉痉挛，增加缺血区供氧。"},{"en":"<strong>Characteristics, Uses & Side effects<\/strong>: ① Given <strong>sublingually<\/strong> due to extensive first-pass effect (low oral bioavailability); ② Develops <strong>tolerance<\/strong> on repeated dosing → requires <strong>dose spacing<\/strong> (nitrate-free interval); ③ Effective in <strong>ALL 3 types (stable, unstable, variant angina)<\/strong> + CHF & MI; ④ Mild side effects: <strong>headache, postural hypotension, rash<\/strong>.","zh":"特点与应用：口服首过效应强故舌下含服；连续用药易耐受需间隔给药；适用于稳定型、不稳定型及变异型心绞痛（全能）；副作用轻微（头痛、体位性低血压、皮疹）。"}]},{"label":"Actions","labelZh":"② β-blockers β受体阻滞剂（如 Propranolol, Atenolol）","tone":"actions","items":[{"en":"<strong>MOA & Effects<\/strong>: block cardiac β1 receptors → <strong>↓ heart rate, ↓ blood pressure, ↓ myocardial contractility<\/strong> → markedly <strong>↓ cardiac O2 consumption<\/strong>; prolonged diastole improves blood perfusion to ischemic areas; <strong>reduces risk of death after MI<\/strong>.","zh":"机制与作用：阻断 β1 受体，降低心率、血压及心肌收缩力，显著减少心肌耗氧量；延长舒张期改善缺血区供血；降低心肌梗死后死亡率。"},{"en":"<strong>Characteristics & Limitations<\/strong>: effective for <strong>stable and unstable angina<\/strong>, but <strong>NOT for variant angina<\/strong> (blocking β2 leaves α-mediated vasoconstriction unopposed and may <strong>worsen coronary spasm<\/strong>); contraindicated in asthma/COPD.","zh":"特点与禁忌：适用于稳定型和不稳定型心绞痛，不适用于变异型心绞痛（阻断 β2 可能加重冠脉痉挛）；哮喘/COPD 禁用。"}]},{"label":"Clinical Uses","labelZh":"③ Ca2+ Channel Antagonists 钙通道阻滞剂（Verapamil / Diltiazem / Nifedipine）","tone":"clinical","items":[{"en":"<strong>MOA<\/strong>: block <strong>voltage-gated L-type Ca2+ channels<\/strong> → inhibit Ca2+ influx into cardiac myocytes and vascular smooth muscle.","zh":"机制：阻断电压门控 L 型 Ca2+ 通道，减少心肌与血管平滑肌 Ca2+ 内流。"},{"en":"<strong>Effects & Selectivity<\/strong>: ① <strong>Cardiac<\/strong>: negative inotropic & chronotropic effects → ↓ O2 demand + antidysrhythmic; ② <strong>Vascular<\/strong>: generalized arterial vasodilation (↓ afterload & BP) + <strong>coronary vasodilation (ideal for variant angina / coronary spasm)<\/strong>. Selectivity: <strong>Verapamil<\/strong> (cardioselective), <strong>Diltiazem<\/strong> (intermediate), <strong>Dihydropyridines / Nifedipine<\/strong> (vascular smooth muscle selective).","zh":"作用与选择性：心脏负性肌力/负性频率降耗氧；扩张全身小动脉降后负荷，并强效扩张冠状动脉解除痉挛（变异型心绞痛优选）。选择性：维拉帕米（心脏）> 地尔硫卓（中间）> 硝苯地平/二氢吡啶类（血管平滑肌）。"},{"en":"<strong>Adverse effects<\/strong>: headache, <strong>constipation / heart failure / heart block<\/strong> (verapamil), <strong>ankle edema<\/strong> (dihydropyridines).","zh":"不良反应：头痛、便秘/心衰/传导阻滞（维拉帕米）、踝部水肿（二氢吡啶类）。"}]}]},{"id":"s3-q05","section":3,"kind":"essay","badge":"Q5","prompt":"5. MOA, effects, side effects, and clinical uses of ACEI (Captopril) and ARB (Losartan)","promptZh":"ACEI（卡托普利）与 ARB（氯沙坦）的作用机制、药理作用、不良反应及临床应用","blocks":[{"label":"MOA","labelZh":"作用机制对比","tone":"moa","items":[{"en":"<strong>ACEI — Captopril (卡托普利)<\/strong>: inhibits <strong>angiotensin-converting enzyme (ACE)<\/strong> → ① <strong>inhibits conversion of Angiotensin I → Angiotensin II<\/strong>; ② prevents breakdown of <strong>bradykinin (↑ bradykinin levels)<\/strong>, contributing to vasodilation (and dry cough).","zh":"ACEI（卡托普利）：抑制血管紧张素转化酶（ACE）→ ① 阻断血管紧张素Ⅰ转化为血管紧张素Ⅱ（Ang II）；② 抑制缓激肽降解使缓激肽水平升高（协同扩血管，但也是干咳的诱因）。"},{"en":"<strong>ARB — Losartan (氯沙坦)<\/strong>: selective <strong>AT1 receptor antagonist<\/strong> → directly <strong>blocks all actions of Angiotensin II at AT1 receptors<\/strong> (vasoconstriction, sympathetic stimulation, aldosterone release, renal salt/water reabsorption) <strong>WITHOUT increasing bradykinin<\/strong>.","zh":"ARB（氯沙坦）：选择性阻断血管紧张素Ⅱ的 AT1 受体，全面阻断 Ang II 的缩血管、交感兴奋、醛固酮释放及水钠重吸收效应，且不影响缓激肽代谢（不引起干咳）。"}]},{"label":"Actions","labelZh":"药理作用","tone":"actions","items":[{"en":"Affect both <strong>capacitance (venous) and resistance (arterial) vessels<\/strong> → <strong>↓ total peripheral resistance<\/strong>, <strong>↓ aldosterone & Na+/H2O retention (↓ blood volume)<\/strong>, ↓ sympathetic activity → <strong>↓ cardiac preload/afterload and arterial BP<\/strong>.","zh":"同时舒张容量血管（静脉）与阻力血管（动脉），减少醛固酮及水钠潴留、减弱交感张力，从而降低外周阻力、血容量、心脏负荷及动脉血压。"},{"en":"<strong>Heart-friendly<\/strong>: lowers BP <strong>WITHOUT reflexly increasing cardiac output, heart rate, or contractility<\/strong>; prevents Ang II/aldosterone-driven <strong>cardiac remodeling and fibrosis<\/strong>. (Only a small BP fall in healthy normotensive subjects; marked effect when renin is elevated).","zh":"心脏友好：降压时不引起反射性心率加快、心输出量或心肌收缩力增加；可抑制和逆转心肌重构与纤维化。"}]},{"label":"Clinical Uses","labelZh":"临床应用","tone":"clinical","items":[{"en":"① <strong>Hypertension<\/strong> (including hypertension with renal insufficiency); ② <strong>Congestive heart failure (CHF)<\/strong>; ③ <strong>Myocardial infarction (MI)<\/strong>; ④ <strong>Diabetic nephropathy<\/strong>; ⑤ Patients at <strong>high risk of ischemic heart disease<\/strong>.","zh":"① 高血压（尤适伴肾功能不全或糖尿病者）；② 充血性心力衰竭（CHF）；③ 心肌梗死；④ 糖尿病肾病；⑤ 缺血性心脏病高危患者。"}]},{"label":"Adverse Effects","labelZh":"不良反应（核心区别：干咳！）","tone":"adverse","items":[{"en":"<strong>ACEI (Captopril)<\/strong>: <strong>dry cough<\/strong> (due to ↑ bradykinin), <strong>hypotension<\/strong>, <strong>hyperkalemia<\/strong> (↓ aldosterone), and <strong>acute renal failure<\/strong> (in bilateral renal artery stenosis).","zh":"ACEI（卡托普利）：特征性刺激性干咳（缓激肽蓄积）、低血压、高钾血症（醛固酮↓）、急性肾衰竭。"},{"en":"<strong>ARB (Losartan)<\/strong>: shares the same uses and adverse effects (hypotension, hyperkalemia, acute renal failure) <strong>EXCEPT that it does NOT cause dry cough<\/strong> (ideal substitute for ACEI-intolerant patients).","zh":"ARB（氯沙坦）：适应证与不良反应（低血压、高钾血症、急性肾衰）与 ACEI 基本相同，但<strong>不引起干咳<\/strong>，适合不能耐受 ACEI 干咳的患者。"}]}]},{"id":"s3-q06","section":3,"kind":"essay","badge":"Q6","prompt":"6. MOA, effects, side effects, characteristics, and clinical uses of Loop Diuretics, Thiazides, and Spironolactone","promptZh":"髓袢利尿药（呋塞米）、噻嗪类、螺内酯的作用机制、特点、临床应用及不良反应","blocks":[{"label":"MOA","labelZh":"① Loop Diuretics 髓袢利尿药（Furosemide 呋塞米）","tone":"moa","items":[{"en":"<strong>MOA & Characteristics<\/strong>: acts on the <strong>thick ascending limb of the loop of Henle<\/strong>, inhibiting the luminal <strong>Na+/K+/2Cl- co-transporter<\/strong> by binding its <strong>Cl- site<\/strong>; secreted via proximal tubular organic acid transporter; <strong>the most powerful diuretics<\/strong> (excrete <strong>15–25% of filtered Na+<\/strong>).","zh":"机制与特点：作用于髓袢升支粗段，结合 Cl- 位点抑制 Na+/K+/2Cl- 同向转运体；经近曲小管有机酸转运分泌入管腔起效；利尿效能最强（排出 15%–25% 滤过 Na+）。"},{"en":"<strong>Effects<\/strong>: markedly ↑ urinary excretion of <strong>Na+, Cl-, K+, H+, Ca2+, and Mg2+<\/strong>; ↓ uric acid excretion; loss of Cl- (not HCO3-) with volume contraction → <strong>metabolic alkalosis<\/strong>.","zh":"作用：显著增加尿中 Na+、Cl-、K+、H+、Ca2+、Mg2+ 排泄；减少尿酸排泄；失 Cl- 不失 HCO3- 致代谢性碱中毒。"},{"en":"<strong>Clinical Uses & Side Effects<\/strong>: salt/water overload in <strong>acute pulmonary edema, chronic heart failure, renal failure<\/strong>. <strong>Side effects<\/strong>: <strong>hypovolemia, hypotension, hypokalemia, metabolic alkalosis, hypomagnesemia, hyperuricemia<\/strong>.","zh":"应用与副作用：急性肺水肿、慢性心衰、肾衰所致水钠潴留。副作用：低血容量、低血压、低钾血症、代谢性碱中毒、低镁血症、高尿酸血症。"}]},{"label":"Actions","labelZh":"② Thiazides 噻嗪类（Hydrochlorothiazide 氢氯噻嗪）","tone":"actions","items":[{"en":"<strong>MOA & Characteristics<\/strong>: acts on the <strong>early distal convoluted tubule<\/strong>, binding the <strong>Cl- site of the Na+/Cl- co-transporter<\/strong>; <strong>less powerful<\/strong> than loop diuretics but <strong>better tolerated<\/strong>, has <strong>vasodilator action<\/strong> (contributes to long-term BP lowering), reduces hypertension-related <strong>stroke and heart attack risks<\/strong>, and has a <strong>synergistic effect with loop diuretics<\/strong>.","zh":"机制与特点：作用于远曲小管近端，抑制 Na+/Cl- 同向转运体（Cl- 位点）；效能中等、耐受性好，后期兼有扩血管降压作用，能降低高血压相关脑卒中和心梗风险，与髓袢利尿药合用有协同作用。"},{"en":"<strong>Effects<\/strong>: ↑ excretion of Na+, Cl-, K+, H+, Mg2+ (smaller magnitude than loop), but <strong>↑ PTH-adjusted Ca2+ reabsorption → ↓ Ca2+ excretion<\/strong> (advantageous for elderly at risk of <strong>osteoporosis<\/strong>). Volume contraction activates RAAS (renin ↑).","zh":"作用：排 Na+/K+/H+/Mg2+ 类似髓袢但较轻；<strong>促进 Ca2+ 重吸收、减少尿钙排泄<\/strong>（对伴骨质疏松老年患者有利）；血容量减少可反射激活 RAAS。"},{"en":"<strong>Clinical Uses & Side Effects<\/strong>: <strong>preferred first-line for uncomplicated hypertension<\/strong>, heart failure, <strong>diabetes insipidus<\/strong>. <strong>Side effects<\/strong>: <strong>electrolyte imbalance<\/strong> (hypokalemia, hyponatremia, hyperuricemia), <strong>impaired glucose tolerance / hyperglycemia<\/strong> (activates pancreatic KATP channels / K+ depletion ↓ insulin secretion), hyperlipidemia.","zh":"应用与副作用：无并发症高血压首选药、心衰、尿崩症。副作用：电解质紊乱（低钾、高尿酸）、糖耐量受损/高血糖（激活胰岛 KATP 通道及低钾抑制胰岛素分泌）、高血脂。"}]},{"label":"Clinical Uses","labelZh":"③ Spironolactone 螺内酯（K+-sparing diuretic 保钾利尿药）","tone":"clinical","items":[{"en":"<strong>MOA & Characteristics<\/strong>: <strong>competitive aldosterone receptor antagonist<\/strong> in distal tubule/collecting duct → inhibits <strong>Na+ retention and K+ secretion<\/strong>; acts where only ~2% of filtered Na+ is reabsorbed → <strong>very limited diuretic action alone<\/strong>, but has marked antihypertensive effects and <strong>prolongs survival in heart failure<\/strong>.","zh":"机制与特点：竞争性拮抗远曲小管与集合管胞内醛固酮受体，抑制保钠排钾；单用利尿作用很弱（仅涉及约 2% 滤过 Na+），但降压显著且能延长心衰患者生存期。"},{"en":"<strong>Clinical Uses & Side Effects<\/strong>: ① Combined with <strong>K+-losing diuretics (loop/thiazides) to prevent hypokalemia<\/strong>; ② <strong>Heart failure<\/strong> (improves survival); ③ <strong>Primary hyperaldosteronism (Conn's syndrome)<\/strong>; ④ Resistant essential hypertension. <strong>Side effects<\/strong>: <strong>hyperkalemia<\/strong>, GI upset, anti-androgenic/hormonal effects (<strong>gynecomastia, menstrual disorders, testicular atrophy<\/strong>).","zh":"应用与副作用：与排钾利尿药合用防止低钾血症；心衰（改善生存率）；原发性醛固酮增多症（Conn 综合征）；顽固性高血压。副作用：高钾血症、胃肠不适、男性乳房发育、月经紊乱、睾丸萎缩。"}],"table":{"headers":["类别/代表药","作用部位与靶点","利尿效能","对 K+ / Ca2+ 影响","核心不良反应"],"rows":[["Loop 呋塞米","髓袢升支粗段 Na+/K+/2Cl-","最强 (15-25% Na+)","排 K+、排 Ca2+","低血容量、低钾、代碱、低镁、高尿酸"],["Thiazides 氢氯噻嗪","远曲小管近端 Na+/Cl-","中等（耐受好）","排 K+、保 Ca2+（利骨松）","低钾、高血糖（糖耐量↓）、高血脂、高尿酸"],["Spironolactone 螺内酯","集合管 醛固酮受体拮抗","弱 (~2% Na+)","保 K+（防低钾）","高钾血症、男性乳房发育、月经紊乱、睾丸萎缩"]]}}]},{"id":"s3-q07","section":3,"kind":"essay","badge":"Q7","prompt":"7. Adrenaline Reversal (Epinephrine Reversal)","promptZh":"肾上腺素升压作用的翻转","blocks":[{"label":"MOA","labelZh":"定义与机制","tone":"moa","items":[{"en":"<strong>Definition<\/strong>: When an <strong>α-adrenoceptor antagonist<\/strong> (such as <strong>phenoxybenzamine 酚苄明<\/strong> or <strong>phentolamine 酚妥拉明<\/strong>) is administered prior to <strong>adrenaline (epinephrine)<\/strong>, the usual <strong>pressor (BP-raising) response to adrenaline is converted into a depressor (BP-lowering) response<\/strong>.","zh":"定义：预先给予 α 肾上腺素受体阻断药（如酚苄明、酚妥拉明）后，再给予肾上腺素时，肾上腺素原本的升压作用翻转为明显的降压作用。"},{"en":"<strong>Mechanism<\/strong>: α-blockers selectively block vascular <strong>α1-mediated vasoconstriction<\/strong> while leaving <strong>β2-mediated vasodilation<\/strong> in skeletal muscle and liver vessels intact → β2 vasodilatory effects become completely unopposed/predominant → peripheral vascular resistance drops and BP falls.","zh":"机制：α 阻断药选择性阻断血管 α1 受体的缩血管作用，但不影响 β2 受体，从而使肾上腺素激动骨骼肌/肝脏血管 β2 受体的舒张血管效应占绝对优势，导致外周阻力下降、血压翻转降低。"}]},{"label":"Comparison","labelZh":"与其他儿茶酚胺对比（高频陷阱）","tone":"compare","items":[{"en":"After α-blockade: <strong>Adrenaline → Reversed (BP ↓)<\/strong>; <strong>Noradrenaline → Diminished<\/strong> (reduced pressor effect, NOT reversed because NA has no β2 action); <strong>Isoprenaline → No effect<\/strong> (pure β agonist).","zh":"给予 α 阻断药后：肾上腺素升压作用被<strong>翻转<\/strong>；去甲肾上腺素升压作用仅被<strong>减弱<\/strong>而不翻转（因无 β2 效应）；异丙肾上腺素作用<strong>不受影响<\/strong>（纯 β 激动剂）。"}]}]},{"id":"s4-q01","section":4,"kind":"essay","badge":"Q1","prompt":"1. MOA, actions, clinical uses, and side effects of Levodopa","promptZh":"左旋多巴的作用机制、作用、临床应用及不良反应","blocks":[{"label":"MOA","labelZh":"作用机制","tone":"moa","items":[{"en":"<strong>Levodopa (L-DOPA)<\/strong> is the <strong>metabolic precursor of dopamine (DA)<\/strong>. Unlike dopamine (which cannot cross the BBB), levodopa is <strong>actively transported across the blood-brain barrier (BBB) into the CNS<\/strong>, where it undergoes rapid <strong>decarboxylation (by dopa decarboxylase) into dopamine<\/strong>, replenishing striatal DA and re-establishing the <strong>dopamine / acetylcholine (DA/ACh) balance<\/strong>.","zh":"左旋多巴是多巴胺（DA）的代谢前体。多巴胺本身不能透过血脑屏障，而左旋多巴可经主动转运进入中枢神经系统，在脑内经多巴脱羧酶迅速脱羧转化为多巴胺，补充纹状体 DA 不足，重建 DA/ACh 平衡。"}]},{"label":"Actions","labelZh":"药理作用与药代","tone":"actions","items":[{"en":"Significantly improves motor symptoms of Parkinson's disease (especially <strong>bradykinesia 运动迟缓<\/strong> and rigidity) and prolongs patient lifespan; well absorbed via active transport from the small intestine and inactivated by <strong>MAO<\/strong>.","zh":"显著改善帕金森病运动症状（尤以运动迟缓和肌强直改善最明显），延长患者寿命；小肠主动转运吸收良好，由单胺氧化酶（MAO）灭活。"},{"en":"<strong>Limitation<\/strong>: provides <strong>symptomatic relief only<\/strong> (does NOT halt underlying neurodegeneration/disease progression) and some symptoms (e.g., dysphagia, cognitive decline) do not respond well.","zh":"局限性：仅对症缓解，不能阻止帕金森病神经元退行性进展，且对吞咽困难、认知障碍等非运动症状改善不佳。"}]},{"label":"Clinical Uses","labelZh":"临床应用","tone":"clinical","items":[{"en":"<strong>First-line treatment for Parkinson's disease (PD)<\/strong>; routinely co-administered with a peripheral dopa decarboxylase inhibitor (<strong>carbidopa 卡比多巴<\/strong>) and optionally an MAO-B inhibitor (<strong>selegiline 司来吉兰<\/strong>).","zh":"帕金森病（PD）一线治疗药物；临床常规与外周多巴脱羧酶抑制剂（卡比多巴）合用，也可联用选择性 MAO-B 抑制剂（司来吉兰）增效。"}]},{"label":"Adverse Effects","labelZh":"不良反应","tone":"adverse","items":[{"en":"<strong>Peripheral<\/strong> (due to peripheral conversion to DA): <strong>nausea, vomiting, anorexia<\/strong>, hypotension/arrhythmias; <strong>Central / Long-term<\/strong>: <strong>dyskinesias (运动障碍)<\/strong> and rapid clinical fluctuations (<strong>“on-off” phenomenon 开关现象<\/strong>).","zh":"外周反应（外周脱羧生成 DA 所致）：恶心、呕吐、厌食、低血压等；中枢及长期用药反应：不自主运动障碍（异动症）、疗效快速波动（“开-关”现象）。"}]}]},{"id":"s4-q02","section":4,"kind":"essay","badge":"Q2","prompt":"2. The reason for combining Levodopa and Carbidopa","promptZh":"左旋多巴与卡比多巴联合用药的原因","blocks":[{"label":"MOA","labelZh":"联合用药原理与四大益处","tone":"moa","items":[{"en":"<strong>Problem with Levodopa alone<\/strong>: when given alone, the vast majority of levodopa is rapidly decarboxylated to dopamine in the <strong>GI tract and peripheral tissues<\/strong> before reaching the brain → very little enters the CNS, while peripheral dopamine causes severe <strong>troublesome peripheral side effects<\/strong> (nausea, vomiting, cardiovascular disturbances).","zh":"单用左旋多巴的问题：绝大部分在胃肠道和外周组织中即被外周多巴脱羧酶转化为多巴胺，导致真正进入脑内的药量极少，同时外周多巴胺引起严重的恶心、呕吐及心血管副作用。"},{"en":"<strong>Mechanism of Carbidopa<\/strong>: <strong>Carbidopa<\/strong> is a <strong>peripherally acting dopa decarboxylase inhibitor<\/strong> that <strong>does NOT penetrate the blood-brain barrier (BBB)<\/strong> → it inhibits peripheral decarboxylation of levodopa while leaving CNS conversion to dopamine untouched.","zh":"卡比多巴的作用机制：卡比多巴是外周性多巴脱羧酶抑制剂，<strong>不能透过血脑屏障<\/strong>，因而仅阻断外周左旋多巴脱羧，不影响其进入脑内转化为多巴胺。"},{"en":"<strong>Clinical benefits of combination<\/strong>: ① <strong>Diminishes peripheral metabolism<\/strong> of levodopa in GI tract and peripheral tissues; ② Markedly <strong>increases bioavailability/delivery of levodopa to the CNS<\/strong>; ③ Allows a <strong>markedly lower dose<\/strong> of levodopa; ④ Significantly <strong>reduces peripheral side effects<\/strong> (e.g., nausea, anorexia, arrhythmias).","zh":"联合用药的临床益处：① 减少左旋多巴在胃肠道和外周的代谢消耗；② 显著提高进入中枢的左旋多巴药量、增强疗效；③ 大幅减少左旋多巴所需剂量；④ 明显减轻外周不良反应（恶心、呕吐、心血管副作用）。"}]}]},{"id":"s4-q03","section":4,"kind":"essay","badge":"Q3","prompt":"3. MOA, main actions/effects, clinical uses, and side effects of Morphine","promptZh":"吗啡的作用机制、主要作用、临床应用、不良反应及禁忌证","blocks":[{"label":"MOA","labelZh":"作用机制","tone":"moa","items":[{"en":"A potent agonist (course notes: partial agonist with powerful analgesia) primarily at <strong>μ-opioid receptors<\/strong> (member of the <strong>GPCR<\/strong> family; also acts on δ and κ receptors). Receptor activation produces three cellular actions:","zh":"主要激动属于 G 蛋白偶联受体（GPCR）的 μ 阿片受体，产生三大细胞抑制效应："},{"en":"① <strong>Opens K+ channels → ↑ postsynaptic K+ efflux → hyperpolarization<\/strong>; ② <strong>Inhibits voltage-gated Ca2+ channels → ↓ presynaptic Ca2+ influx → inhibits neuronal firing and neurotransmitter release<\/strong> (e.g., Substance P); ③ <strong>Inhibits adenylyl cyclase (↓ cAMP)<\/strong>.","zh":"① 开放突触后膜 K+ 通道 → K+ 外流增加 → 神经元超极化；② 抑制突触前膜 Ca2+ 通道 → Ca2+ 内流减少 → 抑制神经递质（如 P 物质）释放与神经冲动发放；③ 抑制腺苷酸环化酶（cAMP↓）。"}]},{"label":"Actions","labelZh":"主要药理作用（中枢 / 消化道 / 心血管 / 其他）","tone":"actions","items":[{"en":"<strong>CNS — Analgesia & Euphoria<\/strong>: potent relief of acute & chronic pain <strong>without loss of consciousness<\/strong> (↑ pain tolerance, eliminates dysphoria/anxiety while patient stays conscious and can locate pain); produces strong <strong>euphoria<\/strong> and sedation.","zh":"中枢——镇痛与欣快：强效缓解各种急慢性剧痛且<strong>不丧失意识<\/strong>（提高痛阈、消除焦虑和痛苦感），并伴明显欣快感与镇静。"},{"en":"<strong>CNS — Respiratory depression & Antitussive<\/strong>: decreases brainstem respiratory center sensitivity to <strong>CO2<\/strong> and inhibits rhythm generation (occurs even at therapeutic doses; <strong>commonest cause of death in acute overdose<\/strong>); suppresses <strong>cough reflex<\/strong>.","zh":"中枢——呼吸抑制与镇咳：降低脑干呼吸中枢对 CO2 的敏感性并抑制呼吸节律（治疗量即可出现，是急性中毒致死最常见原因）；抑制咳嗽反射。"},{"en":"<strong>CNS — Vomiting & Miosis<\/strong>: stimulates <strong>chemoreceptor trigger zone (CTZ)<\/strong> → nausea/vomiting; causes characteristic <strong>pinpoint pupils (miosis)<\/strong> — key diagnostic sign of opioid poisoning (no tolerance develops to miosis or constipation).","zh":"中枢——呕吐与缩瞳：兴奋延髓催吐化学感受触发区（CTZ）致恶心呕吐；引起特征性针尖样瞳孔（阿片中毒重要诊断指征；缩瞳与便秘不易产生耐受）。"},{"en":"<strong>GI tract<\/strong>: <strong>↑ smooth muscle tone and REDUCES peristaltic motility → constipation<\/strong> (delays gastric emptying, relieves diarrhea); decreases biliary/pancreatic secretions and constricts biliary sphincter → <strong>↑ biliary tract pressure<\/strong> (worsens biliary colic).","zh":"胃肠道：提高平滑肌张力、<strong>减慢胃肠蠕动<\/strong>导致便秘（可止泻）；收缩胆囊与胆道括约肌使胆道内压升高（加重胆绞痛）。"},{"en":"<strong>Cardiovascular, Histamine & Other<\/strong>: high doses cause hypotension & bradycardia; triggers <strong>histamine release from mast cells<\/strong> → itching & <strong>bronchoconstriction<\/strong>; immunosuppressant; prolongs labor (↓ uterine contractions); hormonal modulation (↑ GH/PRL/ADH, ↓ GnRH/LH/FSH/ACTH/cortisol/testosterone).","zh":"心血管及其他：大剂量致低血压和心动过缓；促肥大细胞释放组胺引起瘙痒和支气管收缩；免疫抑制；延长产程（减弱宫缩）；干扰内分泌激素分泌。"}]},{"label":"Clinical Uses","labelZh":"临床应用","tone":"clinical","items":[{"en":"① <strong>Severe acute and chronic pain<\/strong> (myocardial infarction, terminal cancer/illness, postoperative pain); ② <strong>Cardiac asthma (acute left ventricular failure / pulmonary edema)<\/strong> (via sedation, vasodilation, and ↓ respiratory center responsiveness to CO2); ③ <strong>Severe diarrhea<\/strong>; ④ Cough suppression (usually replaced by <strong>codeine<\/strong>).","zh":"① 剧烈急慢性疼痛（心梗剧痛、晚期癌痛、术后痛）；② 心源性哮喘（镇静、扩血管降低心脏负荷并降低呼吸中枢对 CO2 敏感性）；③ 严重腹泻；④ 镇咳（临床常以可待因替代）。"}]},{"label":"Adverse Effects","labelZh":"不良反应与禁忌证","tone":"adverse","items":[{"en":"<strong>Adverse effects<\/strong>: <strong>respiratory depression (most serious)<\/strong>, nausea/vomiting, sedation, <strong>constipation<\/strong>, euphoria, ↑ biliary pressure, itching/allergy & <strong>bronchoconstriction<\/strong> (histamine release), rapid <strong>tolerance<\/strong> and <strong>physical + psychological dependence<\/strong> (severe withdrawal syndrome).","zh":"不良反应：呼吸抑制（最严重）、恶心呕吐、镇静、便秘、欣快、胆道压力升高、组胺释放致瘙痒和支气管收缩、快速耐受性与躯体/精神依赖（戒断综合征）。"},{"en":"<strong>Contraindications<\/strong>: patients with <strong>head injuries (↑ intracranial pressure)<\/strong>, <strong>pregnancy and breastfeeding<\/strong> (prolongs labor / neonatal depression), <strong>impaired pulmonary function / bronchial asthma<\/strong>, and impaired <strong>hepatic or renal function<\/strong>.","zh":"禁忌证：颅脑损伤/颅内压增高者、妊娠分娩及哺乳期妇女、支气管哮喘/肺功能不全者、严重肝肾功能不全者禁用。"}]}]},{"id":"s4-q04","section":4,"kind":"essay","badge":"Q4","prompt":"4. Clinical uses and characteristics of Codeine, Methadone, and Naloxone","promptZh":"可待因、美沙酮与纳洛酮的临床应用及特点","blocks":[{"label":"Clinical Uses","labelZh":"三种代表药物逐一解析","tone":"clinical","items":[{"en":"<strong>① Codeine (可待因)<\/strong> — Weak opioid agonist (~<strong>1/12 the analgesic potency<\/strong> of morphine). <strong>Clinical uses<\/strong>: mainly as an <strong>antitussive (cough suppressant)<\/strong> (effective at subanalgesic doses) and for <strong>mild-to-moderate pain<\/strong>. Produces less sedation, respiratory depression, GI side effects, and lower addiction/withdrawal risk than morphine.","zh":"① 可待因（弱阿片激动剂，镇痛效价约为吗啡的 1/12）：主要用于<strong>镇咳<\/strong>（低于镇痛剂量即有效）及<strong>轻中度疼痛<\/strong>；镇静、呼吸抑制、胃肠反应及成瘾性均明显轻于吗啡。"},{"en":"<strong>② Methadone (美沙酮)<\/strong> — Orally active, <strong>long-acting μ-opioid agonist<\/strong> (<strong>plasma t1/2 > 24 h<\/strong>) with effects similar to morphine. <strong>Clinical uses<\/strong>: widely used for <strong>detoxification / substitution therapy of heroin and morphine addiction<\/strong> (long half-life produces milder, protracted withdrawal symptoms); individual responses vary due to genetic variability.","zh":"② 美沙酮（口服有效、长效 μ 受体激动剂，血浆半衰期 > 24 小时）：广泛用于<strong>海洛因与吗啡成瘾的脱毒替代治疗<\/strong>（半衰期长，戒断症状较轻缓），个体反应存在遗传差异。"},{"en":"<strong>③ Naloxone (纳洛酮)<\/strong> — Pure competitive <strong>opioid receptor antagonist<\/strong> (high affinity for μ, δ, κ receptors; blocks both endogenous opioid peptides and morphine-like drugs), given <strong>IV with immediate onset<\/strong>. <strong>Clinical uses<\/strong>: ① <strong>Emergency reversal of respiratory depression from opioid overdose<\/strong> and reversal of opioid analgesia; ② <strong>Diagnosis/detection of opioid addiction<\/strong> (minimal effect in normal subjects, but rapidly precipitates withdrawal symptoms in addicts).","zh":"③ 纳洛酮（纯阿片受体拮抗剂，阻断 μ/δ/κ 受体，静脉注射即刻起效）：① <strong>抢救阿片类药物过量引起的呼吸抑制<\/strong>并逆转阿片镇痛作用；② <strong>鉴别诊断阿片类成瘾<\/strong>（对正常人几乎无作用，但在成瘾者身上迅速诱发戒断症状）。"}]}]},{"id":"s4-q05","section":4,"kind":"essay","badge":"Q5","prompt":"5. MOA and clinical uses of Benzodiazepines and Barbiturates (Why have barbiturates been replaced by benzodiazepines?)","promptZh":"苯二氮卓类与巴比妥类的作用机制、临床应用，以及巴比妥类被取代的原因","blocks":[{"label":"MOA","labelZh":"作用机制对比（核心差异：频率 vs 时长！）","tone":"moa","items":[{"en":"<strong>Benzodiazepines (BZDs, e.g., Diazepam 地西泮)<\/strong>: bind selectively to an allosteric site on <strong>GABAA receptors<\/strong> (ligand-gated Cl- channels) → ↑ affinity of GABA for its receptor → <strong>↑ FREQUENCY of Cl- channel opening<\/strong> → ↑↑ Cl- influx → neuronal <strong>hyperpolarization<\/strong> → ↓ excitability (inhibits action potential formation). Requires endogenous GABA (ceiling effect → safer in overdose).","zh":"苯二氮卓类（如地西泮）：选择性结合 GABAA 受体变构位点 → 增强 GABA 与受体的亲和力 → <strong>增加 Cl- 通道开放频率<\/strong> → Cl- 内流增多 → 神经元超极化、兴奋性降低（依赖内源性 GABA，存在天花板效应，过量相对安全）。"},{"en":"<strong>Barbiturates (e.g., Thiopental 硫喷妥钠, Phenobarbital 苯巴比妥)<\/strong>: bind to a <strong>distinct site on GABAA receptors<\/strong> → <strong>PROLONG DURATION of Cl- channel opening<\/strong> → enhance GABAergic inhibition; at anesthetic doses, also directly open Cl- channels and <strong>block high-frequency Na+ channels<\/strong>.","zh":"巴比妥类（如硫喷妥钠、苯巴比妥）：结合于 GABAA 受体上与苯二氮卓不同的位点 → <strong>延长 Cl- 通道开放持续时间<\/strong>；麻醉浓度还能直接开放通道并阻滞高频 Na+ 通道，整体强力抑制中枢。"}]},{"label":"Clinical Uses","labelZh":"药理作用与临床应用","tone":"clinical","items":[{"en":"<strong>Benzodiazepines — Actions & Uses<\/strong>: ① <strong>Anxiolytic<\/strong> (anxiety disorders); ② <strong>Sedative & hypnotic<\/strong> (sleep disorders — short-acting < 6 h); ③ <strong>Muscle relaxant<\/strong> (skeletal muscle spasms); ④ <strong>Anticonvulsant<\/strong> (seizures — long-acting); ⑤ <strong>Anterograde amnesia<\/strong> (minor surgical/invasive procedures). <em>(No antipsychotic/analgesic/ANS effects.)<\/em>","zh":"苯二氮卓类作用与应用：① 抗焦虑（焦虑症）；② 镇静催眠（失眠，短效类）；③ 中枢肌松（骨骼肌痉挛）；④ 抗惊厥/抗癫痫（长效类）；⑤ 顺行性遗忘（小手术/有创检查前用药）。"},{"en":"<strong>Barbiturates — Actions & Uses<\/strong>: dose-dependent CNS depression (sedation → hypnosis → anesthesia → coma & death) + respiratory depression + hepatic CYP450 induction. <strong>Clinical uses<\/strong>: ① <strong>IV anesthesia induction<\/strong> (ultrashort-acting <strong>thiopental 硫喷妥钠<\/strong>); ② <strong>Anticonvulsant<\/strong> (<strong>phenobarbital 苯巴比妥<\/strong>); ③ Anxiety/insomnia — largely replaced by BZDs.","zh":"巴比妥类作用与应用：随剂量递增依次产生镇静→催眠→麻醉→昏迷死亡，伴呼吸抑制及肝药酶诱导。现主要用于：① 静脉诱导麻醉（超短效硫喷妥钠）；② 抗惊厥/癫痫（苯巴比妥）；抗焦虑基本被淘汰。"}]},{"label":"Comparison","labelZh":"核心考点：为什么巴比妥类被苯二氮卓类取代？","tone":"compare","items":[{"en":"Barbiturates have been largely replaced by benzodiazepines because barbiturates:<br>① <strong>Narrow safety margin / fatal overdose<\/strong>: suppress hypoxic and CO2 chemoreceptor respiratory drive → toxic doses cause <strong>coma, severe respiratory depression, and death<\/strong> (whereas BZD overdose alone is relatively safe, causing prolonged sleep — though dangerous with alcohol/opioids);<br>② <strong>Strong hepatic CYP450 enzyme induction<\/strong> → causes numerous drug interactions (shortens duration of co-administered drugs);<br>③ <strong>Strong tolerance & severe physical dependence<\/strong> → withdrawal syndrome is much more severe (even worse than opiates) and can be <strong>fatal<\/strong>;<br>④ Marked <strong>drug hangover<\/strong> (residual tiredness & impaired daytime functioning after waking).","zh":"巴比妥类被苯二氮卓类取代的四大原因：<br>① <strong>过量毒性极大、易致死<\/strong>：显著抑制呼吸中枢对低氧与 CO2 的反应，中毒剂量直接引起昏迷、呼吸衰竭死亡（单用苯二氮卓过量相对安全，仅合用酒精/阿片时风险剧增）；<br>② <strong>强效诱导肝药酶 CYP450<\/strong>：加速自身及其他合用药物代谢，引发复杂药物相互作用；<br>③ <strong>易致耐受及严重躯体依赖<\/strong>：戒断症状极其凶险（甚至重于阿片类），可危及生命；<br>④ <strong>宿醉后遗效应明显<\/strong>：醒后疲倦、迟钝、注意力不集中。"}]}]},{"id":"s4-q06","section":4,"kind":"essay","badge":"Q6","prompt":"6. MOA, effects, clinical uses, and side effects of Chlorpromazine","promptZh":"氯丙嗪（第一代典型抗精神病药）的作用机制、药理作用、临床应用及不良反应","blocks":[{"label":"MOA","labelZh":"作用机制","tone":"moa","items":[{"en":"Prototype <strong>first-generation (typical) antipsychotic<\/strong>: potently <strong>blocks central dopamine D2 receptors<\/strong> (mesolimbic/mesocortical pathways → antipsychotic effect; CTZ → antiemetic; nigrostriatal → extrapyramidal side effects). Also blocks <strong>M1 (muscarinic), H1 (histamine), α1-adrenergic, and 5-HT2A receptors<\/strong>.","zh":"第一代（典型）抗精神病药代表药：强效<strong>阻断中枢多巴胺 D2 受体<\/strong>（产生抗精神病及镇吐作用，但也引起锥体外系反应），同时对 <strong>M1、H1、α 肾上腺素受体<\/strong>及 5-HT2A 受体均有阻断作用。"}]},{"label":"Actions","labelZh":"三大主要药理作用","tone":"actions","items":[{"en":"① <strong>Antipsychotic effect<\/strong>: calms agitation/aggression, controls <strong>positive symptoms<\/strong> of schizophrenia (hallucinations, delusions), restores rational behavior (limited efficacy on negative symptoms & cognitive impairment).","zh":"① 抗精神病作用：使患者安静、控制兴奋躁动，有效缓解精神分裂症阳性症状、恢复理智与生活自理（对阴性症状及认知障碍改善有限）。"},{"en":"② <strong>Antiemetic effect<\/strong>: <strong>low doses<\/strong> selectively block D2 receptors in the <strong>chemoreceptor trigger zone (CTZ)<\/strong>; <strong>high doses<\/strong> directly depress the <strong>vomiting center<\/strong>.","zh":"② 镇吐作用：小剂量选择性阻断延髓催吐化学感受触发区（CTZ），大剂量直接抑制呕吐中枢。"},{"en":"③ <strong>Thermoregulation effect<\/strong>: depresses the <strong>hypothalamic thermoregulatory center<\/strong> → poikilothermia (body temperature falls with low ambient temperature).","zh":"③ 体温调节作用：抑制下丘脑体温调节中枢，使体温随环境温度变化而降低（配合低温环境可降温）。"}]},{"label":"Clinical Uses","labelZh":"临床应用","tone":"clinical","items":[{"en":"① <strong>Schizophrenia<\/strong> (primarily positive symptoms); ② <strong>Antiemetic<\/strong> (severe vomiting from drugs/disease); ③ <strong>Artificial hibernation (人工冬眠)<\/strong> — combined with <strong>promethazine (异丙嗪) and pethidine/meperidine (杜冷丁)<\/strong> to blunt excessive stress responses, mainly for persistent high fever in severe infections.","zh":"① 治疗精神分裂症；② 镇吐；③ 人工冬眠疗法（与异丙嗪、杜冷丁配伍成冬眠合剂，减轻机体过度应激反应，主要用于重症感染所致持续高热不退）。"}]},{"label":"Adverse Effects","labelZh":"不良反应","tone":"adverse","items":[{"en":"① <strong>CNS depression (H1 block)<\/strong>: drowsiness, lethargy, weakness;<br>② <strong>Atropine-like (antimuscarinic, M1 block) effects<\/strong>: <strong>blurred vision, tachycardia, dry mouth, constipation<\/strong>;<br>③ <strong>α-receptor blockade symptoms<\/strong>: <strong>nasal congestion, postural (orthostatic) hypotension<\/strong>;<br>④ <strong>Extrapyramidal symptoms (EPS, D2 block)<\/strong>, endocrine effects (↑ prolactin), and potential <strong>cardiac arrhythmias<\/strong>.","zh":"① 中枢抑制（H1 阻断）：嗜睡、困倦、无力；<br>② 阿托品样抗胆碱作用（M1 阻断）：视物模糊、心动过速、口干、便秘；<br>③ α 受体阻断症状：鼻塞、体位性低血压；<br>④ 锥体外系反应（EPS，D2 阻断）、内分泌紊乱（泌乳素↑）及潜在促心律失常作用。"}]}]},{"id":"s5-q01","section":5,"kind":"essay","badge":"Q1","prompt":"1. MOA, actions, clinical uses, and adverse effects of Insulin","promptZh":"胰岛素的作用机制、主要作用、临床应用与不良反应","blocks":[{"label":"MOA","labelZh":"作用机制与靶器官","tone":"moa","items":[{"en":"Main anabolic hormone regulating intermediary metabolism; binds to specific <strong>cell-surface insulin receptors (tyrosine kinase-linked receptors)<\/strong> on target cells — acting primarily on <strong>liver, adipose tissue, and skeletal muscle<\/strong> (note: ~99% of insulin receptors are spare receptors).","zh":"调节中间代谢的核心合成激素；与靶细胞表面特异性胰岛素受体（酪氨酸激酶偶联受体）结合并激活下游信号，主要作用于<strong>肝脏、脂肪和骨骼肌<\/strong>。"}]},{"label":"Actions","labelZh":"六大代谢作用（口诀：“三糖、脂、蛋、K+”）","tone":"actions","items":[{"en":"<strong>① Carbohydrate — Liver<\/strong>: inhibits <strong>glycogenolysis<\/strong> (glycogen breakdown) and <strong>gluconeogenesis<\/strong>, while stimulating <strong>glycogen synthesis<\/strong>.","zh":"① 糖代谢（肝脏）：抑制肝糖原分解和糖异生，同时促进糖原合成。"},{"en":"<strong>② Carbohydrate — Utilization<\/strong>: increases <strong>glucose utilization via glycolysis<\/strong>.","zh":"② 糖代谢（利用）：通过糖酵解增加葡萄糖的氧化利用。"},{"en":"<strong>③ Carbohydrate — Uptake<\/strong>: stimulates <strong>glucose uptake<\/strong> into <strong>adipose tissue and skeletal muscle<\/strong> (via GLUT4 translocation).","zh":"③ 糖代谢（摄取）：促进脂肪和骨骼肌组织摄取葡萄糖。"},{"en":"<strong>④ Lipid metabolism<\/strong>: promotes <strong>fatty acid and triglyceride synthesis<\/strong> while <strong>inhibiting lipolysis<\/strong> (reduces free fatty acids & ketoacidosis).","zh":"④ 脂肪代谢：促进脂肪酸与甘油三酯合成，抑制脂肪分解。"},{"en":"<strong>⑤ Protein metabolism<\/strong>: stimulates <strong>amino acid uptake by muscle<\/strong>, <strong>↑ protein synthesis<\/strong>, ↓ protein catabolism, and inhibits hepatic amino acid oxidation.","zh":"⑤ 蛋白质代谢：刺激肌肉摄取氨基酸，增加蛋白质合成、减少蛋白质分解，抑制肝脏氨基酸氧化。"},{"en":"<strong>⑥ Ions (K+ & Pi)<\/strong>: increases intracellular transport/influx of <strong>K+ and inorganic phosphate<\/strong> (lowers serum K+).","zh":"⑥ 离子转运：促进 K+ 和无机磷酸盐向细胞内转运（降血钾）。"}]},{"label":"Clinical Uses","labelZh":"临床应用与给药途径","tone":"clinical","items":[{"en":"Given parenterally (<strong>subcutaneous/IV injection<\/strong>; oral route destroys peptide). Essential for <strong>Type 1 diabetes<\/strong> (β-cell destruction; oral hypoglycemics ineffective) and severe/uncontrolled <strong>Type 2 diabetes<\/strong> (also hyperkalemia emergencies).","zh":"仅限注射给药（皮下/静脉，口服会被消化酶破坏）。1 型糖尿病（绝对缺乏胰岛素，口服降糖药无效）及重症/口服药控制不佳的 2 型糖尿病治疗。"}]},{"label":"Adverse Effects","labelZh":"不良反应","tone":"adverse","items":[{"en":"① <strong>Hypoglycemia<\/strong> (most common & dangerous — if severe, can cause <strong>brain damage or sudden cardiac death<\/strong>); ② <strong>Allergic reactions<\/strong> (hypersensitivity).","zh":"① 低血糖反应（最常见且凶险，重度可致脑损伤甚至心源性猝死）；② 过敏反应。"}]}]},{"id":"s5-q02","section":5,"kind":"essay","badge":"Q2","prompt":"2. MOA of each oral hypoglycemic drug (Metformin, Sulfonylureas, Pioglitazone, and Acarbose)","promptZh":"四大口服降糖药（二甲双胍、磺酰脲类、吡格列酮、阿卡波糖）的作用机制与特点","blocks":[{"label":"MOA","labelZh":"① Metformin 二甲双胍（Biguanide 双胍类）","tone":"moa","items":[{"en":"<strong>MOA (5 targets)<\/strong>: ① <strong>Reduces hepatic glucose production (gluconeogenesis — main action)<\/strong>; ② <strong>↑ glucose uptake & utilization in skeletal muscle<\/strong>; ③ <strong>↓ intestinal absorption of carbohydrates<\/strong>; ④ <strong>↑ fatty acid oxidation<\/strong>; ⑤ <strong>↓ circulating LDL & VLDL<\/strong>.","zh":"机制（记“肝、肌、肠、脂肪酸、LDL”）：① 减少肝脏葡萄糖生成（主要作用）；② 增加骨骼肌对葡萄糖的摄取和利用；③ 减少肠道碳水化合物吸收；④ 增加脂肪酸氧化；⑤ 降低血循环 LDL 和 VLDL。"},{"en":"<strong>Uses & Side effects<\/strong>: ideal first-line for <strong>obese Type 2 diabetic patients<\/strong> (no weight gain/hypoglycemia alone). <strong>Side effects<\/strong>: dose-related <strong>GI disturbances<\/strong>, rare <strong>lactic acidosis<\/strong>, long-term ↓ <strong>vitamin B12 absorption<\/strong>.","zh":"应用与副作用：肥胖型 2 型糖尿病首选；不良反应为剂量相关胃肠道紊乱、罕见乳酸酸中毒、长期使用影响维生素 B12 吸收。"}]},{"label":"Actions","labelZh":"② Sulfonylureas 磺酰脲类（Insulin secretagogues 促胰岛素分泌剂）","tone":"actions","items":[{"en":"<strong>MOA<\/strong>: bind to and <strong>BLOCK ATP-sensitive K+ (KATP) channels<\/strong> on pancreatic β-cell membranes → <strong>cell membrane depolarization<\/strong> → opening of voltage-gated Ca2+ channels → <strong>↑ Ca2+ influx → stimulates insulin secretion<\/strong> → lowers plasma glucose.","zh":"机制：结合并<strong>阻断（关闭）胰岛 β 细胞膜 KATP 通道<\/strong> → 细胞去极化 → Ca2+ 内流增加 → 触发胰岛素分泌 → 降低血糖。"},{"en":"<strong>Uses & Side effects<\/strong>: requires <strong>functional pancreatic β cells<\/strong> → used for <strong>early Type 2 diabetes<\/strong> (ineffective in Type 1 or late-stage Type 2). <strong>Side effects<\/strong>: <strong>hypoglycemia<\/strong>, ↑ appetite & <strong>weight gain<\/strong>; contraindicated in pregnancy/breastfeeding.","zh":"应用与副作用：需依赖尚存功能的胰岛 β 细胞，适用于早期 2 型糖尿病（1 型及晚期 2 型无效）。副作用：低血糖、食欲及体重增加；妊娠哺乳禁用。"}]},{"label":"Clinical Uses","labelZh":"③ Pioglitazone 吡格列酮（Thiazolidinediones / TZD 胰岛素增敏剂）","tone":"clinical","items":[{"en":"<strong>MOA<\/strong>: binds to nuclear receptor <strong>PPARγ (peroxisome proliferator-activated receptor-γ)<\/strong> → forms <strong>PPARγ-RXR heterodimer<\/strong> binding to DNA → promotes transcription of multiple <strong>insulin-responsive genes<\/strong> → enhances <strong>insulin sensitivity<\/strong> in muscle, adipose tissue, and liver.","zh":"机制：激活核受体 PPARγ → 形成 PPARγ-RXR 复合物与 DNA 结合 → 促进多种胰岛素应答基因转录 → 显著提高骨骼肌、脂肪和肝脏对胰岛素的敏感性（改善胰岛素抵抗）。"},{"en":"<strong>Side effects<\/strong>: <strong>weight gain<\/strong>, <strong>fluid retention / edema<\/strong> (PPARγ promotes renal collecting duct water reabsorption); contraindicated in pregnancy, breastfeeding, children.","zh":"副作用：体重增加、体液潴留/水肿（促进肾集合管水重吸收）；妊娠、哺乳及儿童禁用。"}]},{"label":"Adverse Effects","labelZh":"④ Acarbose 阿卡波糖（α-Glucosidase inhibitor α-葡萄糖苷酶抑制剂）","tone":"adverse","items":[{"en":"<strong>MOA<\/strong>: <strong>competitively inhibits intestinal α-glucosidase<\/strong> → delays breakdown and <strong>absorption of carbohydrates<\/strong> → blunts <strong>postprandial hyperglycemia (餐后血糖升高)<\/strong>.","zh":"机制：竞争性抑制小肠刷状缘 α-葡萄糖苷酶 → 延缓碳水化合物水解与吸收 → 显著降低餐后血糖峰值。"},{"en":"<strong>Uses & Side effects<\/strong>: taken with/before meals for <strong>obese Type 2 diabetes<\/strong>. <strong>Side effects<\/strong>: <strong>flatulence (胀气), loose stools/diarrhea, abdominal pain<\/strong> (fermentation of unabsorbed carbs in colon).","zh":"应用与副作用：餐前/随餐服用，适用于 2 型（尤肥胖）糖尿病。副作用：腹胀、排气增多、稀便/腹泻、腹痛。"}],"table":{"headers":["药物","类别","核心靶点 / MOA","典型不良反应"],"rows":[["Metformin 二甲双胍","双胍类","↓肝糖生成（主）、↑肌摄取、↓肠吸收、↑脂肪酸氧化、↓LDL","GI 紊乱、乳酸酸中毒(罕)、B12 吸收↓"],["Sulfonylureas 磺酰脲类","促分泌剂","阻断 β 细胞 KATP 通道 → 去极化 → Ca2+↑ → 促胰岛素分泌","低血糖、体重增加（需有功能 β 细胞）"],["Pioglitazone 吡格列酮","TZD 增敏剂","激活核受体 PPARγ → PPARγ-RXR-DNA → 胰岛素应答基因转录↑","体重增加、体液潴留/水肿"],["Acarbose 阿卡波糖","α-糖苷酶抑制","竞争抑制肠道 α-葡萄糖苷酶 → 延缓碳水吸收、降餐后血糖","腹胀、腹泻、腹痛"]]}}]},{"id":"s5-q03","section":5,"kind":"essay","badge":"Q3","prompt":"3. Regulation, main actions, clinical uses, and side effects of Glucocorticoids","promptZh":"糖皮质激素的分泌调节、主要作用、临床应用及不良反应","blocks":[{"label":"MOA","labelZh":"分泌调节（HPA 轴）与分子机制","tone":"moa","items":[{"en":"<strong>Regulation (HPA axis + Negative feedback)<\/strong>: ① Regulated by the <strong>hypothalamic-pituitary-adrenal (HPA) axis<\/strong>: <strong>Hypothalamus → CRF (CRH) → Anterior pituitary → ACTH → Adrenal cortex → Glucocorticoids (cortisol)<\/strong>; ② Regulated by <strong>negative feedback<\/strong> from blood glucocorticoid levels inhibiting CRF and ACTH secretion.","zh":"分泌调节：① 受下丘脑-腺垂体-肾上腺皮质轴（HPA 轴）调控：下丘脑 CRF → 垂体前叶 ACTH → 肾上腺皮质分泌糖皮质激素；② 受血中糖皮质激素浓度对下丘脑与垂体的负反馈调节。"},{"en":"<strong>Cellular MOA<\/strong>: lipophilic hormone diffuses into cells → binds <strong>intracellular glucocorticoid receptors<\/strong> → dimerizes and translocates to nucleus → binds DNA to <strong>modify gene transcription<\/strong> (slow onset >30 min, long duration; e.g., inhibits <strong>COX-2<\/strong> transcription).","zh":"细胞机制：脂溶性激素进入细胞结合胞内受体形成二聚体 → 进入细胞核结合 DNA 调控基因转录（如抑制 COX-2 转录，起效慢、维持久）。"}]},{"label":"Actions","labelZh":"主要药理作用（代谢 / 电解质 / 抗炎免疫抑制 / 负反馈）","tone":"actions","items":[{"en":"<strong>① Carbohydrate, protein & lipid metabolism<\/strong>: ↓ peripheral glucose uptake/utilization, <strong>↑ gluconeogenesis → hyperglycemia<\/strong>, ↑ glycogen storage; <strong>↓ protein synthesis & ↑ protein breakdown<\/strong> (especially skeletal muscle); permissive effect on catecholamine-induced lipolysis (long-term high dose causes <strong>fat redistribution<\/strong>).","zh":"① 代谢效应：葡萄糖摄取利用↓、糖异生↑→高血糖、糖原储存↑；蛋白质合成↓、分解↑（尤肌肉萎缩）；对儿茶酚胺脂解具“允许作用”（长期大剂量致向心性脂肪重分布）。"},{"en":"<strong>② Electrolyte balance<\/strong>: ↓ GI <strong>Ca2+ reabsorption<\/strong> & ↑ renal Ca2+ excretion → negative calcium balance → <strong>osteoporosis<\/strong>; high non-physiological doses act on mineralocorticoid receptors → <strong>Na+ retention and K+ loss<\/strong>.","zh":"② 电解质平衡：抑制胃肠 Ca2+ 吸收并促肾排钙导致负钙平衡与骨质疏松；高浓度可产生保 Na+ 排 K+ 效应。"},{"en":"<strong>③ Anti-inflammatory & immunosuppressive actions<\/strong>: endogenous glucocorticoids maintain low-level anti-inflammatory tone; exogenous glucocorticoids <strong>reverse all types of inflammatory responses<\/strong> (pathogens, chemical/physical stimuli, autoimmune); more effective at inhibiting initiation of immune response than established clonal expansion.","zh":"③ 抗炎与免疫抑制：内源性维持基础抗炎水平，外源性可抑制各种原因（感染、理化、自身免疫）引发的炎症反应；对免疫启动阶段的抑制强于已形成的克隆增殖。"},{"en":"<strong>④ Actions on inflammatory cells & mediators<\/strong>: ↓ transcription of adhesion molecules & cytokines → ↓ activation/recruitment of neutrophils, macrophages, mast cells, and <strong>T-helper (Th) cells<\/strong>; <strong>↓ COX-2 expression → ↓ prostaglandins<\/strong>; <strong>↓ NOS2 (iNOS) → ↓ NO<\/strong>; ↓ histamine release; <strong>↑ synthesis of anti-inflammatory mediators<\/strong>.","zh":"④ 对炎症细胞与介质：减少黏附分子和细胞因子转录，抑制巨噬细胞、肥大细胞及辅助 T 细胞（Th）活化；<strong>↓ COX-2 → 前列腺素↓<\/strong>；<strong>↓ NOS2 → NO↓<\/strong>；↓ 组胺释放；↑ 抗炎因子合成。"},{"en":"<strong>⑤ HPA negative feedback<\/strong>: both endogenous and exogenous glucocorticoids suppress CRF/ACTH → long-term exogenous use causes <strong>adrenal cortex atrophy<\/strong> (abrupt withdrawal triggers rebound/adrenal crisis).","zh":"⑤ 负反馈抑制 HPA 轴：长期外源用药抑制 CRF/ACTH 分泌，引起肾上腺皮质萎缩，突然停药可致反跳或肾上腺皮质功能不全。"}]},{"label":"Clinical Uses","labelZh":"临床应用","tone":"clinical","items":[{"en":"Replacement therapy (e.g., <strong>Addison's disease<\/strong> with mineralocorticoids); severe <strong>asthma<\/strong>, allergic/hypersensitivity & <strong>autoimmune diseases<\/strong> (rheumatoid arthritis, transplant rejection), certain <strong>neoplasms/lymphomas<\/strong>, and severe inflammatory states.","zh":"替代疗法（如与盐皮质激素合用治 Addison 病）、哮喘、过敏与自身免疫病（类风湿关节炎、器官/骨髓移植排斥）、某些肿瘤及严重炎症。"}]},{"label":"Adverse Effects","labelZh":"不良反应（大剂量/长期用药显著）","tone":"adverse","items":[{"en":"① <strong>Suppression of response to infection or injury<\/strong> (opportunistic/masked infections); ② <strong>Cushing's syndrome<\/strong> (moon face, central obesity, skin thinning); ③ <strong>Osteoporosis<\/strong> (↓ GI Ca2+ absorption); ④ <strong>Hyperglycemia / steroid-induced diabetes<\/strong>; ⑤ <strong>Muscle wasting and weakness<\/strong>; ⑥ <strong>Growth suppression in children<\/strong> (if therapy > 6 months); ⑦ <strong>CNS effects<\/strong> (euphoria, depression, psychosis); ⑧ <strong>Adrenal cortex atrophy<\/strong> (do not stop abruptly); ⑨ ↑ risk of <strong>cataracts, glaucoma, and raised intracranial pressure<\/strong>.","zh":"① 抑制抗感染与组织修复能力（诱发或加重感染）；② 医源性库欣综合征；③ 骨质疏松症（抑制胃肠 Ca2+ 吸收）；④ 高血糖/类固醇性糖尿病；⑤ 肌肉萎缩与无力；⑥ 连续用药超过 6 个月抑制儿童生长发育；⑦ 中枢症状（欣快、抑郁、精神病）；⑧ 肾上腺皮质萎缩（忌骤停）；⑨ 白内障、青光眼、颅内压升高。"}]}]},{"id":"s5-q04","section":5,"kind":"essay","badge":"Q4","prompt":"4. MOA, effects, clinical uses, and side effects of NSAIDs (Aspirin)","promptZh":"非甾体抗炎药（NSAIDs）及阿司匹林的作用机制、四大作用、临床应用与不良反应","blocks":[{"label":"MOA","labelZh":"作用机制","tone":"moa","items":[{"en":"<strong>NSAIDs generally<\/strong>: inhibit <strong>cyclooxygenase (COX-1 and COX-2)<\/strong> → inhibit synthesis of <strong>prostaglandins (PGs)<\/strong> and <strong>thromboxanes (TXA2)<\/strong>.","zh":"NSAIDs 总体机制：抑制环氧化酶（COX-1/COX-2），减少前列腺素（PGs）和血栓素（TXA2）的生物合成。"},{"en":"<strong>Aspirin specifically<\/strong>: ① <strong>Irreversibly inactivates COX-1 and COX-2<\/strong> (via covalent acetylation) → anti-inflammatory, analgesic, antipyretic; ② <strong>Irreversibly inhibits platelet COX-1<\/strong> → markedly <strong>↓ thromboxane A2 (TXA2)<\/strong> → long-lasting <strong>inhibition of platelet aggregation<\/strong> (platelets lack nuclei and cannot synthesize new COX-1).","zh":"阿司匹林独特机制：① 不可逆乙酰化失活 COX-1 和 COX-2（抗炎、解热、镇痛）；② 低剂量即不可逆抑制血小板 COX-1 → 减少血栓素 A2（TXA2）生成 → 持久抑制血小板聚集（血小板无核不能再生新酶）。"}]},{"label":"Actions","labelZh":"四大核心药理作用（解热、镇痛、抗炎、抗血小板聚集）","tone":"actions","items":[{"en":"① <strong>Antipyretic (解热)<\/strong>: prevents prostaglandins from elevating the <strong>hypothalamic temperature set point<\/strong> in the CNS → lowers fever (does not lower normal body temperature).","zh":"① 解热作用：阻止前列腺素调高下丘脑体温调节中枢设定值，从而降低发热体温（对正常体温无影响）。"},{"en":"② <strong>Analgesic (镇痛)<\/strong>: reduces peripheral prostaglandins → <strong>↓ sensitization of nociceptors<\/strong> to inflammatory pain mediators (headache relief also linked to ↓ PG-mediated cerebral vasodilation); effective for mild-to-moderate somatic/arthritic/headache pain.","zh":"② 镇痛作用：减少外周前列腺素，降低痛觉感受器对炎症致痛介质的敏感性（缓解头痛亦与减弱血管舒张有关），适于轻中度钝痛与关节痛。"},{"en":"③ <strong>Anti-inflammatory (抗炎)<\/strong>: ↓ prostaglandin-mediated vasodilation, edema, and potentiation of inflammatory mediators.","zh":"③ 抗炎作用：减少前列腺素引起的血管扩张、水肿及炎症介质放大效应。"},{"en":"④ <strong>Antiplatelet aggregation (抗血小板聚集 — Aspirin)<\/strong>: irreversible platelet COX-1 blockade → ↓ TXA2 → prevents arterial thrombus formation.","zh":"④ 抗血小板聚集（阿司匹林特色）：不可逆抑制血小板 COX-1 减少 TXA2，防止血栓形成。"}]},{"label":"Clinical Uses","labelZh":"临床应用","tone":"clinical","items":[{"en":"<strong>NSAIDs<\/strong>: fever reduction, mild-to-moderate pain (headache, arthritic pain), and inflammatory disorders (rheumatoid/osteoarthritis). <strong>Aspirin (primary clinical use)<\/strong>: prevention and treatment of <strong>cardiovascular & thrombotic diseases<\/strong> (MI, ischemic stroke, unstable angina) via low-dose antiplatelet therapy.","zh":"NSAIDs 用于解热、轻中度镇痛及关节炎等炎症治疗；<strong>阿司匹林的主要临床应用<\/strong>是低剂量抗血小板防治心血管血栓性疾病（心梗、缺血性脑卒中、不稳定型心绞痛）。"}]},{"label":"Adverse Effects","labelZh":"不良反应","tone":"adverse","items":[{"en":"<strong>NSAIDs generally<\/strong> (mainly from COX-1 inhibition): <strong>GI disturbances<\/strong> (dyspepsia, nausea, vomiting, ulceration), <strong>skin reactions (rash)<\/strong>, <strong>reversible renal insufficiency<\/strong> in susceptible patients, and <strong>cardiovascular adverse events<\/strong> (stroke, hypertension, MI — <em>except Aspirin<\/em>).","zh":"NSAIDs 常见副作用（多因抑制 COX-1）：胃肠道紊乱（消化不良、恶心呕吐、溃疡）、皮疹、易感者可逆性肾功能不全、心血管不良事件（卒中、高血压、心梗——阿司匹林除外）。"},{"en":"<strong>Aspirin specifically<\/strong>: ① <strong>Therapeutic dose<\/strong>: <strong>gastric bleeding / GI ulceration<\/strong>; ② <strong>High dose (salicylism)<\/strong>: <strong>dizziness, deafness, tinnitus (耳鸣)<\/strong>; ③ <strong>Toxic dose<\/strong>: <strong>uncompensated metabolic acidosis<\/strong>; ④ <strong>Drug interaction<\/strong>: potentiates <strong>warfarin<\/strong> → markedly ↑ bleeding risk.","zh":"阿司匹林特有副作用：① 治疗量：胃出血；② 大剂量（水杨酸反应）：头晕、耳聋、耳鸣；③ 中毒量：失代偿性代谢性酸中毒；④ 相互作用：增强华法林抗凝作用，显著增加出血风险。"}]}]},{"id":"s6-q01","section":6,"kind":"essay","badge":"Q1","prompt":"1. MOA of Sulfonamides, Trimethoprim, β-lactams, Tetracyclines, Aminoglycosides, Macrolides, and Quinolones","promptZh":"七大类抗菌药物的作用机制（按靶途径分类记忆）","blocks":[{"label":"MOA","labelZh":"A. 抑制叶酸代谢（Class II — 合成小分子/核苷酸前体）","tone":"moa","items":[{"en":"<strong>① Sulfonamides (磺胺类)<\/strong>: structural analogs of <strong>PABA (para-aminobenzoic acid)<\/strong>; <strong>competitively inhibit dihydropteroate synthase (二氢蝶酸合成酶)<\/strong> → block bacterial folic acid synthesis → inhibit DNA/RNA synthesis. <em>(Selective toxicity: bacteria must synthesize folate, whereas humans obtain it from diet.)<\/em>","zh":"① 磺胺类：对氨基苯甲酸（PABA）的结构类似物，与 PABA 竞争<strong>二氢蝶酸合成酶<\/strong>，抑制细菌叶酸及核酸合成（人类直接摄取外源叶酸故具选择性毒性）。"},{"en":"<strong>② Trimethoprim (TMP, 甲氧苄啶)<\/strong>: selectively binds and inhibits bacterial <strong>dihydrofolate reductase (DHFR, 二氢叶酸还原酶)<\/strong> → blocks conversion of dihydrofolate to tetrahydrofolate → inhibits DNA synthesis. <em>(Combined with sulfamethoxazole as <strong>co-trimoxazole 复方新诺明<\/strong> for sequential double blockade → strong synergy!)<\/em>","zh":"② 甲氧苄啶（TMP）：选择性抑制细菌<strong>二氢叶酸还原酶（DHFR）<\/strong>，阻断四氢叶酸生成及 DNA 合成。（与磺胺甲恶唑联用成复方新诺明，连续阻断叶酸合成两步产生协同增效。）"}]},{"label":"Actions","labelZh":"B. 抑制细菌细胞壁合成（Class III — 肽聚糖）","tone":"actions","items":[{"en":"<strong>③ β-lactams (β-内酰胺类: Penicillins 青霉素, Cephalosporins 头孢菌素)<\/strong>: form <strong>covalent bonds with penicillin-binding proteins (PBPs, 青霉素结合蛋白)<\/strong> → inhibit the final step of bacterial cell wall peptidoglycan synthesis (<strong>transpeptidation / cross-linking<\/strong>) → cell lysis via <strong>osmotic pressure<\/strong> or activation of <strong>autolysins (自溶酶)<\/strong>.","zh":"③ β-内酰胺类（青霉素、头孢菌素）：与<strong>青霉素结合蛋白（PBPs）形成共价键<\/strong> → 抑制细菌细胞壁肽聚糖合成的最后一步（转肽/交联反应）→ 通过渗透压或激活自溶酶导致细菌裂解死亡（仅对快速生长期细菌有效）。"}]},{"label":"Clinical Uses","labelZh":"C. 抑制细菌蛋白质合成（Class III — 细菌 30S / 50S 核糖体）","tone":"clinical","items":[{"en":"<strong>④ Tetracyclines (四环素类 — 30S)<\/strong>: enter bacteria via active transport/passive diffusion → <strong>reversibly bind to the bacterial 30S ribosomal subunit<\/strong> → <strong>block binding of aminoacyl-tRNA to the acceptor (A) site<\/strong> on the mRNA-ribosome complex → inhibit protein synthesis.","zh":"④ 四环素类（30S）：可逆结合细菌核糖体 <strong>30S 亚基<\/strong> → 阻断氨基酰-tRNA 与 mRNA-核糖体复合物受体位点（A 位）结合 → 抑制蛋白质合成。"},{"en":"<strong>⑤ Aminoglycosides (氨基糖苷类 — 30S, e.g., Streptomycin 链霉素)<\/strong>: bind to the <strong>30S ribosomal subunit<\/strong> prior to ribosome formation → ① <strong>interfere with assembly of functional ribosomes<\/strong> and/or ② cause <strong>misreading of the genetic code (mRNA)<\/strong> → disrupt bacterial protein synthesis.","zh":"⑤ 氨基糖苷类（30S，如链霉素）：结合 <strong>30S 亚基<\/strong> → 干扰功能性核糖体组装，并导致核糖体<strong>误读遗传密码<\/strong>，破坏细菌蛋白合成（跨膜转运需氧依赖系统）。"},{"en":"<strong>⑥ Macrolides (大环内酯类 — 50S, e.g., Erythromycin 红霉素)<\/strong>: <strong>irreversibly bind to the bacterial 50S ribosomal subunit<\/strong> → <strong>inhibit ribosomal translocation (核糖体移位)<\/strong> → block elongation and bacterial protein synthesis.","zh":"⑥ 大环内酯类（50S，如红霉素）：不可逆结合细菌核糖体 <strong>50S 亚基<\/strong> → 抑制<strong>核糖体移位<\/strong>，阻断细菌蛋白质合成。"}]},{"label":"Adverse Effects","labelZh":"D. 抑制细菌核酸（DNA）合成（Class II/III）","tone":"adverse","items":[{"en":"<strong>⑦ Quinolones (喹诺酮类 / Fluoroquinolones)<\/strong>: enter bacteria passively through water-filled porin channels →<br>• In <strong>Gram-negative (G-) bacteria<\/strong>: inhibit <strong>DNA gyrase (topoisomerase II, 拓扑异构酶Ⅱ)<\/strong> (which introduces negative supercoils) → induce DNA cleavage → cell death;<br>• In <strong>Gram-positive (G+) bacteria<\/strong>: inhibit <strong>topoisomerase IV (拓扑异构酶Ⅳ)<\/strong> → block separation of replicated DNA / bacterial cell division.","zh":"⑦ 喹诺酮类：经孔蛋白通道被动扩散入菌体 →<br>• 对<strong>革兰阴性菌（G-）<\/strong>：抑制 <strong>DNA 回转酶（拓扑异构酶Ⅱ）<\/strong>（负责引入负超螺旋）→ 诱导 DNA 断裂致细菌死亡；<br>• 对<strong>革兰阳性菌（G+）<\/strong>：抑制<strong>拓扑异构酶Ⅳ<\/strong> → 阻止细菌细胞分裂。"}]}]},{"id":"s6-q02","section":6,"kind":"essay","badge":"Q2","prompt":"2. Main characteristics of the above antibacterial drugs (Bacteriostatic or Bactericidal? Antibacterial spectrum, Clinical uses, and Important side effects)","promptZh":"七大类抗菌药物的核心特征（杀菌/抑菌、抗菌谱、重要不良反应）","blocks":[{"label":"Key Points","labelZh":"杀菌 vs 抑菌 速记口诀","tone":"note","items":[{"en":"<strong>Bactericidal (杀菌药)<\/strong>: <strong>β-lactams (Penicillins)<\/strong>, <strong>Aminoglycosides<\/strong>, <strong>Quinolones<\/strong>.<br><strong>Bacteriostatic (抑菌药)<\/strong>: <strong>Sulfonamides<\/strong>, <strong>Trimethoprim (TMP)<\/strong>, <strong>Tetracyclines<\/strong>.<br><strong>Both (浓度依赖)<\/strong>: <strong>Macrolides (Erythromycin)<\/strong> — bacteriostatic at low doses, bactericidal at high doses.","zh":"核心杀菌药三巨头：<strong>青霉素（β-内酰胺类）、氨基糖苷类、喹诺酮类<\/strong>；典型抑菌药：<strong>磺胺类、甲氧苄啶、四环素类<\/strong>；大环内酯类（红霉素）低浓度抑菌、高浓度杀菌。"}]},{"label":"Comparison","labelZh":"七大类抗菌药全景对比表","tone":"compare","items":[{"en":"<strong>Sulfonamides<\/strong>: <strong>Bacteriostatic<\/strong>, <strong>broad-spectrum<\/strong>. <em>Side effects<\/em>: <strong>hepatitis, hypersensitivity/allergy, bone marrow suppression, acute renal failure (crystalluria)<\/strong>.","zh":"磺胺类：抑菌、广谱。副作用：肝炎、过敏反应、骨髓抑制、急性肾功能衰竭。"},{"en":"<strong>Trimethoprim (TMP)<\/strong>: <strong>Bacteriostatic<\/strong>, <strong>broad-spectrum<\/strong> (active against most common bacterial pathogens; UTIs, respiratory & other infections; synergistic with SMZ). <em>Side effects<\/em>: <strong>nausea, vomiting, headache, pruritus, skin rash<\/strong>.","zh":"甲氧苄啶（TMP）：抑菌、广谱（用于泌尿道、肺部等感染；与 SMZ 协同）。副作用：恶心、呕吐、头痛、瘙痒、皮疹。"},{"en":"<strong>β-lactams (Penicillins)<\/strong>: <strong>Bactericidal<\/strong> (active only against rapidly growing organisms); predominantly effective against <strong>Gram-positive (G+)<\/strong> bacteria (spectrum varies with drug size, charge & hydrophobicity). <em>Side effects<\/em>: <strong>hypersensitivity / allergic reactions<\/strong> (anaphylaxis; caution with cephalosporins in penicillin-allergic patients).","zh":"β-内酰胺类（青霉素）：杀菌（仅对快速生长期细菌有效）、主攻革兰阳性菌（G+）。副作用：超敏/过敏反应（头孢菌素对青霉素过敏者慎用）。"},{"en":"<strong>Tetracyclines<\/strong>: <strong>Bacteriostatic<\/strong>, <strong>broad-spectrum (both G+ and G-)<\/strong>. <em>Side effects<\/em>: <strong>GI disturbances<\/strong>, <strong>vitamin B deficiency<\/strong>, and <strong>deposition in growing bones and teeth via Ca2+ chelation<\/strong> (contraindicated in children, pregnancy, breastfeeding; Ca2+/Fe2+ impair gut absorption).","zh":"四环素类：抑菌、广谱（对 G+ 和 G- 均有效）。副作用：胃肠道紊乱、维生素 B 缺乏、螯合 Ca2+ 沉积于发育中骨骼与牙齿（儿童及孕哺乳期禁用）。"},{"en":"<strong>Aminoglycosides (e.g., Streptomycin)<\/strong>: <strong>Bactericidal<\/strong> (synergistic with β-lactams; orally inactive), relatively broad-spectrum (mainly G-) with <strong>minimal activity against anaerobes<\/strong> (uptake requires O2-dependent transport). <em>Side effects<\/em>: <strong>ototoxicity (耳毒性), nephrotoxicity (肾毒性), neuromuscular paralysis (神经肌肉麻痹), hypersensitivity<\/strong>.","zh":"氨基糖苷类（如链霉素）：杀菌（与 β-内酰胺协同、口服无效）、较广谱但对<strong>厌氧菌几乎无效<\/strong>（跨膜需氧）。副作用：<strong>耳毒性、肾毒性、神经肌肉麻痹<\/strong>、过敏反应。"},{"en":"<strong>Macrolides (e.g., Erythromycin)<\/strong>: <strong>Bacteriostatic (low dose) / Bactericidal (high dose)<\/strong>; spectrum similar to penicillin (mainly <strong>G+<\/strong>). <em>Side effects<\/em>: <strong>GI disturbances, hypersensitivity reactions<\/strong>.","zh":"大环内酯类（如红霉素）：抑菌/高剂量杀菌；抗菌谱似青霉素（主攻 G+）。副作用：胃肠道紊乱、过敏反应。"},{"en":"<strong>Quinolones<\/strong>: <strong>Bactericidal<\/strong>; strong activity against <strong>Gram-negative (G-)<\/strong> and some <strong>Gram-positive (G+)<\/strong> bacteria (UTIs, GI/abdominal & respiratory infections). <em>Side effects<\/em>: <strong>GI disturbances, hypersensitivity reactions<\/strong>.","zh":"喹诺酮类：杀菌；对 G- 强效且对部分 G+ 有效（用于尿路、胃肠/腹部及呼吸道感染）。副作用：胃肠道紊乱、过敏反应。"}],"table":{"headers":["药物类别","杀菌 / 抑菌","抗菌谱特点","重要不良反应"],"rows":[["Sulfonamides 磺胺类","Bacteriostatic 抑菌","广谱","肝炎、过敏、骨髓抑制、急性肾衰"],["Trimethoprim 甲氧苄啶","Bacteriostatic 抑菌","广谱（与 SMZ 协同）","恶心呕吐、头痛、瘙痒、皮疹"],["β-lactams 青霉素类","Bactericidal 杀菌","主攻 G+（仅生长期菌）","超敏/过敏反应"],["Tetracyclines 四环素类","Bacteriostatic 抑菌","广谱（G+ & G-）","GI 紊乱、维 B 缺乏、螯合 Ca2+ 影响骨齿"],["Aminoglycosides 氨基糖苷类","Bactericidal 杀菌","较广谱，厌氧菌无效","耳毒性、肾毒性、神经肌肉麻痹、过敏"],["Macrolides 大环内酯类","抑菌 / 高剂量杀菌","似青霉素（主攻 G+）","GI 紊乱、过敏反应"],["Quinolones 喹诺酮类","Bactericidal 杀菌","G- 强效 + 部分 G+","GI 紊乱、过敏反应"]]}}]},{"id":"s6-q03","section":6,"kind":"essay","badge":"Q3","prompt":"3. Mechanisms of resistance of antibacterial drugs and examples","promptZh":"细菌对抗菌药物产生耐药性的四大机制、传播途径及代表药物","blocks":[{"label":"Key Points","labelZh":"耐药性的三级传播途径","tone":"note","items":[{"en":"Resistance spreads across three levels: ① <strong>Person → (bacteria) → Person<\/strong>; ② <strong>Bacterium → (plasmid 质粒) → Bacterium<\/strong>; ③ <strong>Plasmid → (transposon 转座子) → Plasmid / chromosome<\/strong>.","zh":"耐药性可经三级传播：① 通过细菌在人与人之间传播；② 通过质粒在细菌与细菌之间传播；③ 通过转座子在质粒与质粒（或染色体）之间转移。"}]},{"label":"MOA","labelZh":"四大耐药机制与经典例子（必背！）","tone":"moa","items":[{"en":"<strong>① Production of drug-inactivating enzymes (产生灭活/钝化酶)<\/strong>:<br>• <strong>β-lactams<\/strong>: <strong>β-lactamases<\/strong> cleave the β-lactam ring of penicillins and cephalosporins;<br>• <strong>Chloramphenicol<\/strong>: plasmid-mediated <strong>chloramphenicol acetyltransferase<\/strong>;<br>• <strong>Aminoglycosides<\/strong>: plasmid-encoded <strong>inactivating enzymes<\/strong> via phosphorylation, adenylation, or acetylation.","zh":"① 产生使药物失活的酶：<br>• β-内酰胺类：β-内酰胺酶水解切割青霉素/头孢菌素的 β-内酰胺环；<br>• 氯霉素：质粒介导氯霉素乙酰转移酶使其失活；<br>• 氨基糖苷类：经磷酸化、腺苷化或乙酰化酶（钝化酶）灭活。"},{"en":"<strong>② Alteration of drug-sensitive target / binding site (改变药物作用靶点/结合位点)<\/strong>:<br>• <strong>β-lactams<\/strong>: expression of altered/additional <strong>PBPs<\/strong> with low affinity;<br>• <strong>Macrolides (Erythromycin)<\/strong>: plasmid-controlled alteration of binding site on the <strong>50S ribosomal subunit<\/strong>;<br>• <strong>Fluoroquinolones<\/strong>: point mutations in <strong>DNA gyrase A (or topoisomerase IV)<\/strong> lowering drug binding;<br>• <strong>Aminoglycosides<\/strong>: chromosomal mutation altering binding site on the <strong>30S ribosomal subunit<\/strong>.","zh":"② 改变药物敏感位点或结合位点：<br>• β-内酰胺类：表达低亲和力的新型/额外 PBPs；<br>• 红霉素/大环内酯类：50S 核糖体结合位点蛋白改变；<br>• 氟喹诺酮类：DNA 回转酶 A（或拓扑异构酶Ⅳ）点突变降低结合力；<br>• 氨基糖苷类：染色体突变改变 30S 亚基结合位点。"},{"en":"<strong>③ Decreased drug accumulation (减少菌体内药物蓄积：外排增加 / 通透性降低)<\/strong>:<br>• <strong>Tetracyclines<\/strong>: resistance-gene-encoded inducible proteins mediate <strong>energy-dependent active efflux pumps<\/strong>;<br>• <strong>Hydrophilic antibiotics<\/strong>: suppression of <strong>porin (孔蛋白) synthesis<\/strong>;<br>• <strong>β-lactams, aminoglycosides, chloramphenicol, tetracyclines<\/strong>: mutations altering <strong>cell envelope/membrane permeability<\/strong> (or impaired O2-dependent uptake for aminoglycosides).","zh":"③ 减少药物蓄积（通透性降低或主动外排增加）：<br>• 四环素类：耐药基因编码诱导蛋白介导能量依赖性外排泵；<br>• 亲水性抗生素：抑制孔蛋白合成减少进入；<br>• β-内酰胺、氨基糖苷、氯霉素、四环素：包膜成分突变致通透性下降。"},{"en":"<strong>④ Alteration of enzymatic / metabolic pathway (改变代谢酶途径)<\/strong>:<br>• <strong>Trimethoprim (TMP)<\/strong>: synthesis of an alternative <strong>dihydrofolate reductase (DHFR)<\/strong> with low or zero affinity for TMP;<br>• <strong>Sulfonamides<\/strong>: production of an altered <strong>dihydropteroate synthase<\/strong> with low affinity for sulfonamides while retaining normal affinity for <strong>PABA<\/strong>.","zh":"④ 改变代谢酶途径：<br>• 甲氧苄啶（TMP）：合成对 TMP 低亲和力或零亲和力的替代性二氢叶酸还原酶；<br>• 磺胺类：产生对磺胺亲和力降低、但对 PABA 亲和力不变的二氢蝶酸合成酶。"}],"table":{"headers":["耐药机制","核心方式","经典代表药物"],"rows":[["① 产生灭活酶","酶解/修饰药物结构使其失活","β-内酰胺（β-内酰胺酶）、氯霉素（乙酰转移酶）、氨基糖苷（钝化酶）"],["② 改变结合位点","靶蛋白/核糖体/酶突变，亲和力↓","β-内酰胺（PBPs）、红霉素（50S）、喹诺酮（回转酶）、氨基糖苷（30S）"],["③ 减少药物蓄积","主动外排泵↑、孔蛋白↓、膜通透性↓","四环素（外排泵）、亲水性抗生素（孔蛋白↓）、β-内酰胺/氨基糖苷/氯霉素"],["④ 改变酶途径","合成对药物不敏感的旁路/变异酶","甲氧苄啶（低亲和 DHFR）、磺胺类（低亲和二氢蝶酸合成酶）"]]}}]}]}</script>
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY_FLAGS = "pharmacology_review_flagged_v1";
+  const STORAGE_KEY_PREFS = "pharmacology_review_prefs_v1";
+
+  const DATA = JSON.parse(document.getElementById("study-data").textContent);
+  const SECTIONS = DATA.sections;
+  const CARDS = DATA.cards;
+
+  // Safe localStorage wrapper (works seamlessly under file:// and restricted modes)
+  function loadJSON(key, fallback) {
+    try {
+      const raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function saveJSON(key, val) {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(val));
+    } catch (_) {
+      // ignore storage quota / privacy mode errors
+    }
+  }
+
+  const savedPrefs = loadJSON(STORAGE_KEY_PREFS, {});
+  const state = {
+    activeTab: typeof savedPrefs.activeTab === "number" || savedPrefs.activeTab === "all" ? savedPrefs.activeTab : 1,
+    s1SubFilter: savedPrefs.s1SubFilter || "all", // all | term | essay
+    wrongOnly: false,
+    search: "",
+    theme: savedPrefs.theme === "dark" ? "dark" : "light",
+    flagged: new Set(Array.isArray(loadJSON(STORAGE_KEY_FLAGS, [])) ? loadJSON(STORAGE_KEY_FLAGS, []) : []),
+    expanded: new Set(), // Default ALL collapsed for closed-book self-testing!
+  };
+
+  // DOM refs
+  const tabsNav = document.getElementById("tabsNav");
+  const sectionBanner = document.getElementById("sectionBanner");
+  const cardsContainer = document.getElementById("cardsContainer");
+  const flaggedStat = document.getElementById("flaggedStat");
+  const expandAllBtn = document.getElementById("expandAllBtn");
+  const collapseAllBtn = document.getElementById("collapseAllBtn");
+  const wrongOnlyToggle = document.getElementById("wrongOnlyToggle");
+  const searchInput = document.getElementById("searchInput");
+  const searchClear = document.getElementById("searchClear");
+  const themeToggle = document.getElementById("themeToggle");
+  const backTopBtn = document.getElementById("backTopBtn");
+
+  function persistPrefs() {
+    saveJSON(STORAGE_KEY_PREFS, {
+      activeTab: state.activeTab,
+      s1SubFilter: state.s1SubFilter,
+      theme: state.theme,
+    });
+  }
+
+  function persistFlags() {
+    saveJSON(STORAGE_KEY_FLAGS, Array.from(state.flagged));
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    themeToggle.textContent = state.theme === "dark" ? "日间护眼" : "夜间护眼";
+  }
+
+  function escapeHTML(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function cardMatchesSearch(card, q) {
+    if (!q) return true;
+    const lower = q.toLowerCase();
+    if (card.prompt.toLowerCase().includes(lower)) return true;
+    if (card.promptZh.toLowerCase().includes(lower)) return true;
+    for (const blk of card.blocks) {
+      for (const it of blk.items) {
+        if (it.en.toLowerCase().includes(lower) || it.zh.toLowerCase().includes(lower)) return true;
+      }
+      if (blk.table) {
+        for (const row of blk.table.rows) {
+          for (const cell of row) {
+            if (cell.toLowerCase().includes(lower)) return true;
+          }
+        }
+      }
+    }
+    return false;
+  }
+
+  function getVisibleCards() {
+    const q = state.search.trim();
+    return CARDS.filter(function (card) {
+      if (state.activeTab !== "all" && card.section !== state.activeTab) return false;
+      if (state.activeTab === 1 && state.s1SubFilter !== "all" && card.kind !== state.s1SubFilter) return false;
+      if (state.wrongOnly && !state.flagged.has(card.id)) return false;
+      if (q && !cardMatchesSearch(card, q)) return false;
+      return true;
+    });
+  }
+
+  function renderHeaderStats() {
+    const totalFlagged = state.flagged.size;
+    flaggedStat.textContent = "未掌握/标红：" + totalFlagged + " / " + CARDS.length;
+    flaggedStat.classList.toggle("has-flagged", totalFlagged > 0);
+    wrongOnlyToggle.classList.toggle("active", state.wrongOnly);
+    wrongOnlyToggle.setAttribute("aria-checked", state.wrongOnly ? "true" : "false");
+  }
+
+  function renderTabs() {
+    const frag = document.createDocumentFragment();
+
+    SECTIONS.forEach(function (sec) {
+      const secCards = CARDS.filter(function (c) { return c.section === sec.id; });
+      const secFlagged = secCards.filter(function (c) { return state.flagged.has(c.id); }).length;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.role = "tab";
+      btn.className = "tab-btn" + (state.activeTab === sec.id ? " active" : "");
+      btn.setAttribute("aria-selected", state.activeTab === sec.id ? "true" : "false");
+      btn.dataset.tab = String(sec.id);
+
+      let html = "<span>" + sec.code + "</span><span class=\"tab-count\">" + secCards.length + "</span>";
+      if (secFlagged > 0) {
+        html += "<span class=\"tab-flag-dot\" title=\"本节已标红错题\">" + secFlagged + "</span>";
+      }
+      btn.innerHTML = html;
+      frag.appendChild(btn);
+    });
+
+    // All Sections Tab
+    const allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.role = "tab";
+    allBtn.className = "tab-btn" + (state.activeTab === "all" ? " active" : "");
+    allBtn.setAttribute("aria-selected", state.activeTab === "all" ? "true" : "false");
+    allBtn.dataset.tab = "all";
+    let allHtml = "<span>全部 S1–S6</span><span class=\"tab-count\">" + CARDS.length + "</span>";
+    if (state.flagged.size > 0) {
+      allHtml += "<span class=\"tab-flag-dot\" title=\"全书已标红错题\">" + state.flagged.size + "</span>";
+    }
+    allBtn.innerHTML = allHtml;
+    frag.appendChild(allBtn);
+
+    tabsNav.innerHTML = "";
+    tabsNav.appendChild(frag);
+  }
+
+  function renderSectionBanner(visibleCount) {
+    if (state.activeTab === "all") {
+      sectionBanner.innerHTML =
+        "<div>" +
+          "<h2>All Sections (Section 1 – Section 6) · 全书考点总览</h2>" +
+          "<p>当前显示 <strong>" + visibleCount + "</strong> 题 · 涵盖全部名词解释与简答论述大题</p>" +
+        "</div>";
+      return;
+    }
+
+    const sec = SECTIONS.find(function (s) { return s.id === state.activeTab; });
+    let rightHtml = "";
+    if (sec.id === 1) {
+      const termCount = CARDS.filter(function (c) { return c.section === 1 && c.kind === "term"; }).length;
+      const essayCount = CARDS.filter(function (c) { return c.section === 1 && c.kind === "essay"; }).length;
+      rightHtml =
+        "<div class=\"subfilter-group\">" +
+          "<button type=\"button\" class=\"subfilter-btn" + (state.s1SubFilter === "all" ? " active" : "") + "\" data-s1=\"all\">全部 (" + (termCount + essayCount) + ")</button>" +
+          "<button type=\"button\" class=\"subfilter-btn" + (state.s1SubFilter === "term" ? " active" : "") + "\" data-s1=\"term\">名词解释 (" + termCount + ")</button>" +
+          "<button type=\"button\" class=\"subfilter-btn" + (state.s1SubFilter === "essay" ? " active" : "") + "\" data-s1=\"essay\">简答论述 (" + essayCount + ")</button>" +
+        "</div>";
+    }
+
+    sectionBanner.innerHTML =
+      "<div>" +
+        "<h2>" + escapeHTML(sec.code + " · " + sec.en) + "</h2>" +
+        "<p>" + escapeHTML(sec.zh) + " · 当前显示 <strong>" + visibleCount + "</strong> 题</p>" +
+      "</div>" +
+      rightHtml;
+  }
+
+  function buildBlockHTML(blk) {
+    const toneClass = "tone-" + (blk.tone || "note");
+    let itemsHtml = "<ul class=\"bilingual-list\">";
+    for (const it of blk.items) {
+      itemsHtml +=
+        "<li class=\"bilingual-item\">" +
+          "<div class=\"line-en\">" + it.en + "</div>" +
+          "<div class=\"line-zh\">" + it.zh + "</div>" +
+        "</li>";
+    }
+    itemsHtml += "</ul>";
+
+    let tableHtml = "";
+    if (blk.table) {
+      tableHtml += "<div class=\"table-wrap\"><table class=\"cmp-table\"><thead><tr>";
+      for (const h of blk.table.headers) {
+        tableHtml += "<th>" + h + "</th>";
+      }
+      tableHtml += "</tr></thead><tbody>";
+      for (const row of blk.table.rows) {
+        tableHtml += "<tr>";
+        for (const cell of row) {
+          tableHtml += "<td>" + cell + "</td>";
+        }
+        tableHtml += "</tr>";
+      }
+      tableHtml += "</tbody></table></div>";
+    }
+
+    return (
+      "<div class=\"answer-block\">" +
+        "<div class=\"block-header " + toneClass + "\">" +
+          "<span>" + escapeHTML(blk.label) + "</span>" +
+          "<span>·</span>" +
+          "<span>" + escapeHTML(blk.labelZh) + "</span>" +
+        "</div>" +
+        itemsHtml +
+        tableHtml +
+      "</div>"
+    );
+  }
+
+  function renderCards() {
+    const visible = getVisibleCards();
+    renderSectionBanner(visible.length);
+
+    if (visible.length === 0) {
+      let emptyTitle = "当前筛选下暂无题目";
+      let emptyDesc = "尝试清空搜索关键词，或切换其他 Section 查看。";
+      let extraBtn = "";
+
+      if (state.wrongOnly && state.flagged.size === 0) {
+        emptyTitle = "还没有标红的错题";
+        emptyDesc = "复习时点击任意题目右上角的“标红/未掌握”，即可在此集中刷错题。";
+        extraBtn = "<button type=\"button\" class=\"ctrl-btn\" id=\"exitWrongBtn\">返回查看全部题目</button>";
+      } else if (state.wrongOnly && state.flagged.size > 0 && state.activeTab !== "all") {
+        emptyTitle = "本节暂无未掌握的标红错题";
+        emptyDesc = "其他章节共有 " + state.flagged.size + " 道标红错题。";
+        extraBtn = "<button type=\"button\" class=\"ctrl-btn\" id=\"jumpAllWrongBtn\">查看全书全部错题 (" + state.flagged.size + ")</button>";
+      }
+
+      cardsContainer.innerHTML =
+        "<div class=\"empty-state\">" +
+          "<h3>" + emptyTitle + "</h3>" +
+          "<p>" + emptyDesc + "</p>" +
+          extraBtn +
+        "</div>";
+      return;
+    }
+
+    const parts = [];
+    for (const card of visible) {
+      const isOpen = state.expanded.has(card.id);
+      const isFlagged = state.flagged.has(card.id);
+      const kindLabel = card.kind === "term" ? "名词解释" : "简答 / 论述";
+
+      let blocksHtml = "";
+      if (isOpen) {
+        for (const blk of card.blocks) {
+          blocksHtml += buildBlockHTML(blk);
+        }
+      }
+
+      parts.push(
+        "<article class=\"card" + (isOpen ? " is-open" : "") + (isFlagged ? " is-flagged" : "") + "\" data-id=\"" + card.id + "\">" +
+          "<div class=\"card-header\" role=\"button\" tabindex=\"0\" aria-expanded=\"" + (isOpen ? "true" : "false") + "\">" +
+            "<div class=\"card-head-left\">" +
+              "<div class=\"card-tags\">" +
+                "<span class=\"badge\">S" + card.section + " · " + escapeHTML(card.badge) + "</span>" +
+                "<span class=\"badge badge-kind\">" + kindLabel + "</span>" +
+                "<span class=\"badge badge-flagged\">未掌握</span>" +
+              "</div>" +
+              "<h3 class=\"card-prompt\">" + escapeHTML(card.prompt) + "</h3>" +
+            "</div>" +
+            "<div class=\"card-head-right\">" +
+              "<button type=\"button\" class=\"flag-btn\" data-action=\"flag\" aria-pressed=\"" + (isFlagged ? "true" : "false") + "\">" +
+                (isFlagged ? "✓ 已标红" : "标红 / 未掌握") +
+              "</button>" +
+              "<span class=\"chevron\" aria-hidden=\"true\">" +
+                "<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"6 9 12 15 18 9\"></polyline></svg>" +
+              "</span>" +
+            "</div>" +
+          "</div>" +
+          "<div class=\"card-body\">" +
+            (isOpen
+              ? "<div class=\"prompt-zh-bar\">中文考点：" + escapeHTML(card.promptZh) + "</div>" + blocksHtml
+              : "") +
+          "</div>" +
+        "</article>"
+      );
+    }
+
+    cardsContainer.innerHTML = parts.join("");
+  }
+
+  function renderAll() {
+    renderHeaderStats();
+    renderTabs();
+    renderCards();
+  }
+
+  function toggleCardExpand(cardId) {
+    if (state.expanded.has(cardId)) {
+      state.expanded.delete(cardId);
+    } else {
+      state.expanded.add(cardId);
+    }
+    // Re-render only this card smoothly to avoid scroll jumps
+    const cardObj = CARDS.find(function (c) { return c.id === cardId; });
+    const article = cardsContainer.querySelector('article[data-id="' + cardId + '"]');
+    if (!cardObj || !article) {
+      renderCards();
+      return;
+    }
+    const isOpen = state.expanded.has(cardId);
+    article.classList.toggle("is-open", isOpen);
+    const header = article.querySelector(".card-header");
+    if (header) header.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    const body = article.querySelector(".card-body");
+    if (body) {
+      if (isOpen && !body.innerHTML) {
+        let blocksHtml = "";
+        for (const blk of cardObj.blocks) {
+          blocksHtml += buildBlockHTML(blk);
+        }
+        body.innerHTML = "<div class=\"prompt-zh-bar\">中文考点：" + escapeHTML(cardObj.promptZh) + "</div>" + blocksHtml;
+      }
+    }
+  }
+
+  function toggleCardFlag(cardId) {
+    if (state.flagged.has(cardId)) {
+      state.flagged.delete(cardId);
+    } else {
+      state.flagged.add(cardId);
+    }
+    persistFlags();
+    renderHeaderStats();
+    renderTabs();
+
+    if (state.wrongOnly) {
+      renderCards();
+      return;
+    }
+
+    const article = cardsContainer.querySelector('article[data-id="' + cardId + '"]');
+    if (article) {
+      const isFlagged = state.flagged.has(cardId);
+      article.classList.toggle("is-flagged", isFlagged);
+      const btn = article.querySelector('[data-action="flag"]');
+      if (btn) {
+        btn.setAttribute("aria-pressed", isFlagged ? "true" : "false");
+        btn.textContent = isFlagged ? "✓ 已标红" : "标红 / 未掌握";
+      }
+    }
+  }
+
+  // Event Listeners
+  tabsNav.addEventListener("click", function (e) {
+    const btn = e.target.closest(".tab-btn");
+    if (!btn) return;
+    const raw = btn.dataset.tab;
+    state.activeTab = raw === "all" ? "all" : Number(raw);
+    persistPrefs();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  sectionBanner.addEventListener("click", function (e) {
+    const btn = e.target.closest(".subfilter-btn");
+    if (!btn) return;
+    state.s1SubFilter = btn.dataset.s1;
+    persistPrefs();
+    renderCards();
+  });
+
+  cardsContainer.addEventListener("click", function (e) {
+    if (e.target.id === "exitWrongBtn") {
+      state.wrongOnly = false;
+      renderAll();
+      return;
+    }
+    if (e.target.id === "jumpAllWrongBtn") {
+      state.activeTab = "all";
+      persistPrefs();
+      renderAll();
+      return;
+    }
+
+    const flagBtn = e.target.closest('[data-action="flag"]');
+    if (flagBtn) {
+      e.stopPropagation();
+      const article = flagBtn.closest(".card");
+      if (article) toggleCardFlag(article.dataset.id);
+      return;
+    }
+
+    const header = e.target.closest(".card-header");
+    if (header) {
+      const article = header.closest(".card");
+      if (article) toggleCardExpand(article.dataset.id);
+    }
+  });
+
+  cardsContainer.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const header = e.target.closest(".card-header");
+    if (!header || e.target.closest('[data-action="flag"]')) return;
+    e.preventDefault();
+    const article = header.closest(".card");
+    if (article) toggleCardExpand(article.dataset.id);
+  });
+
+  expandAllBtn.addEventListener("click", function () {
+    for (const card of getVisibleCards()) {
+      state.expanded.add(card.id);
+    }
+    renderCards();
+  });
+
+  collapseAllBtn.addEventListener("click", function () {
+    for (const card of getVisibleCards()) {
+      state.expanded.delete(card.id);
+    }
+    renderCards();
+  });
+
+  function toggleWrongOnly() {
+    state.wrongOnly = !state.wrongOnly;
+    renderAll();
+  }
+
+  wrongOnlyToggle.addEventListener("click", toggleWrongOnly);
+  wrongOnlyToggle.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggleWrongOnly();
+    }
+  });
+
+  searchInput.addEventListener("input", function () {
+    state.search = searchInput.value;
+    searchClear.classList.toggle("visible", state.search.length > 0);
+    renderCards();
+  });
+
+  searchClear.addEventListener("click", function () {
+    state.search = "";
+    searchInput.value = "";
+    searchClear.classList.remove("visible");
+    renderCards();
+    searchInput.focus();
+  });
+
+  themeToggle.addEventListener("click", function () {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    applyTheme();
+    persistPrefs();
+  });
+
+  window.addEventListener("scroll", function () {
+    backTopBtn.classList.toggle("visible", window.scrollY > 360);
+  }, { passive: true });
+
+  backTopBtn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // Init
+  applyTheme();
+  renderAll();
+})();
+
+/* HUB_RELAY_V1 */
+(function(){
+  if(window.parent && window.parent !== window){
+    window.addEventListener('keydown', function(e){
+      var idx = -1;
+      if(e.altKey && !e.ctrlKey && !e.metaKey){
+        if(e.key === '1' || e.code === 'Digit1') idx = 1;
+        else if(e.key === '2' || e.code === 'Digit2') idx = 2;
+        else if(e.key === '3' || e.code === 'Digit3') idx = 3;
+        else if(e.key === '4' || e.code === 'Digit4') idx = 4;
+      }
+      if(idx > 0){
+        e.preventDefault();
+        window.parent.postMessage({ type: 'hub-key', altKey: true, key: String(idx) }, '*');
+      } else if(e.key === 'Escape'){
+        var tag = (document.activeElement && document.activeElement.tagName) || '';
+        if(tag !== 'INPUT' && tag !== 'TEXTAREA'){
+          window.parent.postMessage({ type: 'hub-key', altKey: false, key: 'Escape' }, '*');
+        }
+      }
+    });
+    document.addEventListener('click', function(){
+      setTimeout(function(){ window.parent.postMessage({ type: 'hub-sync' }, '*'); }, 60);
+    }, true);
+  }
+})();
+</script>
+</body>
+</html>
