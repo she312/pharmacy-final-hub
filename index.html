@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>期末复习总控台｜药分 · 药理 · 药剂 · 药化 四科冲刺中心</title>
+<style>
+:root{
+  --bar-h:50px;
+  --bar-bg:#0f172a;
+  --bar-bg2:#1e293b;
+  --bar-line:#334155;
+  --bar-ink:#e2e8f0;
+  --bar-muted:#94a3b8;
+  --brand:#3b82f6;
+  --brand-hi:#2563eb;
+  --ok:#22c55e;
+  --warn:#f59e0b;
+  --danger:#ef4444;
+  --surface:#ffffff;
+  --bg:#f1f5f9;
+  --ink:#0f172a;
+  --muted:#475569;
+  --line:#e2e8f0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.5 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+
+/* Top Fixed Command Bar (strictly 50px tall) */
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:var(--bar-h);z-index:100;
+  background:linear-gradient(90deg,#0f172a 0%,#162038 100%);
+  border-bottom:1px solid var(--bar-line);
+  color:var(--bar-ink);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:0 12px;
+  box-shadow:0 2px 12px rgba(15,23,42,.22);
+  transition:transform .22s ease;
+}
+.brand{
+  display:flex;align-items:center;gap:7px;flex-shrink:0;
+  font-weight:700;font-size:13.5px;letter-spacing:.3px;color:#f8fafc;
+  padding-right:8px;border-right:1px solid var(--bar-line);
+}
+.brand-dot{
+  width:9px;height:9px;border-radius:50%;
+  background:linear-gradient(135deg,#38bdf8,#3b82f6);
+  box-shadow:0 0 8px rgba(56,189,248,.7);
+}
+
+/* Subject Tabs */
+.tabs{
+  display:flex;align-items:center;gap:5px;flex:1;min-width:0;
+  overflow-x:auto;scrollbar-width:none;padding:2px 0;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{
+  display:inline-flex;align-items:center;gap:6px;flex-shrink:0;
+  height:34px;padding:0 11px;border-radius:8px;
+  border:1px solid transparent;background:rgba(255,255,255,.05);
+  color:#cbd5e1;font:600 12.8px/1 "Microsoft YaHei",system-ui,sans-serif;
+  cursor:pointer;transition:all .15s;white-space:nowrap;
+}
+.tab-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+.tab-btn.active{
+  background:var(--brand-hi);border-color:#60a5fa;color:#fff;
+  box-shadow:0 2px 10px rgba(37,99,235,.4);
+}
+.tab-day{
+  font-size:10.5px;font-weight:700;padding:2px 5px;border-radius:4px;
+  background:rgba(15,23,42,.45);color:#93c5fd;letter-spacing:.2px;
+}
+.tab-btn.active .tab-day{background:rgba(255,255,255,.22);color:#fff}
+.tab-badge{
+  font-size:10.8px;font-weight:700;padding:2px 6px;border-radius:999px;
+  background:rgba(34,197,94,.2);color:#86efac;border:1px solid rgba(34,197,94,.35);
+}
+.tab-badge.is-flag{
+  background:rgba(245,158,11,.22);color:#fde68a;border-color:rgba(245,158,11,.4);
+}
+.tab-badge.is-zero{
+  background:rgba(148,163,184,.18);color:#cbd5e1;border-color:rgba(148,163,184,.3);
+}
+.tab-btn.active .tab-badge{
+  background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.35);
+}
+
+/* Right Utilities */
+.tools{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.tool-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  height:32px;padding:0 10px;border-radius:8px;
+  border:1px solid var(--bar-line);background:var(--bar-bg2);
+  color:var(--bar-ink);font:600 12.2px/1 "Microsoft YaHei",system-ui,sans-serif;
+  cursor:pointer;transition:all .15s;white-space:nowrap;
+}
+.tool-btn:hover{border-color:#60a5fa;background:#26354f;color:#fff}
+.tool-btn.on{background:#0ea5e9;border-color:#38bdf8;color:#fff}
+
+/* Pomodoro Inline Pill */
+.pomo-pill{
+  display:inline-flex;align-items:center;height:32px;border-radius:8px;
+  border:1px solid var(--bar-line);background:var(--bar-bg2);overflow:hidden;
+}
+.pomo-pill.running{border-color:#38bdf8;box-shadow:0 0 0 1px rgba(56,189,248,.3)}
+.pomo-pill.is-break{border-color:#22c55e}
+.pomo-main{
+  display:inline-flex;align-items:center;gap:5px;height:100%;padding:0 9px;
+  border:none;background:transparent;color:#f8fafc;cursor:pointer;
+  font:700 12.5px/1 Consolas,"Microsoft YaHei",monospace;
+}
+.pomo-main:hover{background:rgba(255,255,255,.08)}
+.pomo-play{
+  height:100%;padding:0 8px;border:none;border-left:1px solid var(--bar-line);
+  background:rgba(59,130,246,.22);color:#93c5fd;cursor:pointer;font-size:11.5px;font-weight:700;
+}
+.pomo-play:hover{background:var(--brand-hi);color:#fff}
+.plan-pill-cnt{
+  font-size:10.5px;background:rgba(59,130,246,.25);color:#93c5fd;
+  padding:1px 5px;border-radius:999px;font-family:Consolas,monospace;
+}
+
+/* Stage & Keep-Alive Iframes */
+.stage{
+  position:fixed;top:var(--bar-h);left:0;right:0;bottom:0;
+  background:var(--bg);transition:top .22s ease;
+}
+.pane{display:none;width:100%;height:100%;position:relative}
+.pane.active{display:block}
+.pane iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.pane.is-missing iframe{display:none}
+.fallback{
+  display:none;width:100%;height:100%;
+  align-items:center;justify-content:center;padding:24px;background:#f8fafc;
+}
+.pane.is-missing .fallback{display:flex}
+.fb-card{
+  max-width:480px;width:100%;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:28px 24px;text-align:center;
+  box-shadow:0 8px 28px rgba(15,23,42,.07);
+}
+.fb-icon{font-size:38px;margin-bottom:8px}
+.fb-card h3{margin:0 0 8px;font-size:17px;color:var(--ink)}
+.fb-desc{margin:6px 0;font-size:13.5px;color:var(--muted)}
+.fb-desc code,.fb-tip code{background:#eff6ff;color:#1e40af;padding:2px 6px;border-radius:5px;font-family:Consolas,monospace;font-size:12.5px}
+.fb-tip{font-size:12.8px;color:#64748b;line-height:1.6;margin:10px 0 16px}
+.fb-retry{
+  border:1px solid #2563eb;background:#2563eb;color:#fff;
+  border-radius:999px;padding:7px 18px;font-size:13px;font-weight:600;cursor:pointer;
+}
+.fb-retry:hover{background:#1d4ed8}
+
+/* Focus Fullscreen Mode */
+.focus-sensor{
+  position:fixed;top:0;left:0;right:0;height:10px;z-index:110;display:none;
+}
+body.focus-mode .topbar{transform:translateY(-100%)}
+body.focus-mode .stage{top:0}
+body.focus-mode .focus-sensor{display:block}
+body.focus-mode.focus-peek .topbar{transform:translateY(0)}
+.focus-exit-fab{
+  position:fixed;top:8px;right:12px;z-index:115;display:none;
+  border:1px solid rgba(148,163,184,.5);background:rgba(15,23,42,.72);color:#f8fafc;
+  border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:600;
+  cursor:pointer;opacity:.38;transition:opacity .15s,background .15s;
+  backdrop-filter:blur(6px);
+}
+.focus-exit-fab:hover,.focus-exit-fab:focus{opacity:1;background:#0f172a}
+body.focus-mode .focus-exit-fab{display:inline-flex;align-items:center;gap:4px}
+body.focus-mode.focus-peek .focus-exit-fab{display:none}
+
+/* Pomodoro Popover */
+.popover{
+  position:fixed;top:calc(var(--bar-h) + 6px);right:14px;z-index:130;
+  width:296px;background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:14px;box-shadow:0 12px 32px rgba(15,23,42,.18);
+}
+.pop-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pop-title{font-weight:700;font-size:14px;color:var(--ink)}
+.pop-close{border:none;background:transparent;color:#64748b;font-size:18px;cursor:pointer;line-height:1;padding:2px 5px}
+.pop-close:hover{color:var(--ink)}
+.pomo-display{
+  text-align:center;font:700 34px/1.15 Consolas,monospace;color:#0f172a;
+  background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 8px;margin-bottom:10px;
+}
+.pomo-sub{font-size:11.5px;font-weight:600;color:var(--muted);font-family:"Microsoft YaHei",sans-serif;margin-top:3px}
+.pomo-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.pomo-presets button{
+  border:1px solid var(--line);background:#fff;color:#334155;border-radius:8px;
+  padding:6px 4px;font-size:11.8px;font-weight:600;cursor:pointer;transition:all .15s;
+}
+.pomo-presets button:hover{border-color:#93c5fd;color:#1d4ed8}
+.pomo-presets button.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.pomo-ctrls{display:flex;gap:7px;margin-bottom:10px}
+.pomo-ctrls button{
+  flex:1;border:1px solid var(--line);background:#f8fafc;color:var(--ink);
+  border-radius:8px;padding:7px 8px;font-size:12.5px;font-weight:700;cursor:pointer;
+}
+.pomo-ctrls button.primary{background:#2563eb;border-color:#2563eb;color:#fff}
+.pomo-ctrls button.primary:hover{background:#1d4ed8}
+.pomo-ctrls button:hover{border-color:#94a3b8}
+.pomo-audio{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding-top:8px;border-top:1px dashed var(--line);font-size:12.2px;color:var(--muted);
+}
+.pomo-audio label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.pomo-test-btn{
+  border:1px solid var(--line);background:#fff;color:#334155;border-radius:6px;
+  padding:2px 8px;font-size:11.5px;cursor:pointer;
+}
+.pomo-test-btn:hover{border-color:#93c5fd;color:#1d4ed8}
+
+/* Schedule Side Drawer */
+.drawer-mask{
+  position:fixed;inset:0;z-index:140;background:rgba(15,23,42,.42);
+  backdrop-filter:blur(2px);
+}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:145;
+  width:min(460px,95vw);background:#fff;
+  box-shadow:-8px 0 32px rgba(15,23,42,.2);
+  display:flex;flex-direction:column;
+}
+.drawer-head{
+  padding:14px 16px;border-bottom:1px solid var(--line);background:#f8fafc;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+}
+.drawer-head h2{margin:0;font-size:16px;color:var(--ink)}
+.drawer-sub{margin:3px 0 0;font-size:12px;color:var(--muted)}
+.drawer-prog{
+  padding:10px 16px;border-bottom:1px solid var(--line);background:#fff;
+  display:flex;align-items:center;gap:10px;font-size:12.2px;color:var(--muted);
+}
+.d-track{flex:1;height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.d-fill{height:100%;background:linear-gradient(90deg,#2563eb,#22c55e);width:0%;transition:width .2s}
+.d-reset{border:none;background:transparent;color:#94a3b8;font-size:11.8px;text-decoration:underline;cursor:pointer}
+.d-reset:hover{color:var(--danger)}
+.drawer-body{flex:1;overflow:auto;padding:12px 16px 24px}
+.plan-day{
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#fff;
+}
+.plan-day-head{display:flex;align-items:center;gap:8px}
+.plan-dtag{
+  font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;
+  background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;flex-shrink:0;
+}
+.plan-dtitle{font-weight:700;font-size:13.2px;color:#0f172a}
+.plan-dfocus{font-size:11.8px;color:#64748b;margin:3px 0 7px}
+.plan-list{display:flex;flex-direction:column;gap:6px}
+.plan-item{
+  display:flex;align-items:flex-start;gap:7px;font-size:12.5px;line-height:1.5;
+  color:#1e293b;padding:5px 7px;border-radius:7px;background:#f8fafc;cursor:pointer;
+}
+.plan-item:hover{background:#eff6ff}
+.plan-item input{margin-top:3px;flex-shrink:0;accent-color:#2563eb;cursor:pointer}
+.plan-item.done .plan-text{text-decoration:line-through;color:#94a3b8}
+.plan-text{flex:1;min-width:0}
+.plan-jump{
+  flex-shrink:0;border:none;border-radius:6px;padding:2px 6px;font-size:10.8px;font-weight:700;
+  cursor:pointer;white-space:nowrap;
+}
+.subj-yaofen{background:#dbeafe;color:#1d4ed8}
+.subj-yaoli{background:#ccfbf1;color:#0f766e}
+.subj-yaoji{background:#ede9fe;color:#6d28d9}
+.subj-yaohua{background:#fef3c7;color:#b45309}
+
+/* Toast Notification */
+.toast{
+  position:fixed;bottom:18px;right:18px;z-index:160;
+  background:#0f172a;color:#f8fafc;border:1px solid #334155;
+  border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;
+  box-shadow:0 8px 24px rgba(15,23,42,.28);max-width:340px;
+}
+.hidden{display:none!important}
+
+@media(max-width:1080px){
+  .brand-txt{display:none}
+  .brand{padding-right:4px;border-right:none}
+  .tab-btn{padding:0 8px;font-size:12px}
+  .tool-btn .btn-lbl{display:none}
+}
+@media(max-width:680px){
+  .topbar{padding:0 6px;gap:5px}
+  .brand{display:none}
+  .tab-day{display:none}
+  .tab-badge{display:none!important}
+  .tab-btn{padding:0 8px;height:32px;font-size:12px}
+  .pomo-main{padding:0 6px;font-size:11.8px}
+  .pomo-play{padding:0 6px}
+  .tool-btn{padding:0 7px;height:30px}
+}
+</style>
+</head>
+<body>
+
+<div class="focus-sensor" id="focusSensor" title="移入呼出顶部导航栏"></div>
+<button type="button" class="focus-exit-fab" id="focusExitFab" title="退出全屏专注模式 (Esc)">⤢ 退出专注</button>
+
+<header class="topbar" id="topbar">
+  <div class="brand" title="期末四科复习总控台 · Alt+1~4 快捷切科 · Esc 退出专注">
+    <span class="brand-dot"></span>
+    <span class="brand-txt">期末复习总控台</span>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="四科复习切换">
+    <button type="button" class="tab-btn" data-tab="yaofen" data-idx="1" role="tab" aria-selected="false" title="快捷键 Alt+1｜./pa.html">  <span class="tab-day">Day 1</span>  <span class="tab-name">药物分析</span>  <span class="tab-badge hidden" id="badge-yaofen"></span></button><button type="button" class="tab-btn" data-tab="yaoli" data-idx="2" role="tab" aria-selected="false" title="快捷键 Alt+2｜./pharmacology.html">  <span class="tab-day">Day 2</span>  <span class="tab-name">药理学</span>  <span class="tab-badge hidden" id="badge-yaoli"></span></button><button type="button" class="tab-btn" data-tab="yaoji" data-idx="3" role="tab" aria-selected="false" title="快捷键 Alt+3｜./pharmaceutics.html">  <span class="tab-day">Day 2</span>  <span class="tab-name">药剂学</span>  <span class="tab-badge hidden" id="badge-yaoji"></span></button><button type="button" class="tab-btn" data-tab="yaohua" data-idx="4" role="tab" aria-selected="false" title="快捷键 Alt+4｜./medchem.html">  <span class="tab-day">Day 3</span>  <span class="tab-name">药物化学</span>  <span class="tab-badge hidden" id="badge-yaohua"></span></button>
+  </nav>
+
+  <div class="tools">
+    <div class="pomo-pill" id="pomoPill">
+      <button type="button" class="pomo-main" id="pomoOpenBtn" title="打开番茄钟计时器（45/25/5 分钟）">🍅 <span id="pomoMini">25:00</span></button>
+      <button type="button" class="pomo-play" id="pomoQuickPlay" title="开始/暂停倒计时">▶</button>
+    </div>
+    <button type="button" class="tool-btn" id="planBtn" title="打开 10 天四科冲刺排班打卡清单">📅 <span class="btn-lbl">今日计划</span> <span class="plan-pill-cnt" id="planMiniCnt">0/0</span></button>
+    <button type="button" class="tool-btn" id="focusBtn" title="隐藏顶部栏进入全屏专注阅读（移至顶部或按 Esc 恢复）">⛶ <span class="btn-lbl">全屏专注</span></button>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <div class="pane" id="pane-yaofen" data-tab="yaofen" data-src="./pa.html" role="tabpanel">  <iframe id="frame-yaofen" title="Day 1 · 药物分析" src="./pa.html" loading="eager"></iframe>  <div class="fallback" id="fb-yaofen">    <div class="fb-card">      <div class="fb-icon">📄</div>      <h3>Day 1 · 药物分析 页面暂未就绪或路径不可达</h3>      <p class="fb-desc">预期文件路径：<code>./pa.html</code></p>      <p class="fb-tip">请确认该 HTML 文件与 <code>期末复习总控台.html</code> 位于同一目录结构下，文件名完全一致，然后点击下方重试。其他学科标签页可继续正常复习，不受影响。</p>      <div class="fb-actions">        <button type="button" class="fb-retry" data-retry="yaofen">↻ 重新加载该科目</button>      </div>    </div>  </div></div><div class="pane" id="pane-yaoli" data-tab="yaoli" data-src="./pharmacology.html" role="tabpanel">  <iframe id="frame-yaoli" title="Day 2 · 药理学" src="./pharmacology.html" loading="eager"></iframe>  <div class="fallback" id="fb-yaoli">    <div class="fb-card">      <div class="fb-icon">📄</div>      <h3>Day 2 · 药理学 页面暂未就绪或路径不可达</h3>      <p class="fb-desc">预期文件路径：<code>./pharmacology.html</code></p>      <p class="fb-tip">请确认该 HTML 文件与 <code>期末复习总控台.html</code> 位于同一目录结构下，文件名完全一致，然后点击下方重试。其他学科标签页可继续正常复习，不受影响。</p>      <div class="fb-actions">        <button type="button" class="fb-retry" data-retry="yaoli">↻ 重新加载该科目</button>      </div>    </div>  </div></div><div class="pane" id="pane-yaoji" data-tab="yaoji" data-src="./pharmaceutics.html" role="tabpanel">  <iframe id="frame-yaoji" title="Day 2 · 药剂学" src="./pharmaceutics.html" loading="eager"></iframe>  <div class="fallback" id="fb-yaoji">    <div class="fb-card">      <div class="fb-icon">📄</div>      <h3>Day 2 · 药剂学 页面暂未就绪或路径不可达</h3>      <p class="fb-desc">预期文件路径：<code>./pharmaceutics.html</code></p>      <p class="fb-tip">请确认该 HTML 文件与 <code>期末复习总控台.html</code> 位于同一目录结构下，文件名完全一致，然后点击下方重试。其他学科标签页可继续正常复习，不受影响。</p>      <div class="fb-actions">        <button type="button" class="fb-retry" data-retry="yaoji">↻ 重新加载该科目</button>      </div>    </div>  </div></div><div class="pane" id="pane-yaohua" data-tab="yaohua" data-src="./medchem.html" role="tabpanel">  <iframe id="frame-yaohua" title="Day 3 · 药物化学" src="./medchem.html" loading="eager"></iframe>  <div class="fallback" id="fb-yaohua">    <div class="fb-card">      <div class="fb-icon">📄</div>      <h3>Day 3 · 药物化学 页面暂未就绪或路径不可达</h3>      <p class="fb-desc">预期文件路径：<code>./medchem.html</code></p>      <p class="fb-tip">请确认该 HTML 文件与 <code>期末复习总控台.html</code> 位于同一目录结构下，文件名完全一致，然后点击下方重试。其他学科标签页可继续正常复习，不受影响。</p>      <div class="fb-actions">        <button type="button" class="fb-retry" data-retry="yaohua">↻ 重新加载该科目</button>      </div>    </div>  </div></div>
+</main>
+
+<!-- Pomodoro Popover -->
+<div class="popover hidden" id="pomoPop" role="dialog" aria-label="番茄钟计时器">
+  <div class="pop-head">
+    <span class="pop-title">🍅 番茄钟计时器</span>
+    <button type="button" class="pop-close" id="pomoCloseBtn" aria-label="关闭">×</button>
+  </div>
+  <div class="pomo-display">
+    <div id="pomoBig">25:00</div>
+    <div class="pomo-sub" id="pomoModeLabel">25分钟背诵 · 待开始</div>
+  </div>
+  <div class="pomo-presets" id="pomoPresets">
+    <button type="button" data-min="45" data-label="45分钟攻坚">45分钟攻坚</button>
+    <button type="button" data-min="25" data-label="25分钟背诵" class="on">25分钟背诵</button>
+    <button type="button" data-min="5" data-label="5分钟休息">5分钟休息</button>
+  </div>
+  <div class="pomo-ctrls">
+    <button type="button" class="primary" id="pomoStartBtn">▶ 开始</button>
+    <button type="button" id="pomoResetBtn">↻ 重置</button>
+  </div>
+  <div class="pomo-audio">
+    <label><input type="checkbox" id="pomoSoundChk" checked> 结束时温和提示音</label>
+    <button type="button" class="pomo-test-btn" id="pomoTestSound">试听</button>
+  </div>
+</div>
+
+<!-- 10-Day Sprint Schedule Drawer -->
+<div class="drawer-mask hidden" id="drawerMask"></div>
+<aside class="drawer hidden" id="planDrawer" role="dialog" aria-label="10天四科冲刺排班清单">
+  <div class="drawer-head">
+    <div>
+      <h2>📅 10 天四科期末冲刺排班表</h2>
+      <p class="drawer-sub">按考试倒排：Day 1 药分 → Day 2 药理+药剂 → Day 3 药化（勾选自动保存）</p>
+    </div>
+    <button type="button" class="pop-close" id="drawerCloseBtn" aria-label="关闭">×</button>
+  </div>
+  <div class="drawer-prog">
+    <span id="planProgText">已完成 0 / 0 项 (0%)</span>
+    <div class="d-track"><div class="d-fill" id="planProgBar"></div></div>
+    <button type="button" class="d-reset" id="planResetBtn">重置清单</button>
+  </div>
+  <div class="drawer-body">
+    <div class="plan-day">  <div class="plan-day-head">    <span class="plan-dtag">D-10</span>    <div class="plan-dtitle">第 1 天 · 药剂筑基 + 药分总论启动</div>  </div>  <div class="plan-dfocus">优先铺开 Day 1 药分总论 & Day 2 最大块药剂学</div>  <div class="plan-list"><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d10_1">  <span class="plan-text">药分 Ch1–4：药典体例、杂质限量公式、一般杂质横比表（Cl⁻/SO₄²⁻/Fe³⁺/重金属/砷盐）</span>  <button type="button" class="plan-jump subj-yaofen" data-jump="yaofen" title="切换到该科目">Day 1·药分 ↗</button></label><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d10_2">  <span class="plan-text">药剂 Ch01–04：剂型分类、氢键/物化作用、溶解溶出 NNW 方程与多晶型风险</span>  <button type="button" class="plan-jump subj-yaoji" data-jump="yaoji" title="切换到该科目">Day 2·药剂 ↗</button></label><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d10_3">  <span class="plan-text">药剂 Ch05–06：表面活性剂 HLB 计算（加和/反算）与微粒分散 Stokes/DLVO</span>  <button type="button" class="plan-jump subj-yaoji" data-jump="yaoji" title="切换到该科目">Day 2·药剂 ↗</button></label></div></div><div class="plan-day">  <div class="plan-day-head">    <span class="plan-dtag">D-9</span>    <div class="plan-dtitle">第 2 天 · 药剂核心剂型 + 药分仪器计算</div>  </div>  <div class="plan-dfocus">攻克液体/注射剂高频计算 & 药分光谱/色谱定量</div>  <div class="plan-list"><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d9_1">  <span class="plan-text">药分 Ch5–8：UV 百分吸收系数法、HPLC/GC 色谱系统适用性 SST 与外标/内标计算</span>  <button type="button" class="plan-jump subj-yaofen" data-jump="yaofen" title="切换到该科目">Day 1·药分 ↗</button></label><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d9_2">  <span class="plan-text">药剂 Ch08–09：HH 方程/BCS 判定、Poiseuille 过滤与湿热灭菌 F₀ 值计算</span>  <button type="button" class="plan-jump subj-yaoji" data-jump="yaoji" title="切换到该科目">Day 2·药剂 ↗</button></label><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d9_3">  <span class="plan-text">药剂 Ch10–11：混悬/乳剂质量问题、注射剂热原/冻干与冰点降低/等渗当量计算</span>  <button type="button" class="plan-jump subj-yaoji" data-jump="yaoji" title="切换到该科目">Day 2·药剂 ↗</button></label></div></div><div class="plan-day">  <div class="plan-day-head">    <span class="plan-dtag">D-8</span>    <div class="plan-dtitle">第 3 天 · 药剂粉体新剂型 + 药理抗菌药攻坚</div>  </div>  <div class="plan-dfocus">拿下药剂后半程 & 药理最重 Section 1</div>  <div class="plan-list"><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d8_1">  <span class="plan-text">药剂 Ch12–13 & Ch16：粉体空隙率/Carr/CRH、固体单元操作、气雾剂蒸气压与栓剂置换价</span>  <button type="button" class="plan-jump subj-yaoji" data-jump="yaoji" title="切换到该科目">Day 2·药剂 ↗</button></label><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d8_2">  <span class="plan-text">药剂 Ch17–18：缓控释机制/Peppas 指数、微球脂质体包封率与靶向评价 re/te/Ce</span>  <button type="button" class="plan-jump subj-yaoji" data-jump="yaoji" title="切换到该科目">Day 2·药剂 ↗</button></label><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d8_3">  <span class="plan-text">药理 Section 1（42 卡）：全套抗菌/抗感染药英文题干闭卷首刷，标红卡壳点</span>  <button type="button" class="plan-jump subj-yaoli" data-jump="yaoli" title="切换到该科目">Day 2·药理 ↗</button></label></div></div><div class="plan-day">  <div class="plan-day-head">    <span class="plan-dtag">D-7</span>    <div class="plan-dtitle">第 4 天 · 药剂稳定性收尾 + 药理主干突破</div>  </div>  <div class="plan-dfocus">完成药剂一轮闭环 + 药理心血管与中枢</div>  <div class="plan-list"><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d7_1">  <span class="plan-text">药剂 Ch21：化学降解动力学/Arrhenius 方程 + 辅料作用速查表（模块 A）通览</span>  <button type="button" class="plan-jump subj-yaoji" data-jump="yaoji" title="切换到该科目">Day 2·药剂 ↗</button></label><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d7_2">  <span class="plan-text">药理 Section 2–4（21 卡）：抗病毒/抗真菌/心血管/CNS 等中英双语要点闭卷过筛</span>  <button type="button" class="plan-jump subj-yaoli" data-jump="yaoli" title="切换到该科目">Day 2·药理 ↗</button></label><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d7_3">  <span class="plan-text">药理 Section 5–6（7 卡）：收尾全部 70 张卡片并整理首轮标红清单</span>  <button type="button" class="plan-jump subj-yaoli" data-jump="yaoli" title="切换到该科目">Day 2·药理 ↗</button></label></div></div><div class="plan-day">  <div class="plan-day-head">    <span class="plan-dtag">D-6</span>    <div class="plan-dtitle">第 5 天 · 药分各论结构推断 + 药化启动</div>  </div>  <div class="plan-dfocus">吃透药分综合大题矩阵，提前预热 Day 3 药化</div>  <div class="plan-list"><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d6_1">  <span class="plan-text">药分 Ch9–13：各论典型药物分析 + 模块 B《结构推断与方法设计万能矩阵》全背</span>  <button type="button" class="plan-jump subj-yaofen" data-jump="yaofen" title="切换到该科目">Day 1·药分 ↗</button></label><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d6_2">  <span class="plan-text">药化 Ch9–14：全麻/镇静催眠/抗精神病/阿片镇痛（吗啡+SAR 四步简化链）</span>  <button type="button" class="plan-jump subj-yaohua" data-jump="yaohua" title="切换到该科目">Day 3·药化 ↗</button></label></div></div><div class="plan-day">  <div class="plan-day-head">    <span class="plan-dtag">D-5</span>    <div class="plan-dtitle">第 6 天 · 药化核心演进链 + 药分计算专项</div>  </div>  <div class="plan-dfocus">药化高频结构式默画 + 药分六大计算零失误</div>  <div class="plan-list"><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d5_1">  <span class="plan-text">药化 Ch15–18：肾上腺素能（β阻滞剂演进链、沙丁胺醇）、H2 拮抗剂演进链、奥美拉唑</span>  <button type="button" class="plan-jump subj-yaohua" data-jump="yaohua" title="切换到该科目">Day 3·药化 ↗</button></label><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d5_2">  <span class="plan-text">药分模块 A：6 大必考计算闭卷手算一遍（杂质限量/返滴定/UV/HPLC/GC/溶出均匀度）</span>  <button type="button" class="plan-jump subj-yaofen" data-jump="yaofen" title="切换到该科目">Day 1·药分 ↗</button></label></div></div><div class="plan-day">  <div class="plan-day-head">    <span class="plan-dtag">D-4</span>    <div class="plan-dtitle">第 7 天 · 药化抗菌收尾 + 药剂计算与质量对策</div>  </div>  <div class="plan-dfocus">四科全部完成首轮覆盖，进入专项提分期</div>  <div class="plan-list"><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d4_1">  <span class="plan-text">药化 Ch19–24：β-内酰胺（6-APA/7-ACA 四代对比）、磺胺/PABA、9 大必画结构默画打卡</span>  <button type="button" class="plan-jump subj-yaohua" data-jump="yaohua" title="切换到该科目">Day 3·药化 ↗</button></label><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d4_2">  <span class="plan-text">药剂模块 B（31 项公式闭卷演练）+ 模块 C（48 项各剂型质量问题与对策速览）</span>  <button type="button" class="plan-jump subj-yaoji" data-jump="yaoji" title="切换到该科目">Day 2·药剂 ↗</button></label><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d4_3">  <span class="plan-text">药剂文末附录：过一遍配套作业中的片剂/胶囊/软膏/固体分散体/包合物/TDDS 查漏</span>  <button type="button" class="plan-jump subj-yaoji" data-jump="yaoji" title="切换到该科目">Day 2·药剂 ↗</button></label></div></div><div class="plan-day">  <div class="plan-day-head">    <span class="plan-dtag">D-3</span>    <div class="plan-dtitle">第 8 天 · 随堂真题全刷 & 标红/不熟悉清零</div>  </div>  <div class="plan-dfocus">以题代背，集中消灭薄弱点</div>  <div class="plan-list"><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d3_1">  <span class="plan-text">药分随堂自测（42 题）全刷 + 错题回溯原考点；背熟模块 C 全书死记数值墙</span>  <button type="button" class="plan-jump subj-yaofen" data-jump="yaofen" title="切换到该科目">Day 1·药分 ↗</button></label><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d3_2">  <span class="plan-text">药化随堂自测（24 题）全刷 + 标记“需重背 ★”考点</span>  <button type="button" class="plan-jump subj-yaohua" data-jump="yaohua" title="切换到该科目">Day 3·药化 ↗</button></label><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d3_3">  <span class="plan-text">药剂筛选“模糊+不熟悉”集中回炉，力争核心 ★ 考点全部转绿</span>  <button type="button" class="plan-jump subj-yaoji" data-jump="yaoji" title="切换到该科目">Day 2·药剂 ↗</button></label></div></div><div class="plan-day">  <div class="plan-day-head">    <span class="plan-dtag">D-2</span>    <div class="plan-dtitle">第 9 天 · Day 2 双科保底预演 + 药分挖空冲刺</div>  </div>  <div class="plan-dfocus">防止 Day 2 药理+药剂两门同天崩盘，提前完成二轮固化</div>  <div class="plan-list"><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d2_1">  <span class="plan-text">药理开启“只看错题”清零标红卡，重点默背高频英文名词解释与机制分点</span>  <button type="button" class="plan-jump subj-yaoli" data-jump="yaoli" title="切换到该科目">Day 2·药理 ↗</button></label><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d2_2">  <span class="plan-text">药剂开启“闭卷卡片 + 挖空背诵”快刷 ★ 必背核心（155 条）与关键公式</span>  <button type="button" class="plan-jump subj-yaoji" data-jump="yaoji" title="切换到该科目">Day 2·药剂 ↗</button></label><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d2_3">  <span class="plan-text">药分开启“挖空背诵（Cloze）”通刷试剂、颜色、pH 限度与专属鉴别现象</span>  <button type="button" class="plan-jump subj-yaofen" data-jump="yaofen" title="切换到该科目">Day 1·药分 ↗</button></label></div></div><div class="plan-day">  <div class="plan-day-head">    <span class="plan-dtag">D-1</span>    <div class="plan-dtitle">第 10 天（考前夜）· Day 1 药分终极收口 & 考间切换</div>  </div>  <div class="plan-dfocus">聚焦明早第一场药分；考完无缝切换 Day 2 & Day 3</div>  <div class="plan-list"><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d1_1">  <span class="plan-text">【今夜主攻】药分只看“标红重背”+ 6 大计算防坑点 + 残留溶剂/ICH/ChP2025 数值墙</span>  <button type="button" class="plan-jump subj-yaofen" data-jump="yaofen" title="切换到该科目">Day 1·药分 ↗</button></label><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d1_2">  <span class="plan-text">【Day 1 考完即切】药理全红题 + 药剂“仅看不熟悉 ✗”与 31 公式速查（迎战 Day 2）</span>  <button type="button" class="plan-jump subj-yaoli" data-jump="yaoli" title="切换到该科目">Day 2·药理 ↗</button></label><label class="plan-item">  <input type="checkbox" class="plan-chk" data-pid="d1_3">  <span class="plan-text">【Day 2 考完即切】药化 9 大结构式默画 + 4 大演进链 + 需重背 ★ 终极过目（迎战 Day 3）</span>  <button type="button" class="plan-jump subj-yaohua" data-jump="yaohua" title="切换到该科目">Day 3·药化 ↗</button></label></div></div>
+  </div>
+</aside>
+
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var SUBJECTS = [{"id": "yaofen", "day": "Day 1", "name": "药物分析", "short": "药分", "rel": "./pa.html", "exists": true, "lsKey": "pa_v2_pt_status", "mode": "map_mastered", "total": 201}, {"id": "yaoli", "day": "Day 2", "name": "药理学", "short": "药理", "rel": "./pharmacology.html", "exists": true, "lsKey": "pharmacology_review_flagged_v1", "mode": "arr_flagged", "total": 70}, {"id": "yaoji", "day": "Day 2", "name": "药剂学", "short": "药剂", "rel": "./pharmaceutics.html", "exists": true, "lsKey": "pharm_v1_fam", "mode": "map_known", "total": 217}, {"id": "yaohua", "day": "Day 3", "name": "药物化学", "short": "药化", "rel": "./medchem.html", "exists": true, "lsKey": "medchem_v2_pt_status", "mode": "map_mastered", "total": 133}];
+  var SUBJ_MAP = {};
+  SUBJECTS.forEach(function(s){ SUBJ_MAP[s.id] = s; });
+
+  var KEY_TAB  = "hub_console_active_tab";
+  var KEY_PLAN = "hub_console_plan_v1";
+  var KEY_POMO = "hub_console_pomo_v1";
+
+  function lsGet(k, fb){
+    try{ var v = window.localStorage.getItem(k); return v === null ? fb : v; }
+    catch(_){ return fb; }
+  }
+  function lsSet(k, v){
+    try{ window.localStorage.setItem(k, v); }
+    catch(_){}
+  }
+  function lsGetJSON(k, fb){
+    try{ var v = window.localStorage.getItem(k); return v ? JSON.parse(v) : fb; }
+    catch(_){ return fb; }
+  }
+  function lsSetJSON(k, obj){
+    try{ window.localStorage.setItem(k, JSON.stringify(obj)); }
+    catch(_){}
+  }
+
+  // Toast helper
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg, ms){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.remove("hidden");
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.add("hidden"); }, ms || 2600);
+  }
+
+  // -------------------------------------------------------------------------
+  // 1. Subject Tab Switching (Keep-Alive CSS Toggle Only — NEVER reload src!)
+  // -------------------------------------------------------------------------
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  var panes   = Array.prototype.slice.call(document.querySelectorAll(".pane"));
+  var activeTab = lsGet(KEY_TAB, SUBJECTS[0].id);
+  if(!SUBJ_MAP[activeTab]) activeTab = SUBJECTS[0].id;
+
+  function switchTab(id, notify){
+    if(!SUBJ_MAP[id]) return;
+    activeTab = id;
+    lsSet(KEY_TAB, id);
+    tabBtns.forEach(function(b){
+      var on = b.getAttribute("data-tab") === id;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    panes.forEach(function(p){
+      p.classList.toggle("active", p.getAttribute("data-tab") === id);
+    });
+    document.title = SUBJ_MAP[id].day + " · " + SUBJ_MAP[id].name + "｜期末复习总控台";
+    refreshBadges();
+    if(notify) showToast("已切换至 " + SUBJ_MAP[id].day + " · " + SUBJ_MAP[id].name, 1400);
+  }
+
+  tabBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      switchTab(b.getAttribute("data-tab"), false);
+    });
+  });
+
+  // Missing-file retry & safe HTTP probe (never triggers false positives on file://)
+  Array.prototype.slice.call(document.querySelectorAll(".fb-retry")).forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var sid = btn.getAttribute("data-retry");
+      var pane = document.getElementById("pane-" + sid);
+      var fr = document.getElementById("frame-" + sid);
+      if(!pane || !fr) return;
+      pane.classList.remove("is-missing");
+      fr.setAttribute("src", pane.getAttribute("data-src"));
+    });
+  });
+
+  SUBJECTS.forEach(function(sp){
+    var fr = document.getElementById("frame-" + sp.id);
+    var pane = document.getElementById("pane-" + sp.id);
+    if(!fr || !pane) return;
+    fr.addEventListener("error", function(){
+      pane.classList.add("is-missing");
+    });
+    fr.addEventListener("load", function(){
+      // Bind keyboard shortcut relay inside same-origin iframe (silently skipped under strict file://)
+      try{
+        var cw = fr.contentWindow;
+        if(cw && !cw.__hubKeyBound){
+          cw.__hubKeyBound = true;
+          cw.addEventListener("keydown", handleGlobalKey);
+        }
+      }catch(_){}
+    });
+    // Under http/https, verify relative path exists; if 404, show friendly placeholder
+    if(window.location.protocol === "http:" || window.location.protocol === "https:"){
+      try{
+        fetch(sp.rel, { method: "HEAD" }).then(function(r){
+          if(!r.ok) pane.classList.add("is-missing");
+        }).catch(function(){});
+      }catch(_){}
+    }
+  });
+
+  // -------------------------------------------------------------------------
+  // 2. Cross-Subject Mastery Badges (Fault-Tolerant localStorage Read)
+  // -------------------------------------------------------------------------
+  function refreshBadges(){
+    var storageOk = true;
+    try{ var _probe = window.localStorage.length; }
+    catch(_){ storageOk = false; }
+    if(!storageOk) return;
+
+    SUBJECTS.forEach(function(sp){
+      var el = document.getElementById("badge-" + sp.id);
+      if(!el) return;
+      try{
+        var raw = window.localStorage.getItem(sp.lsKey);
+        el.classList.remove("hidden", "is-flag", "is-zero");
+        if(sp.mode === "arr_flagged"){
+          var arr = raw ? JSON.parse(raw) : [];
+          var flg = Array.isArray(arr) ? arr.length : 0;
+          el.textContent = flg > 0 ? ("标红 " + flg + "/" + sp.total) : ("共 " + sp.total + " 题");
+          el.classList.add(flg > 0 ? "is-flag" : "is-zero");
+          el.title = sp.name + "共 " + sp.total + " 题，当前标红未掌握 " + flg + " 题";
+        } else if(sp.mode === "map_known"){
+          var mp = raw ? JSON.parse(raw) : {};
+          var k = 0, f = 0, u = 0;
+          if(mp && typeof mp === "object"){
+            Object.keys(mp).forEach(function(id){
+              if(mp[id] === "known") k++;
+              else if(mp[id] === "fuzzy") f++;
+              else if(mp[id] === "unknown") u++;
+            });
+          }
+          var pct = Math.round(k / sp.total * 100);
+          el.textContent = "已掌握 " + pct + "%";
+          if(k === 0) el.classList.add("is-zero");
+          el.title = sp.name + "：熟悉 " + k + " · 模糊 " + f + " · 不熟悉 " + u + " / 共 " + sp.total + " 条";
+        } else {
+          var mp2 = raw ? JSON.parse(raw) : {};
+          var m = 0, r = 0;
+          if(mp2 && typeof mp2 === "object"){
+            Object.keys(mp2).forEach(function(id){
+              if(mp2[id] === "mastered") m++;
+              else if(mp2[id] === "review") r++;
+            });
+          }
+          var pct2 = Math.round(m / sp.total * 100);
+          el.textContent = "已掌握 " + pct2 + "%";
+          if(m === 0) el.classList.add("is-zero");
+          el.title = sp.name + "：已掌握 " + m + " · 需重背 " + r + " / 共 " + sp.total + " 条";
+        }
+      }catch(_){
+        el.classList.add("hidden");
+      }
+    });
+  }
+  window.addEventListener("storage", refreshBadges);
+  window.addEventListener("focus", refreshBadges);
+  setInterval(refreshBadges, 2000);
+
+  // -------------------------------------------------------------------------
+  // 3. Pomodoro Timer (45m / 25m / 5m + Gentle Web Audio Chime)
+  // -------------------------------------------------------------------------
+  var pomoPrefs = lsGetJSON(KEY_POMO, { minutes: 25, label: "25分钟背诵", sound: true });
+  var pomoState = {
+    totalSec: (pomoPrefs.minutes || 25) * 60,
+    remSec: (pomoPrefs.minutes || 25) * 60,
+    label: pomoPrefs.label || "25分钟背诵",
+    running: false,
+    sound: pomoPrefs.sound !== false,
+    timerId: null
+  };
+
+  var pomoPill      = document.getElementById("pomoPill");
+  var pomoMini      = document.getElementById("pomoMini");
+  var pomoBig       = document.getElementById("pomoBig");
+  var pomoModeLabel = document.getElementById("pomoModeLabel");
+  var pomoQuickPlay = document.getElementById("pomoQuickPlay");
+  var pomoStartBtn  = document.getElementById("pomoStartBtn");
+  var pomoResetBtn  = document.getElementById("pomoResetBtn");
+  var pomoPop       = document.getElementById("pomoPop");
+  var pomoOpenBtn   = document.getElementById("pomoOpenBtn");
+  var pomoCloseBtn  = document.getElementById("pomoCloseBtn");
+  var pomoSoundChk  = document.getElementById("pomoSoundChk");
+  var pomoTestSound = document.getElementById("pomoTestSound");
+  var presetBtns    = Array.prototype.slice.call(document.querySelectorAll("#pomoPresets button"));
+
+  function fmtTime(sec){
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function playGentleChime(){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      var ctx = new AC();
+      var notes = [523.25, 659.25, 783.99]; // Soft C5-E5-G5 chord arpeggio
+      notes.forEach(function(freq, i){
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        var t0 = ctx.currentTime + i * 0.16;
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(0.11, t0 + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.85);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + 0.9);
+      });
+      setTimeout(function(){ try{ ctx.close(); }catch(_){} }, 1600);
+    }catch(_){}
+  }
+
+  function renderPomo(){
+    var txt = fmtTime(pomoState.remSec);
+    if(pomoMini) pomoMini.textContent = txt;
+    if(pomoBig) pomoBig.textContent = txt;
+    var statusTxt = pomoState.running ? "计时中…" : (pomoState.remSec === 0 ? "已完成！" : (pomoState.remSec < pomoState.totalSec ? "已暂停" : "待开始"));
+    if(pomoModeLabel) pomoModeLabel.textContent = pomoState.label + " · " + statusTxt;
+    if(pomoQuickPlay) pomoQuickPlay.textContent = pomoState.running ? "⏸" : "▶";
+    if(pomoStartBtn) pomoStartBtn.textContent = pomoState.running ? "⏸ 暂停" : "▶ 开始";
+    if(pomoPill){
+      pomoPill.classList.toggle("running", pomoState.running);
+      pomoPill.classList.toggle("is-break", pomoState.totalSec <= 300);
+    }
+    if(pomoSoundChk) pomoSoundChk.checked = pomoState.sound;
+    presetBtns.forEach(function(b){
+      b.classList.toggle("on", Number(b.getAttribute("data-min")) * 60 === pomoState.totalSec);
+    });
+  }
+
+  function stopPomo(){
+    pomoState.running = false;
+    if(pomoState.timerId){ clearInterval(pomoState.timerId); pomoState.timerId = null; }
+    renderPomo();
+  }
+
+  function togglePomo(){
+    if(pomoState.running){
+      stopPomo();
+      return;
+    }
+    if(pomoState.remSec <= 0) pomoState.remSec = pomoState.totalSec;
+    pomoState.running = true;
+    renderPomo();
+    pomoState.timerId = setInterval(function(){
+      if(pomoState.remSec > 0){
+        pomoState.remSec--;
+        renderPomo();
+      }
+      if(pomoState.remSec <= 0){
+        stopPomo();
+        if(pomoState.sound) playGentleChime();
+        showToast("🍅 " + pomoState.label + " 时间到！适当起身活动或切换下一阶段。", 5000);
+      }
+    }, 1000);
+  }
+
+  function setPomoPreset(min, label){
+    stopPomo();
+    pomoState.totalSec = min * 60;
+    pomoState.remSec = min * 60;
+    pomoState.label = label;
+    lsSetJSON(KEY_POMO, { minutes: min, label: label, sound: pomoState.sound });
+    renderPomo();
+  }
+
+  if(pomoOpenBtn) pomoOpenBtn.addEventListener("click", function(e){
+    e.stopPropagation();
+    pomoPop.classList.toggle("hidden");
+  });
+  if(pomoCloseBtn) pomoCloseBtn.addEventListener("click", function(){ pomoPop.classList.add("hidden"); });
+  if(pomoQuickPlay) pomoQuickPlay.addEventListener("click", togglePomo);
+  if(pomoStartBtn) pomoStartBtn.addEventListener("click", togglePomo);
+  if(pomoResetBtn) pomoResetBtn.addEventListener("click", function(){
+    stopPomo();
+    pomoState.remSec = pomoState.totalSec;
+    renderPomo();
+  });
+  presetBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      setPomoPreset(Number(b.getAttribute("data-min")), b.getAttribute("data-label"));
+    });
+  });
+  if(pomoSoundChk) pomoSoundChk.addEventListener("change", function(){
+    pomoState.sound = !!pomoSoundChk.checked;
+    lsSetJSON(KEY_POMO, { minutes: Math.round(pomoState.totalSec / 60), label: pomoState.label, sound: pomoState.sound });
+  });
+  if(pomoTestSound) pomoTestSound.addEventListener("click", playGentleChime);
+
+  document.addEventListener("click", function(e){
+    if(pomoPop && !pomoPop.classList.contains("hidden")){
+      if(!pomoPop.contains(e.target) && e.target !== pomoOpenBtn && !pomoOpenBtn.contains(e.target)){
+        pomoPop.classList.add("hidden");
+      }
+    }
+  });
+
+  // -------------------------------------------------------------------------
+  // 4. 10-Day Sprint Schedule Drawer
+  // -------------------------------------------------------------------------
+  var planBtn       = document.getElementById("planBtn");
+  var drawerMask    = document.getElementById("drawerMask");
+  var planDrawer    = document.getElementById("planDrawer");
+  var drawerClose   = document.getElementById("drawerCloseBtn");
+  var planProgText  = document.getElementById("planProgText");
+  var planProgBar   = document.getElementById("planProgBar");
+  var planMiniCnt   = document.getElementById("planMiniCnt");
+  var planResetBtn  = document.getElementById("planResetBtn");
+  var planChks      = Array.prototype.slice.call(document.querySelectorAll(".plan-chk"));
+  var planMap       = lsGetJSON(KEY_PLAN, {});
+
+  function syncPlan(){
+    var done = 0, total = planChks.length;
+    planChks.forEach(function(chk){
+      var pid = chk.getAttribute("data-pid");
+      var on = !!planMap[pid];
+      chk.checked = on;
+      var item = chk.closest(".plan-item");
+      if(item) item.classList.toggle("done", on);
+      if(on) done++;
+    });
+    var pct = total ? Math.round(done / total * 100) : 0;
+    if(planProgText) planProgText.textContent = "已完成 " + done + " / " + total + " 项 (" + pct + "%)";
+    if(planProgBar) planProgBar.style.width = pct + "%";
+    if(planMiniCnt) planMiniCnt.textContent = done + "/" + total;
+  }
+
+  function setDrawer(open){
+    if(drawerMask) drawerMask.classList.toggle("hidden", !open);
+    if(planDrawer) planDrawer.classList.toggle("hidden", !open);
+    if(planBtn) planBtn.classList.toggle("on", open);
+    if(open && pomoPop) pomoPop.classList.add("hidden");
+  }
+
+  if(planBtn) planBtn.addEventListener("click", function(){
+    setDrawer(planDrawer.classList.contains("hidden"));
+  });
+  if(drawerClose) drawerClose.addEventListener("click", function(){ setDrawer(false); });
+  if(drawerMask) drawerMask.addEventListener("click", function(){ setDrawer(false); });
+
+  planChks.forEach(function(chk){
+    chk.addEventListener("change", function(){
+      var pid = chk.getAttribute("data-pid");
+      if(chk.checked) planMap[pid] = true;
+      else delete planMap[pid];
+      lsSetJSON(KEY_PLAN, planMap);
+      syncPlan();
+    });
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll(".plan-jump")).forEach(function(btn){
+    btn.addEventListener("click", function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      switchTab(btn.getAttribute("data-jump"), true);
+      setDrawer(false);
+    });
+  });
+
+  if(planResetBtn) planResetBtn.addEventListener("click", function(){
+    if(!window.confirm("确定清空 10 天冲刺排班清单的勾选进度吗？")) return;
+    planMap = {};
+    lsSetJSON(KEY_PLAN, planMap);
+    syncPlan();
+  });
+
+  // -------------------------------------------------------------------------
+  // 5. Fullscreen Focus Mode (Top Hover Reveal + Esc + Floating Exit Pill)
+  // -------------------------------------------------------------------------
+  var focusBtn     = document.getElementById("focusBtn");
+  var focusSensor  = document.getElementById("focusSensor");
+  var focusExitFab = document.getElementById("focusExitFab");
+  var topbar       = document.getElementById("topbar");
+  var focusMode    = false;
+
+  function setFocusMode(on){
+    focusMode = !!on;
+    document.body.classList.toggle("focus-mode", focusMode);
+    if(!focusMode) document.body.classList.remove("focus-peek");
+    if(focusBtn) focusBtn.classList.toggle("on", focusMode);
+    if(focusMode){
+      if(pomoPop) pomoPop.classList.add("hidden");
+      setDrawer(false);
+      showToast("已进入全屏专注模式：鼠标移至顶部边缘、点击右上角或按 Esc 退出", 2400);
+    }
+  }
+
+  if(focusBtn) focusBtn.addEventListener("click", function(){ setFocusMode(!focusMode); });
+  if(focusExitFab) focusExitFab.addEventListener("click", function(){ setFocusMode(false); });
+  if(focusSensor) focusSensor.addEventListener("mouseenter", function(){
+    if(focusMode) document.body.classList.add("focus-peek");
+  });
+  if(topbar) topbar.addEventListener("mouseleave", function(){
+    if(focusMode && pomoPop.classList.contains("hidden")){
+      document.body.classList.remove("focus-peek");
+    }
+  });
+
+  // -------------------------------------------------------------------------
+  // 6. Global Keyboard Shortcuts (Alt+1..4 & Esc)
+  // -------------------------------------------------------------------------
+  function handleGlobalKey(e){
+    if(e.altKey && !e.ctrlKey && !e.metaKey){
+      var k = e.key, c = e.code || "";
+      var idx = -1;
+      if(k === "1" || c === "Digit1") idx = 0;
+      else if(k === "2" || c === "Digit2") idx = 1;
+      else if(k === "3" || c === "Digit3") idx = 2;
+      else if(k === "4" || c === "Digit4") idx = 3;
+      if(idx >= 0 && SUBJECTS[idx]){
+        e.preventDefault();
+        switchTab(SUBJECTS[idx].id, true);
+      }
+    }
+    if(e.key === "Escape"){
+      if(planDrawer && !planDrawer.classList.contains("hidden")){
+        setDrawer(false);
+      } else if(pomoPop && !pomoPop.classList.contains("hidden")){
+        pomoPop.classList.add("hidden");
+      } else if(focusMode){
+        setFocusMode(false);
+      }
+    }
+  }
+  window.addEventListener("keydown", handleGlobalKey);
+  window.addEventListener("message", function(e){
+    var d = e && e.data;
+    if(!d || typeof d !== "object") return;
+    if(d.type === "hub-key"){
+      handleGlobalKey({
+        altKey: !!d.altKey,
+        ctrlKey: false,
+        metaKey: false,
+        key: d.key,
+        preventDefault: function(){}
+      });
+    } else if(d.type === "hub-sync"){
+      refreshBadges();
+    }
+  });
+
+  // Init
+  renderPomo();
+  syncPlan();
+  switchTab(activeTab, false);
+})();
+</script>
+</body>
+</html>
