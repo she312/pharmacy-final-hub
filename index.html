@@ -264,6 +264,53 @@ body.focus-mode.focus-peek .focus-exit-fab{display:none}
 .subj-yaoji{background:#ede9fe;color:#6d28d9}
 .subj-yaohua{background:#fef3c7;color:#b45309}
 
+/* Sync Modal */
+.modal-mask{
+  position:fixed;inset:0;z-index:150;background:rgba(15,23,42,.48);
+  backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:14px;
+}
+.sync-modal{
+  width:min(540px,100%);max-height:min(88vh,740px);background:#fff;
+  border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 18px 48px rgba(15,23,42,.28);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.sync-body{padding:14px 16px 18px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.sync-stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px;
+  background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 10px;
+}
+.st-box{text-align:center}
+.st-lbl{font-size:11.2px;color:var(--muted)}
+.st-val{font-size:13.2px;font-weight:700;color:#0f172a;margin-top:2px;font-family:Consolas,"Microsoft YaHei",monospace}
+.sync-sec{border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff}
+.sync-sec h3{margin:0 0 6px;font-size:13.5px;color:#0f172a;display:flex;align-items:center;gap:6px}
+.sync-hint{margin:0 0 8px;font-size:12px;color:#64748b;line-height:1.5}
+.sync-btns{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.sbtn{
+  border:1px solid var(--line);background:#f8fafc;color:#1e293b;
+  border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;
+  transition:all .15s;display:inline-flex;align-items:center;gap:5px;
+}
+.sbtn:hover{border-color:#93c5fd;background:#eff6ff;color:#1d4ed8}
+.sbtn.primary{background:#2563eb;border-color:#2563eb;color:#fff}
+.sbtn.primary:hover{background:#1d4ed8}
+.sbtn.green{background:#15803d;border-color:#15803d;color:#fff}
+.sbtn.green:hover{background:#166534}
+.sync-mode{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 8px;font-size:12.3px;color:#334155}
+.sync-mode label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-weight:600}
+.sync-ta{
+  width:100%;min-height:78px;max-height:140px;resize:vertical;
+  border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;
+  font:12px/1.45 Consolas,monospace;color:#0f172a;background:#f8fafc;
+  outline:none;margin-bottom:8px;
+}
+.sync-ta:focus{border-color:#2563eb;background:#fff}
+.sync-out{min-height:56px;color:#334155;background:#f1f5f9}
+.sync-msg{font-size:12.2px;margin-top:6px;padding:6px 9px;border-radius:7px;line-height:1.5}
+.sync-msg.ok{background:#ecfdf5;color:#14532d;border:1px solid #86efac}
+.sync-msg.err{background:#fef2f2;color:#991b1b;border:1px solid #fca5a5}
+
 /* Toast Notification */
 .toast{
   position:fixed;bottom:18px;right:18px;z-index:160;
@@ -312,6 +359,7 @@ body.focus-mode.focus-peek .focus-exit-fab{display:none}
       <button type="button" class="pomo-play" id="pomoQuickPlay" title="开始/暂停倒计时">▶</button>
     </div>
     <button type="button" class="tool-btn" id="planBtn" title="打开 10 天四科冲刺排班打卡清单">📅 <span class="btn-lbl">今日计划</span> <span class="plan-pill-cnt" id="planMiniCnt">0/0</span></button>
+    <button type="button" class="tool-btn" id="syncBtn" title="手机与电脑互相导出/导入复习标记与刷题进度">🔄 <span class="btn-lbl">同步</span></button>
     <button type="button" class="tool-btn" id="focusBtn" title="隐藏顶部栏进入全屏专注阅读（移至顶部或按 Esc 恢复）">⛶ <span class="btn-lbl">全屏专注</span></button>
   </div>
 </header>
@@ -366,6 +414,47 @@ body.focus-mode.focus-peek .focus-exit-fab{display:none}
 </aside>
 
 <div class="toast hidden" id="toast" role="status"></div>
+
+<!-- Cross-Device Progress Sync Modal -->
+<div class="modal-mask hidden" id="syncMask" role="dialog" aria-modal="true" aria-label="手机电脑进度互导">
+  <div class="sync-modal" id="syncModal">
+    <div class="drawer-head">
+      <div>
+        <h2>🔄 手机 ↔ 电脑进度互导与备份</h2>
+        <p class="drawer-sub">一键同步四科掌握标记、标红错题、章末/随堂刷题记录与 10 天计划清单</p>
+      </div>
+      <button type="button" class="pop-close" id="syncCloseBtn" aria-label="关闭">×</button>
+    </div>
+    <div class="sync-body">
+      <div class="sync-stats" id="syncStats"></div>
+
+      <div class="sync-sec">
+        <h3>📤 第一步：导出本机进度（发给另一台设备）</h3>
+        <p class="sync-hint"><strong>手机 ↔ 电脑最快用法：</strong>点「复制同步码」→ 粘贴到微信文件传输助手发给自己 → 在另一台设备复制后粘到下方导入框即可（也可下载 <code>.json</code> 文件长期备份）。</p>
+        <textarea class="sync-ta sync-out" id="syncExportBox" readonly placeholder="点击下方按钮生成同步码…"></textarea>
+        <div class="sync-btns">
+          <button type="button" class="sbtn primary" id="copySyncBtn">📋 一键复制同步码</button>
+          <button type="button" class="sbtn" id="downloadJsonBtn">💾 下载 .json 备份文件</button>
+        </div>
+      </div>
+
+      <div class="sync-sec">
+        <h3>📥 第二步：导入另一台设备的进度</h3>
+        <div class="sync-mode">
+          <label><input type="radio" name="syncMode" value="merge" checked> 智能合并（推荐：保留两边各自新打的卡）</label>
+          <label><input type="radio" name="syncMode" value="overwrite"> 完全覆盖（按备份完全还原）</label>
+        </div>
+        <textarea class="sync-ta" id="syncImportBox" placeholder="在此粘贴另一台设备发来的 PHARMHUB1:... 同步码，或直接粘贴 .json 备份内容…"></textarea>
+        <div class="sync-btns">
+          <button type="button" class="sbtn green" id="applySyncBtn">✓ 导入同步码</button>
+          <button type="button" class="sbtn" id="uploadJsonBtn">📂 选择 .json 文件导入</button>
+          <input type="file" id="syncFileInput" accept=".json,.txt,application/json,text/plain" class="hidden">
+        </div>
+        <div class="sync-msg hidden" id="syncMsg"></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -763,6 +852,7 @@ body.focus-mode.focus-peek .focus-exit-fab{display:none}
     if(focusMode){
       if(pomoPop) pomoPop.classList.add("hidden");
       setDrawer(false);
+      setSyncModal(false);
       showToast("已进入全屏专注模式：鼠标移至顶部边缘、点击右上角或按 Esc 退出", 2400);
     }
   }
@@ -777,6 +867,259 @@ body.focus-mode.focus-peek .focus-exit-fab{display:none}
       document.body.classList.remove("focus-peek");
     }
   });
+
+  // -------------------------------------------------------------------------
+  // 5b. Cross-Device Export / Import Progress Sync (Phone <-> PC)
+  // -------------------------------------------------------------------------
+  var SYNC_PREFIX = "PHARMHUB1:";
+  var SYNC_KEYS = [
+    "pa_v2_pt_status", "pa_v2_prefs", "pa_v2_quiz_v1", "pa_v2_chquiz_v1",
+    "pharmacology_review_flagged_v1", "pharmacology_review_prefs_v1", "pharmacology_review_chquiz_v1",
+    "pharm_v1_fam", "pharm_v1_prefs", "pharm_v1_chquiz_v1",
+    "medchem_v2_pt_status", "medchem_v2_struct_done", "medchem_v2_prefs", "medchem_v2_quiz_v1", "medchem_v2_chquiz_v1",
+    "hub_console_active_tab", "hub_console_plan_v1", "hub_console_pomo_v1"
+  ];
+  var ARRAY_MERGE_KEYS = { "pharmacology_review_flagged_v1": true };
+  var PLAIN_STRING_KEYS = { "hub_console_active_tab": true };
+
+  var syncBtn        = document.getElementById("syncBtn");
+  var syncMask       = document.getElementById("syncMask");
+  var syncCloseBtn   = document.getElementById("syncCloseBtn");
+  var syncStatsEl    = document.getElementById("syncStats");
+  var syncExportBox  = document.getElementById("syncExportBox");
+  var syncImportBox  = document.getElementById("syncImportBox");
+  var copySyncBtn    = document.getElementById("copySyncBtn");
+  var downloadJsonBtn = document.getElementById("downloadJsonBtn");
+  var applySyncBtn   = document.getElementById("applySyncBtn");
+  var uploadJsonBtn  = document.getElementById("uploadJsonBtn");
+  var syncFileInput  = document.getElementById("syncFileInput");
+  var syncMsgEl      = document.getElementById("syncMsg");
+
+  function utf8ToB64(str){
+    var bytes = new TextEncoder().encode(str);
+    var bin = "";
+    for(var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64ToUtf8(b64){
+    var bin = atob(b64.replace(/\s+/g, ""));
+    var bytes = new Uint8Array(bin.length);
+    for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function collectSyncBundle(){
+    var data = {};
+    SYNC_KEYS.forEach(function(k){
+      try{
+        var v = window.localStorage.getItem(k);
+        if(v !== null && v !== "" && v !== "{}" && v !== "[]"){
+          data[k] = PLAIN_STRING_KEYS[k] ? v : JSON.parse(v);
+        }
+      }catch(_){}
+    });
+    return {
+      app: "pharmacy-final-hub",
+      v: 1,
+      exportedAt: new Date().toISOString(),
+      data: data
+    };
+  }
+
+  function renderSyncStats(){
+    if(!syncStatsEl) return;
+    var pa = lsGetJSON("pa_v2_pt_status", {});
+    var paM = Object.keys(pa).filter(function(k){ return pa[k] === "mastered"; }).length;
+    var paR = Object.keys(pa).filter(function(k){ return pa[k] === "review"; }).length;
+    var yl = lsGetJSON("pharmacology_review_flagged_v1", []);
+    var ylF = Array.isArray(yl) ? yl.length : 0;
+    var yj = lsGetJSON("pharm_v1_fam", {});
+    var yjK = Object.keys(yj).filter(function(k){ return yj[k] === "known"; }).length;
+    var yjN = Object.keys(yj).filter(function(k){ return yj[k] === "fuzzy" || yj[k] === "unknown"; }).length;
+    var yh = lsGetJSON("medchem_v2_pt_status", {});
+    var yhM = Object.keys(yh).filter(function(k){ return yh[k] === "mastered"; }).length;
+    var yhR = Object.keys(yh).filter(function(k){ return yh[k] === "review"; }).length;
+    var pl = Object.keys(lsGetJSON("hub_console_plan_v1", {})).length;
+    syncStatsEl.innerHTML =
+      '<div class="st-box"><div class="st-lbl">Day 1 药物分析</div><div class="st-val">✓' + paM + ' / ★' + paR + '</div></div>' +
+      '<div class="st-box"><div class="st-lbl">Day 2 药理学</div><div class="st-val">标红 ' + ylF + '</div></div>' +
+      '<div class="st-box"><div class="st-lbl">Day 2 药剂学</div><div class="st-val">✓' + yjK + ' / 弱' + yjN + '</div></div>' +
+      '<div class="st-box"><div class="st-lbl">Day 3 药物化学</div><div class="st-val">✓' + yhM + ' / ★' + yhR + '</div></div>' +
+      '<div class="st-box"><div class="st-lbl">10天计划</div><div class="st-val">' + pl + '/' + planChks.length + '</div></div>';
+  }
+
+  function refreshExportCode(){
+    var bundle = collectSyncBundle();
+    var code = SYNC_PREFIX + utf8ToB64(JSON.stringify(bundle));
+    if(syncExportBox) syncExportBox.value = code;
+    return { bundle: bundle, code: code };
+  }
+
+  function showSyncMsg(ok, txt){
+    if(!syncMsgEl) return;
+    syncMsgEl.textContent = txt;
+    syncMsgEl.classList.remove("hidden", "ok", "err");
+    syncMsgEl.classList.add(ok ? "ok" : "err");
+  }
+
+  function setSyncModal(open){
+    if(!syncMask) return;
+    syncMask.classList.toggle("hidden", !open);
+    if(syncBtn) syncBtn.classList.toggle("on", open);
+    if(open){
+      if(pomoPop) pomoPop.classList.add("hidden");
+      setDrawer(false);
+      if(syncMsgEl) syncMsgEl.classList.add("hidden");
+      renderSyncStats();
+      refreshExportCode();
+    }
+  }
+
+  function parseSyncInput(raw){
+    var txt = (raw || "").trim();
+    if(!txt) throw new Error("请先粘贴同步码或选择 .json 备份文件。");
+    var jsonStr = txt;
+    if(txt.indexOf(SYNC_PREFIX) === 0){
+      jsonStr = b64ToUtf8(txt.slice(SYNC_PREFIX.length));
+    } else if(txt.charAt(0) !== "{"){
+      // Try stripping any prefix text copied along from chat
+      var idx = txt.indexOf(SYNC_PREFIX);
+      if(idx >= 0) jsonStr = b64ToUtf8(txt.slice(idx + SYNC_PREFIX.length));
+      else throw new Error("格式无法识别：请确认完整复制了以 PHARMHUB1: 开头的同步码或 .json 文件。");
+    }
+    var parsed = JSON.parse(jsonStr);
+    if(!parsed || typeof parsed !== "object" || !parsed.data || typeof parsed.data !== "object"){
+      throw new Error("备份内容缺少有效数据字段，请重新导出后再试。");
+    }
+    return parsed;
+  }
+
+  function applyImportedBundle(parsed, mode){
+    var incoming = parsed.data;
+    var updatedKeys = 0;
+
+    if(mode === "overwrite"){
+      SYNC_KEYS.forEach(function(k){
+        try{ window.localStorage.removeItem(k); }catch(_){}
+      });
+    }
+
+    SYNC_KEYS.forEach(function(k){
+      if(!(k in incoming)) return;
+      var val = incoming[k];
+      if(PLAIN_STRING_KEYS[k]){
+        lsSet(k, String(val));
+        updatedKeys++;
+        return;
+      }
+      if(mode === "merge"){
+        if(ARRAY_MERGE_KEYS[k] && Array.isArray(val)){
+          var curArr = lsGetJSON(k, []);
+          var merged = Array.isArray(curArr) ? curArr.slice() : [];
+          val.forEach(function(item){ if(merged.indexOf(item) === -1) merged.push(item); });
+          lsSetJSON(k, merged);
+          updatedKeys++;
+          return;
+        }
+        if(val && typeof val === "object" && !Array.isArray(val)){
+          var curObj = lsGetJSON(k, {});
+          if(!curObj || typeof curObj !== "object" || Array.isArray(curObj)) curObj = {};
+          Object.keys(val).forEach(function(sub){ curObj[sub] = val[sub]; });
+          lsSetJSON(k, curObj);
+          updatedKeys++;
+          return;
+        }
+      }
+      lsSetJSON(k, val);
+      updatedKeys++;
+    });
+
+    // Sync hub state & refresh all 4 subject iframes so imported marks show immediately!
+    planMap = lsGetJSON(KEY_PLAN, {});
+    syncPlan();
+    refreshBadges();
+    renderSyncStats();
+    refreshExportCode();
+    SUBJECTS.forEach(function(sp){
+      var fr = document.getElementById("frame-" + sp.id);
+      var pane = document.getElementById("pane-" + sp.id);
+      if(!fr || !pane || pane.classList.contains("is-missing")) return;
+      try{ fr.contentWindow.location.reload(); }
+      catch(_){ fr.setAttribute("src", pane.getAttribute("data-src")); }
+    });
+    return updatedKeys;
+  }
+
+  if(syncBtn) syncBtn.addEventListener("click", function(){
+    setSyncModal(syncMask.classList.contains("hidden"));
+  });
+  if(syncCloseBtn) syncCloseBtn.addEventListener("click", function(){ setSyncModal(false); });
+  if(syncMask) syncMask.addEventListener("click", function(e){
+    if(e.target === syncMask) setSyncModal(false);
+  });
+
+  if(copySyncBtn) copySyncBtn.addEventListener("click", function(){
+    var res = refreshExportCode();
+    var done = function(){
+      showSyncMsg(true, "✓ 同步码已复制（" + res.code.length + " 字符）！直接粘贴到微信文件传输助手发给另一台设备即可。");
+      showToast("📋 同步码已复制到剪贴板", 2200);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(res.code).then(done).catch(function(){
+        syncExportBox.focus(); syncExportBox.select();
+        try{ document.execCommand("copy"); done(); }
+        catch(_){ showSyncMsg(false, "自动复制受限，请手动全选上方同步码复制。"); }
+      });
+    } else {
+      syncExportBox.focus(); syncExportBox.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(_){ showSyncMsg(false, "自动复制受限，请手动全选上方同步码复制。"); }
+    }
+  });
+
+  if(downloadJsonBtn) downloadJsonBtn.addEventListener("click", function(){
+    var res = refreshExportCode();
+    var d = new Date();
+    var pad = function(n){ return (n < 10 ? "0" : "") + n; };
+    var fname = "药学四科复习进度_" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "_" + pad(d.getHours()) + pad(d.getMinutes()) + ".json";
+    var blob = new Blob([JSON.stringify(res.bundle, null, 2)], { type: "application/json;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    showSyncMsg(true, "✓ 已下载备份文件：" + fname + "（可传到另一台设备直接导入）。");
+  });
+
+  if(applySyncBtn) applySyncBtn.addEventListener("click", function(){
+    try{
+      var parsed = parseSyncInput(syncImportBox ? syncImportBox.value : "");
+      var modeEl = document.querySelector('input[name="syncMode"]:checked');
+      var mode = modeEl ? modeEl.value : "merge";
+      if(mode === "overwrite" && !window.confirm("确定用备份完全覆盖当前设备的四科进度吗？")) return;
+      var cnt = applyImportedBundle(parsed, mode);
+      if(syncImportBox) syncImportBox.value = "";
+      showSyncMsg(true, "✓ 导入成功（" + (mode === "merge" ? "智能合并" : "完全覆盖") + "，同步了 " + cnt + " 项进度存储），四科页面与徽章已自动刷新！");
+      showToast("🔄 四科复习进度导入成功！", 2600);
+    }catch(err){
+      showSyncMsg(false, "✗ 导入失败：" + (err && err.message ? err.message : "数据格式错误"));
+    }
+  });
+
+  if(uploadJsonBtn && syncFileInput){
+    uploadJsonBtn.addEventListener("click", function(){ syncFileInput.value = ""; syncFileInput.click(); });
+    syncFileInput.addEventListener("change", function(){
+      var file = syncFileInput.files && syncFileInput.files[0];
+      if(!file) return;
+      var reader = new FileReader();
+      reader.onload = function(){
+        if(syncImportBox) syncImportBox.value = String(reader.result || "");
+        applySyncBtn.click();
+      };
+      reader.readAsText(file, "utf-8");
+    });
+  }
 
   // -------------------------------------------------------------------------
   // 6. Global Keyboard Shortcuts (Alt+1..4 & Esc)
@@ -795,7 +1138,9 @@ body.focus-mode.focus-peek .focus-exit-fab{display:none}
       }
     }
     if(e.key === "Escape"){
-      if(planDrawer && !planDrawer.classList.contains("hidden")){
+      if(syncMask && !syncMask.classList.contains("hidden")){
+        setSyncModal(false);
+      } else if(planDrawer && !planDrawer.classList.contains("hidden")){
         setDrawer(false);
       } else if(pomoPop && !pomoPop.classList.contains("hidden")){
         pomoPop.classList.add("hidden");
