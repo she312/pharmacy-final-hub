@@ -792,6 +792,97 @@
     .toolbar-left, .toolbar-right { width: 100%; }
     .section-banner { padding: 12px 14px; }
   }
+
+
+/* === UPGRADE_V3_CSS_START === */
+.jump-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;align-items:center}
+.jump-btn{
+  display:inline-flex;align-items:center;gap:4px;
+  border:1px solid #93c5fd;background:#eff6ff;color:#1d4ed8;
+  border-radius:12px;padding:2px 9px;font-size:11.8px;font-weight:600;
+  cursor:pointer;text-decoration:none;transition:all .15s;line-height:1.45;
+  white-space:normal;text-align:left;max-width:100%;overflow-wrap:anywhere;
+}
+.jump-btn:hover{background:#2563eb;border-color:#2563eb;color:#fff;transform:translateY(-1px)}
+.jump-btn.jump-sm{padding:1px 7px;font-size:11.2px;margin-top:4px}
+@keyframes jumpPulse{
+  0%{box-shadow:0 0 0 0 rgba(37,99,235,.55);background-color:#dbeafe}
+  35%{box-shadow:0 0 0 8px rgba(37,99,235,.22);background-color:#eff6ff}
+  70%{box-shadow:0 0 0 4px rgba(245,158,11,.35);background-color:#fef9c3}
+  100%{box-shadow:0 0 0 0 rgba(37,99,235,0)}
+}
+.jump-flash{animation:jumpPulse 2.1s ease-out 1;outline:2px solid #2563eb!important;outline-offset:2px}
+#jumpBackFab{
+  position:fixed;bottom:18px;right:18px;z-index:9999;
+  display:none;align-items:center;gap:6px;
+  background:#0f172a;color:#f8fafc;border:1px solid #334155;
+  border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;
+  box-shadow:0 8px 24px rgba(15,23,42,.28);max-width:min(340px,90vw);
+}
+#jumpBackFab.show{display:inline-flex}
+#jumpBackFab .jb-go{
+  border:none;background:transparent;color:#93c5fd;font:inherit;font-weight:700;
+  cursor:pointer;padding:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+#jumpBackFab .jb-go:hover{color:#fff;text-decoration:underline}
+#jumpBackFab .jb-x{
+  border:none;background:rgba(255,255,255,.12);color:#cbd5e1;
+  border-radius:50%;width:20px;height:20px;line-height:18px;font-size:13px;
+  cursor:pointer;flex-shrink:0;padding:0;text-align:center;
+}
+#jumpBackFab .jb-x:hover{background:rgba(255,255,255,.25);color:#fff}
+
+/* Chapter-End Consolidation Quiz */
+.ch-quiz{
+  margin-top:18px;border:1px solid #bfdbfe;border-top:3px solid #2563eb;
+  border-radius:12px;background:linear-gradient(180deg,#f8fbff 0%,#ffffff 100%);
+  padding:13px 16px;
+}
+.cq-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cq-title-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cq-title{font-weight:700;font-size:14.2px;color:#1e3a8a}
+.cq-score{
+  font-size:11.8px;font-weight:700;padding:2px 9px;border-radius:999px;
+  background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;font-family:Consolas,monospace;
+}
+.cq-score.all-ok{background:#ecfdf5;color:#15803d;border-color:#86efac}
+.cq-ctrls{display:flex;align-items:center;gap:6px}
+.cq-btn{
+  border:1px solid #cbd5e1;background:#fff;color:#334155;
+  border-radius:999px;padding:3px 10px;font-size:11.8px;font-weight:600;cursor:pointer;
+}
+.cq-btn:hover{border-color:#93c5fd;color:#1d4ed8}
+.cq-body{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+.cq-body.cq-collapsed{display:none}
+.cq-item{
+  border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;background:#fff;
+}
+.cq-stem{font-weight:600;font-size:13.4px;color:#0f172a;margin-bottom:8px;line-height:1.55}
+.cq-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:6px}
+.cq-opt{
+  text-align:left;border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b;
+  border-radius:8px;padding:7px 10px;font-size:12.8px;line-height:1.45;
+  cursor:pointer;transition:all .14s;display:flex;align-items:flex-start;gap:6px;
+}
+.cq-opt:hover{border-color:#60a5fa;background:#eff6ff}
+.cq-opt .cq-let{font-weight:700;color:#1d4ed8;flex-shrink:0}
+.cq-opt.is-right{background:#ecfdf5!important;border-color:#22c55e!important;color:#14532d!important;font-weight:600}
+.cq-opt.is-right .cq-let{color:#15803d}
+.cq-opt.is-wrong{background:#fef2f2!important;border-color:#ef4444!important;color:#991b1b!important}
+.cq-opt.is-wrong .cq-let{color:#dc2626}
+.cq-exp{
+  margin-top:8px;padding:8px 10px;border-radius:8px;font-size:12.6px;line-height:1.58;
+  background:#f8fafc;border-left:3px solid #2563eb;color:#334155;display:none;
+}
+.cq-exp.show{display:block}
+.cq-exp.exp-ok{background:#f0fdf4;border-left-color:#16a34a;color:#14532d}
+.cq-exp.exp-bad{background:#fff7ed;border-left-color:#ea580c;color:#7c2d12}
+@media print{
+  #jumpBackFab,.jump-btn,.cq-ctrls{display:none!important}
+  .cq-body.cq-collapsed{display:flex!important}
+  .cq-exp{display:block!important}
+}
+/* === UPGRADE_V3_CSS_END === */
 </style>
 </head>
 <body>
@@ -1321,6 +1412,170 @@
   applyTheme();
   renderAll();
 })();
+
+
+
+/* === UPGRADE_V3_JS_START === */
+(function(){
+  var PH_QUIZZES = {"1": [{"q": "Regarding Competitive vs. Non-competitive Antagonists, which statement is TRUE?", "opts": ["Competitive antagonists shift the agonist log dose-response curve to the right in parallel WITHOUT decreasing Emax (surmountable by high agonist doses)", "Competitive antagonists irreversibly decrease Emax without changing EC50", "Non-competitive antagonists can always be fully overcome by increasing agonist concentration", "Therapeutic Index (TI) = ED50 / TD50, and a smaller TI means safer drug"], "ans": 0, "exp": "可逆竞争性拮抗剂使激动剂构效曲线平行右移、Emax 不变；非竞争性拮抗剂降低 Emax 且不能被高浓度激动剂克服；治疗指数 TI = TD50 / ED50（越大越安全）。", "ref": "s1-q04", "ref_label": "定位卡片 · Competitive vs Non-competitive"}, {"q": "Under First-Order Kinetics, how many elimination half-lives (t1/2) does it take to reach ~94%–97% steady-state plasma concentration (Css) during constant dosing?", "opts": ["1 half-life", "4–5 half-lives (independent of dose; loading dose accelerates reaching Css)", "Always 24 hours regardless of t1/2", "Under first-order kinetics, t1/2 increases linearly with dose"], "ans": 1, "exp": "一级动力学（恒比消除）t1/2 恒定与剂量无关，约需 4–5 个 t1/2 达稳态血药浓度 Css（给负荷剂量可快速达 Css）；零级动力学为恒量消除，t1/2 随浓度升高而延长。", "ref": "s1-t34", "ref_label": "定位卡片 · Css & Loading dose"}, {"q": "In Ion Trapping (离子障), how can urinary excretion of a weak acidic drug (e.g., Aspirin / Phenobarbital) be accelerated in poisoning?", "opts": ["Acidify the urine so more drug stays non-ionized", "Alkalinize the urine (e.g., NaHCO3) to increase ionization and reduce renal tubular reabsorption", "Increase hepatic enzyme inhibition", "Administer a competitive muscarinic agonist"], "ans": 1, "exp": "弱酸性药物在碱性尿液中解离增多（极性大、不易跨膜重吸收）而被“捕获”随尿排出；相反，酸化尿液加速弱碱性药物排泄。", "ref": "s1-t17", "ref_label": "定位卡片 · Ion trapping"}], "2": [{"q": "Why does Prazosin (α1-selective blocker) cause less reflex tachycardia than non-selective α-blockers, and what is its classic first-dose adverse effect?", "opts": ["It preserves presynaptic α2 negative feedback on NE release; classic adverse effect is first-dose orthostatic hypotension (首剂现象，宜睡前首服)", "It directly stimulates cardiac β1 receptors; classic adverse effect is severe hypertension", "It blocks M2 receptors in the heart causing bradycardia", "It has zero effect on vascular smooth muscle tone"], "ans": 0, "exp": "哌唑嗪选择性阻断血管平滑肌 α1 受体（不阻断突触前膜 α2 负反馈，故反射性心率加快较轻），扩张动静脉降压，典型不良反应为“首剂直立性低血压”。", "ref": "s2-q07", "ref_label": "定位卡片 · Prazosin"}, {"q": "Which key cardiovascular difference distinguishes Noradrenaline (NA) from Adrenaline (Adr)?", "opts": ["NA acts strongly on α1/α2 and β1 with almost NO β2 vasodilation, raising both SBP & DBP and triggering vagal reflex bradycardia", "NA strongly activates β2 receptors to dilate skeletal muscle vessels and bronchodilate in asthma", "Adrenaline cannot activate α receptors at any dose", "NA is the first-line drug of choice for anaphylactic shock"], "ans": 0, "exp": "去甲肾上腺素（NA）强激动 α 与 β1，几乎无 β2 作用，使收缩压和舒张压均升高并引发减压反射性心率减慢；肾上腺素兼激动 α/β1/β2，是过敏性休克首选。", "ref": "s2-q06", "ref_label": "定位卡片 · NA vs Adrenaline"}, {"q": "Why is Propranolol (non-selective β-blocker) strictly contraindicated in patients with bronchial asthma?", "opts": ["Blockade of bronchial β2 receptors causes severe bronchoconstriction and precipitates asthma attacks", "It activates β2 receptors causing excessive bronchodilation", "It causes severe miosis and salivation via M3 activation", "It selectively blocks α1 receptors in pulmonary arterioles"], "ans": 0, "exp": "普萘洛尔为非选择性 β1/β2 阻滞剂，阻断支气管平滑肌 β2 受体诱发或加重支气管痉挛，故支气管哮喘禁用；且可掩盖低血糖心动过速症状。", "ref": "s2-q08", "ref_label": "定位卡片 · Propranolol"}], "3": [{"q": "What is the primary molecular MOA of Cardiac Glycosides (Digoxin), and what electrolyte disturbance markedly increases Digoxin toxicity?", "opts": ["Inhibits sarcolemmal Na+/K+-ATPase → ↑[Na+]i → ↓Na+/Ca2+ exchange → ↑[Ca2+]i (positive inotropy); Hypokalemia (低血钾) strongly predisposes to toxicity", "Activates Na+/K+-ATPase; Hyperkalemia increases toxicity", "Blocks L-type Ca2+ channels directly to decrease contractility", "Directly stimulates β1-adrenoceptors without altering intracellular ions"], "ans": 0, "exp": "地高辛抑制心肌细胞膜 Na+/K+-ATP 酶，经 Na+/Ca2+ 交换间接升高胞内 Ca2+ 呈正性肌力；低血钾（如合用排钾利尿剂）显著诱发强心苷中毒，中毒可补钾、用苯妥英钠/利多卡因或地高辛抗体 Fab 片段。", "ref": "s3-q03", "ref_label": "定位卡片 · Cardiac Glycosides"}, {"q": "Why do ACE Inhibitors (e.g., Captopril) frequently cause a dry cough (干咳), whereas ARBs (e.g., Losartan) rarely do?", "opts": ["ACEI inhibits bradykinin degradation (accumulating bradykinin in airways), whereas ARBs selectively block AT1 receptors without elevating bradykinin", "ARBs inhibit ACE twice as strongly as Captopril", "ACEI directly activates pulmonary M3 receptors", "Dry cough is caused solely by hypokalemia"], "ans": 0, "exp": "ACE（激肽酶 II）负责降解缓激肽，ACEI 抑制 ACE 使缓激肽蓄积引起干咳与血管神经性水肿；ARB 直接阻断 AT1 受体，不影响缓激肽故极少致干咳（两者均孕妇禁用且注意高血钾）。", "ref": "s3-q05", "ref_label": "定位卡片 · ACEI & ARB"}, {"q": "What causes 'Adrenaline Reversal' (肾上腺素升压作用的翻转)?", "opts": ["Pre-treatment with an α-blocker (e.g., Phentolamine) blocks Adr's α1 vasoconstriction, unmasking its β2-mediated skeletal muscle vasodilation so blood pressure falls instead of rising", "Pre-treatment with Propranolol enhances β2 vasodilation", "Pre-treatment with Atropine reverses Adr into a cholinergic drug", "Using Noradrenaline after Phentolamine produces identical reversal"], "ans": 0, "exp": "预先给予 α 受体阻断药（如酚妥拉明）后，肾上腺素的 α1 缩血管效应被阻断，而 β2 舒张血管效应充分显现，导致血压不升反降（NA 无 β2 作用故不会翻转）。", "ref": "s3-q07", "ref_label": "定位卡片 · Adrenaline Reversal"}], "4": [{"q": "Why is Levodopa clinically combined with Carbidopa (卡比多巴) in Parkinson's disease?", "opts": ["Carbidopa inhibits peripheral aromatic L-amino acid decarboxylase (AADC) without crossing the BBB, raising CNS Levodopa entry while sharply reducing peripheral dopamine side effects", "Carbidopa crosses the BBB to directly agonize striatal D2 receptors", "Carbidopa accelerates peripheral breakdown of Levodopa", "Carbidopa blocks opioid μ receptors to prevent respiratory depression"], "ans": 0, "exp": "卡比多巴为外周多巴脱羧酶抑制剂（不透血脑屏障），抑制左旋多巴在外周提前脱羧转化为多巴胺，从而大幅提高入脑量、减少用量并显著减轻恶心呕吐与心血管外周副作用。", "ref": "s4-q02", "ref_label": "定位卡片 · Levodopa + Carbidopa"}, {"q": "Why have Benzodiazepines (BDZs, e.g., Diazepam) largely replaced Barbiturates for anxiety and insomnia?", "opts": ["BDZs increase GABA-A Cl- channel opening FREQUENCY (ceiling effect, wider safety margin, antidote Flumazenil available, less enzyme induction/respiratory depression), whereas Barbiturates prolong opening DURATION and directly activate GABA-A at high doses", "Barbiturates have a wider therapeutic index and specific antidote", "BDZs directly open Cl- channels even in the total absence of GABA", "BDZs are potent CYP450 inducers causing fatal respiratory arrest at therapeutic doses"], "ans": 0, "exp": "苯二氮䓬类提高 GABA-A 受体 Cl⁻ 通道开放频率（依赖内源性 GABA，安全窗大、极少致死性呼吸抑制、有特效拮抗剂氟马西尼）；巴比妥类延长开放时间且高浓度直接拟 GABA 易致呼吸抑制与肝药酶诱导。", "ref": "s4-q05", "ref_label": "定位卡片 · BDZs vs Barbiturates"}, {"q": "Which opioid drug is the pure competitive antagonist used emergently for Morphine overdose (respiratory depression), and which long-acting agonist is used for opioid detoxification?", "opts": ["Naloxone (纳洛酮) for overdose reversal; Methadone (美沙酮) for detoxification/maintenance", "Codeine for overdose reversal; Naloxone for chronic cough", "Methadone for acute overdose; Chlorpromazine for detoxification", "Morphine for overdose reversal; Levodopa for analgesia"], "ans": 0, "exp": "纳洛酮为阿片受体纯拮抗剂，用于吗啡急性中毒呼吸抑制抢救；美沙酮口服有效、作用持久、戒断症状轻，用于吗啡/海洛因脱毒替代；可待因用于中枢镇咳及轻中度镇痛。", "ref": "s4-q04", "ref_label": "定位卡片 · Codeine/Methadone/Naloxone"}], "5": [{"q": "Among oral hypoglycemic drugs, which agent acts as an insulin sensitizer activating AMPK (suppressing hepatic gluconeogenesis, rarely causing hypoglycemia or weight gain) as first-line T2DM therapy?", "opts": ["Sulfonylureas (e.g., Glibenclamide)", "Metformin (二甲双胍)", "Exogenous regular Insulin", "Glucocorticoids"], "ans": 1, "exp": "二甲双胍激活 AMPK、抑制肝糖异生并改善外周胰岛素敏感性，不刺激胰岛素分泌故单用极少致低血糖且不增重（注意乳酸酸中毒风险）；磺酰脲类关闭胰岛 β 细胞 KATP 通道促泌易致低血糖。", "ref": "s5-q02", "ref_label": "定位卡片 · Oral Hypoglycemics MOA"}, {"q": "How does low-dose Aspirin exert its irreversible antiplatelet effect, and why is Aspirin contraindicated in children with viral infections?", "opts": ["Irreversibly acetylates platelet COX-1 (inhibiting TXA2 synthesis for the platelet's lifespan); risks Reye's syndrome (瑞夷综合征) in children with viral infections", "Reversibly inhibits COX-2 only; causes gingival hyperplasia", "Activates platelet TXA2 synthase to promote clotting", "Directly blocks ADP P2Y12 receptors on platelets"], "ans": 0, "exp": "阿司匹林不可逆乙酰化失活血小板 COX-1 阻断 TXA2 生成（血小板无核不能再生 COX）；常见不良反应含胃肠溃疡出血、阿司匹林哮喘及儿童病毒感染期瑞夷综合征。", "ref": "s5-q04", "ref_label": "定位卡片 · NSAIDs (Aspirin)"}, {"q": "Which combination accurately reflects the four hallmark pharmacological actions ('四抗') and HPA-axis precaution of Glucocorticoids?", "opts": ["Anti-inflammatory, immunosuppressive, anti-endotoxin, anti-shock; taper gradually after long-term therapy to prevent adrenal crisis / rebound", "Antibacterial, antiviral, antifungal, hypoglycemic; stop abruptly after long-term high doses", "Only causes hypoglycemia and weight loss without infection risk", "Directly kills bacteria in severe sepsis without antibiotics"], "ans": 0, "exp": "糖皮质激素具抗炎、免疫抑制、抗毒素、抗休克（不直接抗菌！）作用；长期应用抑制 HPA 轴，停药须逐渐减量以防反跳现象与肾上腺皮质功能不全。", "ref": "s5-q03", "ref_label": "定位卡片 · Glucocorticoids"}], "6": [{"q": "Which pairing of antibacterial class and primary target/MOA is 100% accurate?", "opts": ["β-lactams → inhibit cell wall peptidoglycan cross-linking (PBPs); Aminoglycosides → 30S ribosome (bactericidal); Macrolides → 50S ribosome (bacteriostatic); Fluoroquinolones → DNA gyrase / Topoisomerase IV", "β-lactams → 50S ribosome; Fluoroquinolones → folate synthesis", "Tetracyclines → cell wall synthesis; Sulfonamides → DNA gyrase", "Aminoglycosides → bacteriostatic cell wall inhibitors"], "ans": 0, "exp": "核心 MOA 对应：β-内酰胺抑制细胞壁转肽酶/PBPs（繁殖期杀菌）；氨基糖苷类 30S 静止期杀菌；四环素 30S 抑菌；大环内酯 50S 抑菌；喹诺酮抑制 DNA 旋转酶/拓扑异构酶 IV 杀菌；磺胺+TMP 双重阻断叶酸合成。", "ref": "s6-q01", "ref_label": "定位卡片 · Antibacterial MOA"}, {"q": "Which antibacterial drugs are classic concentration-dependent / rapid bactericidal agents vs. classic bacteriostatic agents?", "opts": ["Bactericidal: β-lactams, Aminoglycosides, Fluoroquinolones; Bacteriostatic: Tetracyclines, Macrolides, Sulfonamides (alone)", "Bactericidal: Tetracyclines & Sulfonamides; Bacteriostatic: Aminoglycosides & Fluoroquinolones", "All antibiotics targeting ribosomes are bacteriostatic without exception", "β-lactams are strictly bacteriostatic"], "ans": 0, "exp": "杀菌药（Bactericidal）：β-内酰胺、氨基糖苷类（唯一核糖体靶点杀菌药）、氟喹诺酮类；抑菌药（Bacteriostatic）：四环素类、大环内酯类、磺胺类（单用）。", "ref": "s6-q02", "ref_label": "定位卡片 · Bactericidal vs Bacteriostatic"}, {"q": "Which of the following is NOT one of the four major mechanisms of bacterial drug resistance?", "opts": ["Production of drug-inactivating enzymes (e.g., β-lactamases, aminoglycoside-modifying enzymes)", "Alteration of drug target sites (e.g., MRSA PBP2a, mutated DNA gyrase)", "Decreased permeability (porin loss) or active efflux pumps (e.g., Tetracycline efflux)", "Accelerated hepatic CYP450 Phase II glucuronidation inside bacterial mitochondria"], "ans": 3, "exp": "细菌耐药四大机制：①产生灭活酶（β-内酰胺酶等）；②靶位结构改变（PBPs/核糖体/旋转酶突变）；③外膜通透性降低或主动外排泵；④代谢途径改变（如磺胺耐药菌绕行叶酸途径）。", "ref": "s6-q03", "ref_label": "定位卡片 · Resistance Mechanisms"}]};
+  var CQ_KEY = "pharmacology_review_chquiz_v1";
+  var cqState = {};
+  try{ var s = window.localStorage.getItem(CQ_KEY); if(s) cqState = JSON.parse(s) || {}; }catch(_){ cqState = {}; }
+  function saveCQ(){ try{ window.localStorage.setItem(CQ_KEY, JSON.stringify(cqState)); }catch(_){} }
+
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  var mount = document.getElementById("secQuizMount");
+  if(!mount){
+    var cc = document.getElementById("cardsContainer");
+    if(cc && cc.parentNode){
+      mount = document.createElement("div");
+      mount.id = "secQuizMount";
+      cc.parentNode.insertBefore(mount, cc.nextSibling);
+    }
+  }
+
+  var fab = document.getElementById("jumpBackFab");
+  if(!fab){
+    fab = document.createElement("div");
+    fab.id = "jumpBackFab";
+    fab.innerHTML = '<button type="button" class="jb-go" id="jbGoBtn">↩ 返回巩固自测</button><button type="button" class="jb-x" id="jbCloseBtn" aria-label="关闭">×</button>';
+    document.body.appendChild(fab);
+  }
+  var jbGo = document.getElementById("jbGoBtn");
+  var jbClose = document.getElementById("jbCloseBtn");
+  var lastScrollY = null, fabTimer = null;
+  if(jbGo) jbGo.addEventListener("click", function(){
+    if(lastScrollY !== null) window.scrollTo({ top: lastScrollY, behavior: "smooth" });
+    fab.classList.remove("show");
+  });
+  if(jbClose) jbClose.addEventListener("click", function(){ fab.classList.remove("show"); });
+
+  function getActiveSec(){
+    var btn = document.querySelector(".tab-btn.is-active, .tabs button.active, [data-tab].active, [data-tab].is-active");
+    if(btn){
+      var t = btn.getAttribute("data-tab") || btn.getAttribute("data-sec") || "";
+      if(t) return String(t);
+    }
+    return "1";
+  }
+
+  function renderSectionQuizzes(){
+    if(!mount) return;
+    var active = getActiveSec();
+    var secKeys = (active === "all") ? ["1","2","3","4","5","6"] : (PH_QUIZZES[active] ? [active] : ["1"]);
+    var letters = ["A","B","C","D"];
+    var html = secKeys.map(function(sk){
+      var qs = PH_QUIZZES[sk] || [];
+      var ok = 0, ansCnt = 0;
+      var items = qs.map(function(q, qi){
+        var qid = "phsec" + sk + "_q" + (qi + 1);
+        var chosen = (qid in cqState) ? Number(cqState[qid]) : -1;
+        if(chosen >= 0){ ansCnt++; if(chosen === q.ans) ok++; }
+        var opts = q.opts.map(function(ot, oi){
+          var cls = "cq-opt";
+          if(chosen >= 0){
+            if(oi === q.ans) cls += " is-right";
+            else if(oi === chosen) cls += " is-wrong";
+          }
+          return '<button type="button" class="' + cls + '" data-qid="' + qid + '" data-oi="' + oi + '"><span class="cq-let">' + letters[oi] + '.</span><span>' + esc(ot) + '</span></button>';
+        }).join("");
+        var expCls = "cq-exp" + (chosen >= 0 ? (" show " + (chosen === q.ans ? "exp-ok" : "exp-bad")) : "");
+        var verdict = chosen >= 0 ? (chosen === q.ans ? "<strong>✓ 回答正确！</strong>" : ("<strong>✗ 正确答案：" + letters[q.ans] + "。</strong>")) : "";
+        return (
+          '<div class="cq-item" data-qid="' + qid + '">' +
+            '<div class="cq-stem">' + (qi + 1) + '. ' + esc(q.q) + '</div>' +
+            '<div class="cq-opts">' + opts + '</div>' +
+            '<div class="' + expCls + '">' +
+              verdict + '<span><strong>解析：</strong>' + esc(q.exp) + '</span> ' +
+              '<button type="button" class="jump-btn jump-sm" data-ph-card="' + esc(q.ref) + '" data-ph-sec="' + sk + '">📍 ' + esc(q.ref_label) + ' →</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+      var allOk = qs.length > 0 && ok === qs.length;
+      return (
+        '<section class="ch-quiz" data-sec="' + sk + '" style="margin:20px auto;max-width:980px">' +
+          '<div class="cq-head">' +
+            '<div class="cq-title-wrap">' +
+              '<span class="cq-title">⚡ Section ' + sk + ' 巩固速测（' + qs.length + ' 题）</span>' +
+              '<span class="cq-score' + (allOk ? ' all-ok' : '') + '">' + ok + ' / ' + qs.length + (allOk ? ' ✓' : '') + '</span>' +
+            '</div>' +
+            '<div class="cq-ctrls">' +
+              '<button type="button" class="cq-btn cq-reset-sec" data-sec="' + sk + '">重置本节</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="cq-body">' + items + '</div>' +
+        '</section>'
+      );
+    }).join("");
+    mount.innerHTML = html;
+  }
+
+  document.addEventListener("click", function(e){
+    var opt = e.target.closest ? e.target.closest("#secQuizMount .cq-opt") : null;
+    if(opt){
+      cqState[opt.getAttribute("data-qid")] = Number(opt.getAttribute("data-oi"));
+      saveCQ();
+      renderSectionQuizzes();
+      return;
+    }
+    var rst = e.target.closest ? e.target.closest("#secQuizMount .cq-reset-sec") : null;
+    if(rst){
+      var sk = rst.getAttribute("data-sec");
+      (PH_QUIZZES[sk] || []).forEach(function(_, qi){ delete cqState["phsec" + sk + "_q" + (qi + 1)]; });
+      saveCQ();
+      renderSectionQuizzes();
+      return;
+    }
+    var jc = e.target.closest ? e.target.closest("[data-ph-card]") : null;
+    if(jc){
+      e.preventDefault();
+      var cid = jc.getAttribute("data-ph-card");
+      var sk = jc.getAttribute("data-ph-sec");
+      lastScrollY = window.scrollY;
+      // Ensure card is visible (exit wrong-only or search if hidden)
+      var target = document.querySelector('article.card[data-id="' + cid + '"]');
+      if(!target){
+        var wf = document.getElementById("wrongOnlyToggle");
+        if(wf && wf.classList.contains("is-active")) wf.click();
+        var sIn = document.getElementById("searchInput");
+        if(sIn && sIn.value){ sIn.value = ""; sIn.dispatchEvent(new Event("input", { bubbles: true })); }
+        var tab = document.querySelector('[data-tab="' + sk + '"]');
+        if(tab) tab.click();
+        target = document.querySelector('article.card[data-id="' + cid + '"]');
+      }
+      if(target){
+        if(!target.classList.contains("is-open")){
+          var hdr = target.querySelector(".card-header");
+          if(hdr) hdr.click();
+          target = document.querySelector('article.card[data-id="' + cid + '"]') || target;
+        }
+        setTimeout(function(){
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          target.classList.remove("jump-flash");
+          void target.offsetWidth;
+          target.classList.add("jump-flash");
+          setTimeout(function(){ target.classList.remove("jump-flash"); }, 2200);
+          if(jbGo) jbGo.textContent = "↩ 返回：Section " + sk + " 巩固速测";
+          fab.classList.add("show");
+          if(fabTimer) clearTimeout(fabTimer);
+          fabTimer = setTimeout(function(){ fab.classList.remove("show"); }, 15000);
+        }, 50);
+      }
+      return;
+    }
+    // Re-render section quiz whenever a section tab is clicked
+    if(e.target.closest && e.target.closest("[data-tab]")){
+      setTimeout(renderSectionQuizzes, 30);
+    }
+  });
+
+  renderSectionQuizzes();
+})();
+/* === UPGRADE_V3_JS_END === */
 
 /* HUB_RELAY_V1 */
 (function(){
